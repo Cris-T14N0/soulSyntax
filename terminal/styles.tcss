@@ -1,0 +1,58 @@
+Screen {
+    background: $surface;
+}
+
+/* ---------- auth screen ---------- */
+AuthScreen {
+    align: center middle;
+}
+
+#auth-box {
+    width: 40;
+    height: auto;
+    padding: 1 2;
+    background: $panel;
+    border: round $accent;
+}
+
+#auth-title {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 1;
+}
+
+#auth-buttons {
+    height: auto;
+    margin-top: 1;
+}
+
+#auth-buttons Button {
+    margin-right: 2;
+}
+
+#auth-msg {
+    margin-top: 1;
+}
+
+/* ---------- home screen ---------- */
+#body-container {
+    layout: horizontal;
+    height: 1fr;
+}
+
+#main-space {
+    width: 1fr;
+    height: 100%;
+    background: $boost;
+    color: $text;
+    padding: 2;
+}
+
+#right-bar {
+    width: 35;
+    height: 100%;
+    background: $panel;
+    color: $text;
+    padding: 2;
+    border-left: vkey $accent;
+}
