@@ -80,6 +80,35 @@ AuthScreen {
     margin-bottom: 1;
 }
 
+/* Sugestões de livros para a tradição mais compatível na HomeScreen. */
+#home-books-box {
+    width: 100%;
+    height: 1fr;
+    margin-top: 1;
+    padding: 1 2;
+    background: $panel;
+    border: round $accent;
+}
+
+#home-books-title {
+    text-style: bold;
+}
+
+#home-books-status {
+    color: $text-muted;
+    margin-bottom: 1;
+}
+
+#home-books-list {
+    width: 100%;
+    height: 1fr;
+}
+
+.suggested-book {
+    width: 100%;
+    margin-bottom: 1;
+}
+
 /* ---------- ecrã do quiz (QuizScreen) ---------- */
 
 /* Área com scroll para perguntas e opções. */
@@ -138,4 +167,83 @@ AuthScreen {
 #result-text {
     height: auto;
     margin-bottom: 1;
+}
+
+/* ---------- ecrã de livros (BooksScreen) ---------- */
+
+/* Layout dividido em barra lateral de navegação + leitor à direita. */
+#books-container {
+    layout: horizontal;
+    height: 1fr;
+}
+
+/* Barra lateral com tradição, livros, capítulos e botão de voltar. */
+#books-sidebar {
+    width: 42;
+    height: 100%;
+    background: $panel;
+    padding: 1 2;
+    border-right: vkey $accent;
+}
+
+#books-title {
+    text-style: bold;
+    margin-bottom: 0;
+}
+
+#books-suggestion {
+    color: $accent;
+    margin-bottom: 1;
+}
+
+.books-label {
+    color: $text-muted;
+    margin-top: 1;
+}
+
+#provider-select {
+    width: 100%;
+}
+
+#books-list {
+    height: 1fr;
+    min-height: 6;
+}
+
+#chapters-list {
+    height: 1fr;
+    min-height: 5;
+    margin-bottom: 1;
+}
+
+#books-sidebar Button {
+    width: 100%;
+}
+
+/* Painel principal de leitura com scroll. */
+#books-reader {
+    width: 1fr;
+    height: 100%;
+    padding: 1 3;
+    background: $surface;
+}
+
+#reader-title {
+    text-style: bold;
+}
+
+#reader-status {
+    color: $text-muted;
+    margin-bottom: 1;
+}
+
+#reader-scroll {
+    width: 100%;
+    height: 1fr;
+    background: $boost;
+    padding: 1 2;
+}
+
+#reader-text {
+    height: auto;
 }

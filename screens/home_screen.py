@@ -1,18 +1,24 @@
 """Ecrã principal mostrado após o login.
 
 Mostra uma saudação com o username, a tradição mais compatível (se o
-quiz já foi feito), os botões para iniciar o quiz completo ou o Quick
-Quizz e o botão de logout.
+quiz já foi feito), sugestões de livros para essa tradição, os botões
+para iniciar o quiz completo ou o Quick Quizz, os livros e o logout.
 """
 
+from rich.markup import escape
 from textual import on
 from textual.app import ComposeResult
 from textual.binding import Binding
-from textual.containers import Horizontal, Vertical
+from textual.containers import Horizontal, Vertical, VerticalScroll
 from textual.screen import Screen
-from textual.widgets import Button, Footer, Header, Static
+from textual.widgets import Button, Footer, Header, Label, Static
+from textual.worker import get_current_worker
 
 from models.religion import Religion
+from models.sacred_texts import Book, provider_from_api_url
+
+# Número máximo de livros sugeridos mostrados diretamente no ecrã inicial.
+_MAX_SUGGESTIONS = 6
 
 
 class HomeScreen(Screen):
@@ -23,20 +29,28 @@ class HomeScreen(Screen):
         Binding("f1", "logout", "Log out"),
     ]
 
+    def __init__(self):
+        super().__init__()
+        self._religion: Religion | None = None
+        self._suggested_book_ids: dict[str, str] = {}
+
     def compose(self) -> ComposeResult:
         """Constrói o layout do ecrã."""
         # Utilizador autenticado, definido pelo AuthScreen antes de navegar.
         user = self.app.current_user
 
-        # Descobre o nome da tradição mais compatível, se já houver resultado.
+        # Descobre a tradição mais compatível, se já houver resultado.
         religion = (
-            Religion.get(user.most_prone_religion) if user.most_prone_religion else None
+            Religion.get(user.most_prone_religion)
+            if user and user.most_prone_religion
+            else None
         )
+        self._religion = religion
         religion_name = religion.name_pt if religion else "not taken the quiz yet"
 
         yield Header(show_clock=True)
         with Horizontal(id="body-container"):
-            # Área principal com a saudação.
+            # Área principal com a saudação e sugestões de livros.
             with Vertical(id="main-space"):
                 yield Static(
                     f"Welcome, {user.username}!\n\n"
@@ -48,6 +62,17 @@ class HomeScreen(Screen):
                     ),
                     id="main-text",
                 )
+                if religion:
+                    with Vertical(id="home-books-box"):
+                        yield Label(
+                            f"Suggested books for {religion.name_pt}",
+                            id="home-books-title",
+                        )
+                        yield Label(
+                            "Loading book suggestions...",
+                            id="home-books-status",
+                        )
+                        yield VerticalScroll(id="home-books-list")
             # Barra lateral com informação do perfil, o botão do quiz
             # (só enquanto o quiz não foi feito) e o logout.
             with Vertical(id="right-bar"):
@@ -62,6 +87,102 @@ class HomeScreen(Screen):
                 yield Button("Books", id="books")
                 yield Button("Log out", id="logout", variant="error")
         yield Footer()
+
+    def on_mount(self) -> None:
+        """Carrega sugestões de livros se o utilizador tiver uma tradição associada."""
+        if self._religion is not None:
+            self._load_book_suggestions(self._religion)
+
+    def _load_book_suggestions(self, religion: Religion) -> None:
+        """Vai buscar os livros da API da religião associada sem bloquear a UI."""
+        api_url = (religion.book or "").strip()
+        provider = provider_from_api_url(api_url) if api_url else None
+        status = self.query_one("#home-books-status", Label)
+
+        if provider is None:
+            status.update("No books configured for this tradition.")
+            return
+
+        def worker() -> None:
+            current_worker = get_current_worker()
+            try:
+                books = provider.list_books()
+                error = None
+            except Exception as err:
+                books = []
+                error = err
+            if current_worker.is_cancelled:
+                return
+            self.app.call_from_thread(
+                self._apply_book_suggestions, religion, books, error
+            )
+
+        self.run_worker(worker, thread=True, exclusive=True, group="home-books")
+
+    def _apply_book_suggestions(
+        self,
+        religion: Religion,
+        books: list[Book],
+        error: Exception | None,
+    ) -> None:
+        """Renderiza os botões dos livros sugeridos no ecrã inicial."""
+        if not self.is_mounted:
+            return
+        status = self.query_one("#home-books-status", Label)
+        container = self.query_one("#home-books-list", VerticalScroll)
+
+        if error is not None:
+            status.update(
+                f"[red]Could not load book suggestions: {escape(str(error))}[/red]"
+            )
+            return
+
+        if not books:
+            status.update("No books available for this tradition yet.")
+            return
+
+        self._suggested_book_ids.clear()
+        shown = books[:_MAX_SUGGESTIONS]
+        if len(books) > _MAX_SUGGESTIONS:
+            status.update(
+                f"Showing {len(shown)} of {len(books)} books — click one to open in Books:"
+            )
+        else:
+            status.update("Click a book to open it in Books:")
+
+        buttons: list[Button] = []
+        for idx, book in enumerate(shown):
+            btn_id = f"suggested-book-{idx}"
+            self._suggested_book_ids[btn_id] = book.id
+            buttons.append(
+                Button(book.title, id=btn_id, classes="suggested-book")
+            )
+        if len(books) > _MAX_SUGGESTIONS:
+            buttons.append(
+                Button(
+                    f"View all {len(books)} books",
+                    id="suggested-books-all",
+                    classes="suggested-book",
+                    variant="primary",
+                )
+            )
+        container.mount(*buttons)
+
+    @on(Button.Pressed, ".suggested-book")
+    def _open_suggested_book(self, event: Button.Pressed) -> None:
+        """Abre o BooksScreen diretamente na religião e livro sugeridos."""
+        if not self._religion:
+            return
+        from screens.books_screen import BooksScreen
+
+        btn_id = event.button.id or ""
+        book_id = self._suggested_book_ids.get(btn_id)
+        self.app.push_screen(
+            BooksScreen(
+                initial_religion_id=self._religion.id,
+                initial_book_id=book_id,
+            )
+        )
 
     @on(Button.Pressed, "#quiz")
     def _quiz(self, event: Button.Pressed) -> None:

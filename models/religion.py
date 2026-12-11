@@ -21,6 +21,7 @@ class Religion:
         self.theology = data.get("theology", "")
         self.philosophy = data.get("philosophy", "")
         self.spirituality = data.get("spirituality", "")
+        self.book = data.get("book", "")
 
     @staticmethod
     def all() -> list[dict]:
