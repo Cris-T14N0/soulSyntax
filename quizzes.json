@@ -110,6 +110,7 @@
       },
       {
         "id": 2,
+        "quickQuizz": false,
         "part": "Parte I — Deus e divindade",
         "text": "Acreditas que Deus (ou os deuses) intervém diretamente na vida humana?",
         "options": [
@@ -172,6 +173,7 @@
       },
       {
         "id": 3,
+        "quickQuizz": false,
         "part": "Parte I — Deus e divindade",
         "text": "Se existir um Deus supremo, como imaginas a sua natureza?",
         "options": [
@@ -246,6 +248,7 @@
       },
       {
         "id": 4,
+        "quickQuizz": false,
         "part": "Parte I — Deus e divindade",
         "text": "Consideras possível que existam várias manifestações de uma mesma divindade?",
         "options": [
@@ -306,6 +309,7 @@
       },
       {
         "id": 5,
+        "quickQuizz": false,
         "part": "Parte I — Deus e divindade",
         "text": "Acreditas que os seres humanos podem estabelecer uma ligação direta com o divino?",
         "options": [
@@ -378,6 +382,7 @@
       },
       {
         "id": 6,
+        "quickQuizz": false,
         "part": "Parte II — Origem e natureza do universo",
         "text": "Como acreditas que o universo começou?",
         "options": [
@@ -507,6 +512,7 @@
       },
       {
         "id": 8,
+        "quickQuizz": false,
         "part": "Parte II — Origem e natureza do universo",
         "text": "Como interpretas a natureza?",
         "options": [
@@ -566,6 +572,7 @@
       },
       {
         "id": 9,
+        "quickQuizz": false,
         "part": "Parte II — Origem e natureza do universo",
         "text": "Acreditas que existem dimensões ou mundos espirituais além do mundo físico?",
         "options": [
@@ -633,6 +640,7 @@
       },
       {
         "id": 10,
+        "quickQuizz": false,
         "part": "Parte II — Origem e natureza do universo",
         "text": "Qual destas ideias sobre o universo te atrai mais?",
         "options": [
@@ -692,6 +700,7 @@
       },
       {
         "id": 11,
+        "quickQuizz": false,
         "part": "Parte III — Morte e vida depois da morte",
         "text": "O que acreditas que acontece depois da morte?",
         "options": [
@@ -884,6 +893,7 @@
       },
       {
         "id": 14,
+        "quickQuizz": false,
         "part": "Parte III — Morte e vida depois da morte",
         "text": "Acreditas que é possível comunicar com os mortos?",
         "options": [
@@ -1068,6 +1078,7 @@
       },
       {
         "id": 17,
+        "quickQuizz": false,
         "part": "Parte IV — Alma, consciência e identidade",
         "text": "Acreditas que todos os seres vivos possuem uma dimensão espiritual?",
         "options": [
@@ -1178,6 +1189,7 @@
       },
       {
         "id": 19,
+        "quickQuizz": false,
         "part": "Parte IV — Alma, consciência e identidade",
         "text": "Acreditas que os seres humanos podem atingir um estado espiritual superior?",
         "options": [
@@ -1417,6 +1429,7 @@
       },
       {
         "id": 23,
+        "quickQuizz": false,
         "part": "Parte V — Moralidade, karma e justiça",
         "text": "Acreditas no karma?",
         "options": [
@@ -1550,6 +1563,7 @@
       },
       {
         "id": 25,
+        "quickQuizz": false,
         "part": "Parte V — Moralidade, karma e justiça",
         "text": "Como consideras que devemos tratar os animais?",
         "options": [
@@ -1606,6 +1620,7 @@
       },
       {
         "id": 26,
+        "quickQuizz": false,
         "part": "Parte VI — Práticas e espiritualidade",
         "text": "Qual destas práticas espirituais preferes?",
         "options": [
@@ -1742,6 +1757,7 @@
       },
       {
         "id": 28,
+        "quickQuizz": false,
         "part": "Parte VI — Práticas e espiritualidade",
         "text": "Que importância atribuis aos rituais?",
         "options": [
@@ -1796,6 +1812,7 @@
       },
       {
         "id": 29,
+        "quickQuizz": false,
         "part": "Parte VI — Práticas e espiritualidade",
         "text": "Como te sentes em relação ao jejum e à disciplina espiritual?",
         "options": [
@@ -1916,6 +1933,7 @@
       },
       {
         "id": 31,
+        "quickQuizz": false,
         "part": "Parte VII — Natureza, humanidade e sociedade",
         "text": "Qual consideras ser a relação ideal entre humanidade e natureza?",
         "options": [
@@ -1972,6 +1990,7 @@
       },
       {
         "id": 32,
+        "quickQuizz": false,
         "part": "Parte VII — Natureza, humanidade e sociedade",
         "text": "Qual é a tua posição sobre os antepassados?",
         "options": [
@@ -2089,6 +2108,7 @@
       },
       {
         "id": 34,
+        "quickQuizz": false,
         "part": "Parte VII — Natureza, humanidade e sociedade",
         "text": "Qual é a tua opinião sobre a igualdade entre todos os seres humanos?",
         "options": [
@@ -2190,6 +2210,7 @@
       },
       {
         "id": 36,
+        "quickQuizz": false,
         "part": "Parte VIII — Textos sagrados e autoridade religiosa",
         "text": "Como interpretas os textos sagrados?",
         "options": [
@@ -2246,6 +2267,7 @@
       },
       {
         "id": 37,
+        "quickQuizz": false,
         "part": "Parte VIII — Textos sagrados e autoridade religiosa",
         "text": "Acreditas que existiram profetas ou mensageiros divinos?",
         "options": [
@@ -2300,6 +2322,7 @@
       },
       {
         "id": 38,
+        "quickQuizz": false,
         "part": "Parte VIII — Textos sagrados e autoridade religiosa",
         "text": "Como encaras a existência de uma autoridade religiosa central?",
         "options": [
@@ -2352,6 +2375,7 @@
       },
       {
         "id": 39,
+        "quickQuizz": false,
         "part": "Parte VIII — Textos sagrados e autoridade religiosa",
         "text": "Acreditas que uma religião pode possuir toda a verdade espiritual?",
         "options": [
@@ -2402,6 +2426,7 @@
       },
       {
         "id": 40,
+        "quickQuizz": false,
         "part": "Parte VIII — Textos sagrados e autoridade religiosa",
         "text": "O que valorizas mais num ensinamento religioso?",
         "options": [
@@ -2468,6 +2493,7 @@
       },
       {
         "id": 41,
+        "quickQuizz": false,
         "part": "Parte IX — Propósito da existência",
         "text": "Qual consideras ser o principal propósito da vida?",
         "options": [
@@ -2530,6 +2556,7 @@
       },
       {
         "id": 42,
+        "quickQuizz": false,
         "part": "Parte IX — Propósito da existência",
         "text": "Acreditas que o sofrimento tem um significado espiritual?",
         "options": [
@@ -2715,6 +2742,7 @@
       },
       {
         "id": 45,
+        "quickQuizz": false,
         "part": "Parte IX — Propósito da existência",
         "text": "Como imaginas a humanidade no futuro espiritual?",
         "options": [
@@ -2774,6 +2802,7 @@
       },
       {
         "id": 46,
+        "quickQuizz": false,
         "part": "Parte X — Identidade religiosa e visão pessoal",
         "text": "Qual das seguintes tradições ou filosofias desperta maior curiosidade em ti?",
         "options": [
@@ -2979,6 +3008,7 @@
       },
       {
         "id": 49,
+        "quickQuizz": false,
         "part": "Parte X — Identidade religiosa e visão pessoal",
         "text": "Se descobrisses que uma religião contradiz algumas das tuas crenças pessoais, o que farias?",
         "options": [
