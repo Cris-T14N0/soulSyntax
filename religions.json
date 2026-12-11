@@ -1,0 +1,162 @@
+[
+  {
+    "id": 1,
+    "name": "Christianity",
+    "name_pt": "Cristianismo",
+    "theology": "Um Deus pessoal e criador, revelado em Jesus Cristo e na Trindade.",
+    "philosophy": "Amor, graça, fé e salvação; a pessoa humana tem dignidade e livre-arbítrio.",
+    "spirituality": "Oração, sacramentalidade, comunidade e relação pessoal com Deus."
+  },
+  {
+    "id": 2,
+    "name": "Islam",
+    "name_pt": "Islão",
+    "theology": "Monoteísmo estrito (tawhid): Allah é único, transcendente e misericordioso.",
+    "philosophy": "Submissão à vontade divina, justiça, comunidade e responsabilidade moral.",
+    "spirituality": "Oração cinco vezes ao dia, jejum, esmola, peregrinação e leitura do Corão."
+  },
+  {
+    "id": 3,
+    "name": "Hinduism",
+    "name_pt": "Hinduísmo",
+    "theology": "Brahman como realidade última, com muitas divindades e manifestações.",
+    "philosophy": "Dharma, karma e moksha; o divino está presente em toda a vida.",
+    "spirituality": "Devoção, meditação, rituais e caminhos de libertação do samsara."
+  },
+  {
+    "id": 4,
+    "name": "Buddhism",
+    "name_pt": "Budismo",
+    "theology": "Não-centrado num criador; busca a libertação do sofrimento e do ego.",
+    "philosophy": "Impermanência, não-eu (anatta), compaixão e o caminho óctuplo.",
+    "spirituality": "Meditação, atenção plena e cultivo de sabedoria e compaixão."
+  },
+  {
+    "id": 5,
+    "name": "Traditional Chinese religions",
+    "name_pt": "Religiões tradicionais chinesas",
+    "theology": "Céu (Tian), divindades locais e antepassados num cosmos harmonioso.",
+    "philosophy": "Equilíbrio, harmonia social, reverência e moral de inspiração cósmica.",
+    "spirituality": "Rituais, veneração dos antepassados, adivinhação e festivais."
+  },
+  {
+    "id": 6,
+    "name": "Ethnic and indigenous religions",
+    "name_pt": "Religiões étnicas e indígenas",
+    "theology": "Cosmos animado por espíritos, forças e presenças sagradas na natureza.",
+    "philosophy": "Comunidade, tradição oral, reciprocidade e respeito pelos seres vivos.",
+    "spirituality": "Xamanismo, rituais comunitários e ligação aos antepassados."
+  },
+  {
+    "id": 7,
+    "name": "Sikhism",
+    "name_pt": "Sikhismo",
+    "theology": "Um só Deus (Ik Onkar), sem imagem, presente em toda a criação.",
+    "philosophy": "Igualdade, serviço (seva), honestidade e justiça social.",
+    "spirituality": "Meditação no nome divino, canto, oração e serviço comunitário."
+  },
+  {
+    "id": 8,
+    "name": "Judaism",
+    "name_pt": "Judaísmo",
+    "theology": "Um Deus único, criador e fiel à aliança com o povo de Israel.",
+    "philosophy": "Tora, mandamentos (mitzvot), justiça e vida ética neste mundo.",
+    "spirituality": "Oração, estudo, observância religiosa e vida comunitária."
+  },
+  {
+    "id": 9,
+    "name": "Spiritism",
+    "name_pt": "Espiritismo",
+    "theology": "Um Deus único, espíritos e a comunicabilidade entre vivos e mortos.",
+    "philosophy": "Evolução do espírito, caridade, razão e responsabilidade moral.",
+    "spirituality": "Mediunidade, estudo, oração e prática da caridade."
+  },
+  {
+    "id": 10,
+    "name": "Bahá'í Faith",
+    "name_pt": "Fé Bahá'í",
+    "theology": "Um Deus e uma revelação progressiva através de vários mensageiros.",
+    "philosophy": "Unidade da humanidade, igualdade, paz e concordância entre religiões.",
+    "spirituality": "Oração diária, estudo, serviço à humanidade e vida comunitária."
+  },
+  {
+    "id": 11,
+    "name": "Jainism",
+    "name_pt": "Jainismo",
+    "theology": "Sem criador supremo; cosmos eterno com seres e leis próprias.",
+    "philosophy": "Ahimsa (não-violência), ascetismo, karma e libertação do ciclo.",
+    "spirituality": "Voto de não-violência, disciplina, meditação e desapego."
+  },
+  {
+    "id": 12,
+    "name": "Shinto",
+    "name_pt": "Xintoísmo",
+    "theology": "Kami: espíritos e presenças sagradas na natureza e nos antepassados.",
+    "philosophy": "Pureza, harmonia, reverência e celebração da vida presente.",
+    "spirituality": "Rituais de purificação, festivais e veneração dos antepassados."
+  },
+  {
+    "id": 13,
+    "name": "Cao Dai",
+    "name_pt": "Cao Dai",
+    "theology": "Um Deus supremo, espíritos e a síntese de várias tradições.",
+    "philosophy": "Universalidade, karma, evolução espiritual e harmonia entre religiões.",
+    "spirituality": "Meditação, rituais, veneração dos antepassados e vegetarianismo."
+  },
+  {
+    "id": 14,
+    "name": "Tenrikyo",
+    "name_pt": "Tenrikyo",
+    "theology": "Um Deus parental (Tenri-O-no-Mikoto) que deseja a alegria humana.",
+    "philosophy": "Vida alegre, serviço, gratidão e cuidado mútuo.",
+    "spirituality": "Oração, serviço (hinokishin) e práticas de ajuda ao próximo."
+  },
+  {
+    "id": 15,
+    "name": "Zoroastrianism",
+    "name_pt": "Zoroastrismo",
+    "theology": "Ahura Mazda, um Deus sábio, em dualidade cósmica com o mal.",
+    "philosophy": "Bons pensamentos, boas palavras e boas ações; livre-arbítrio e justiça.",
+    "spirituality": "Oração, ritual do fogo, pureza e vida ética."
+  },
+  {
+    "id": 16,
+    "name": "Rastafari",
+    "name_pt": "Rastafári",
+    "theology": "Jah (Deus), presente na história e na pessoa do imperador.",
+    "philosophy": "Libertação, justiça social, regresso a Zion e vida natural.",
+    "spirituality": "Cântico, meditação/reasoning, comunidade e resistência a Babilónia."
+  },
+  {
+    "id": 17,
+    "name": "Taoism",
+    "name_pt": "Taoismo",
+    "theology": "O Tao, princípio impessoal e inefável que ordena o cosmos.",
+    "philosophy": "Wu wei (não-ação), simplicidade, harmonia e equilíbrio yin-yang.",
+    "spirituality": "Contemplação da natureza, respiração, rituais e longevidade."
+  },
+  {
+    "id": 18,
+    "name": "Confucianism",
+    "name_pt": "Confucionismo",
+    "theology": "Centrado no Céu e na ordem moral, sem um Deus pessoal central.",
+    "philosophy": "Humanismo, virtude, educação, harmonia social e piedade filial.",
+    "spirituality": "Rituais (li), estudo, autodisciplina e cultivo das relações."
+  },
+  {
+    "id": 19,
+    "name": "Cheondoism",
+    "name_pt": "Cheondoísmo",
+    "theology": "Um Deus (Hanulnim) presente na natureza e no próprio ser humano.",
+    "philosophy": "Unidade entre religiões, igualdade, dignidade humana e harmonia.",
+    "spirituality": "Meditação, oração e prática de uma vida moral e socialmente justa."
+  },
+  {
+    "id": 20,
+    "name": "Yiguandao",
+    "name_pt": "Yiguandao",
+    "theology": "Um Deus supremo e a síntese de tradições confucianas, budistas e taoistas.",
+    "philosophy": "Salvação universal, moral, vegetarianismo e harmonia.",
+    "spirituality": "Rituais, oração, estudo dos ensinamentos e vida comunitária."
+  }
+]

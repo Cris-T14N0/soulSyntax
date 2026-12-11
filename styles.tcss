@@ -1,0 +1,141 @@
+/* ============================================================
+   Estilos globais da app soulSyntax (Textual CSS / TCSS).
+   As cores $surface, $panel, $accent, etc. são variáveis do tema.
+   ============================================================ */
+
+/* Fundo de todos os ecrãs. */
+Screen {
+    background: $surface;
+}
+
+/* ---------- ecrã de autenticação (AuthScreen) ---------- */
+
+/* Centra a caixa de login no meio do ecrã. */
+AuthScreen {
+    align: center middle;
+}
+
+/* Caixa do formulário de login/registo. */
+#auth-box {
+    width: 40;
+    height: auto;
+    padding: 1 2;
+    background: $panel;
+    border: round $accent;
+}
+
+/* Título "soulSyntax Quiz". */
+#auth-title {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 1;
+}
+
+/* Linha que contém os botões. */
+#auth-buttons {
+    height: auto;
+    margin-top: 1;
+}
+
+/* Espaço entre os botões. */
+#auth-buttons Button {
+    margin-right: 2;
+}
+
+/* Label onde aparecem as mensagens de erro. */
+#auth-msg {
+    margin-top: 1;
+}
+
+/* ---------- ecrã principal (HomeScreen) ---------- */
+
+/* Corpo dividido em área principal + barra lateral. */
+#body-container {
+    layout: horizontal;
+    height: 1fr;
+}
+
+/* Área principal (ocupa o espaço restante). */
+#main-space {
+    width: 1fr;
+    height: 100%;
+    background: $boost;
+    color: $text;
+    padding: 2;
+}
+
+/* Barra lateral direita com o perfil e o logout. */
+#right-bar {
+    width: 35;
+    height: 100%;
+    background: $panel;
+    color: $text;
+    padding: 2;
+    border-left: vkey $accent;
+}
+
+/* Texto de boas-vindas na área principal. */
+#main-text {
+    height: auto;
+    margin-bottom: 1;
+}
+
+/* ---------- ecrã do quiz (QuizScreen) ---------- */
+
+/* Área com scroll para perguntas e opções. */
+#quiz-box {
+    width: 100%;
+    height: 1fr;
+    padding: 1 4;
+    background: $surface;
+}
+
+/* Título do quiz. */
+#quiz-title {
+    text-style: bold;
+}
+
+/* Contador ("Pergunta X de Y") e nome da parte. */
+#quiz-progress {
+    color: $text-muted;
+}
+
+#quiz-part {
+    color: $accent;
+    margin-top: 1;
+}
+
+/* Texto da pergunta. */
+#quiz-question {
+    margin: 1 0;
+    text-style: bold;
+}
+
+/* Cada opção ocupa toda a largura e fica com espaço por baixo. */
+.option {
+    width: 100%;
+    height: auto;
+    margin-bottom: 1;
+}
+
+/* ---------- ecrã de resultados (ResultScreen) ---------- */
+
+/* Contém a área do ranking (com scroll) e o botão fixo por baixo. */
+#result-container {
+    width: 100%;
+    height: 1fr;
+    padding: 1 4;
+}
+
+/* Área com scroll para o ranking e as análises. */
+#result-box {
+    width: 100%;
+    height: 1fr;
+    background: $surface;
+}
+
+/* Texto do resultado. */
+#result-text {
+    height: auto;
+    margin-bottom: 1;
+}

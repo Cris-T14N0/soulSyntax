@@ -1,0 +1,3099 @@
+[
+  {
+    "id": 1,
+    "title": "Teste de Afinidade Religiosa",
+    "description": "Questionário de 50 perguntas que compara as tuas respostas com 20 tradições religiosas e filosóficas.",
+    "questions": [
+      {
+        "id": 1,
+        "part": "Parte I — Deus e divindade",
+        "text": "Qual destas afirmações está mais próxima daquilo em que acreditas?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Existe apenas um Deus, consciente, pessoal e criador de tudo.",
+            "weights": {
+              "1": 3,
+              "2": 3,
+              "8": 3,
+              "7": 3,
+              "15": 2,
+              "10": 2,
+              "19": 2
+            }
+          },
+          {
+            "key": "B",
+            "text": "Existe um único Deus, mas não necessariamente com características humanas ou pessoais.",
+            "weights": {
+              "2": 3,
+              "15": 2,
+              "8": 2,
+              "9": 2,
+              "10": 2,
+              "7": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Existem vários deuses ou divindades reais.",
+            "weights": {
+              "3": 3,
+              "5": 2,
+              "6": 2,
+              "12": 2,
+              "13": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Existe uma força divina universal presente em tudo.",
+            "weights": {
+              "17": 3,
+              "3": 2,
+              "10": 1,
+              "4": 1,
+              "5": 1,
+              "18": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Deus e o universo são, de alguma forma, a mesma realidade.",
+            "weights": {
+              "17": 3,
+              "3": 2,
+              "10": 1,
+              "4": 1,
+              "19": 1
+            }
+          },
+          {
+            "key": "F",
+            "text": "Existem espíritos, entidades ou forças sobrenaturais, mas não necessariamente um Deus supremo.",
+            "weights": {
+              "6": 3,
+              "12": 3,
+              "5": 2,
+              "9": 2,
+              "4": 2,
+              "17": 1
+            }
+          },
+          {
+            "key": "G",
+            "text": "Não acredito em Deus ou divindades.",
+            "weights": {
+              "4": 3,
+              "11": 2,
+              "18": 2,
+              "17": 1
+            }
+          },
+          {
+            "key": "H",
+            "text": "Não sei se Deus existe, mas estou aberto a essa possibilidade.",
+            "weights": {
+              "4": 1,
+              "18": 1,
+              "17": 1,
+              "10": 1
+            }
+          },
+          {
+            "key": "I",
+            "text": "Outra visão.",
+            "weights": {}
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "part": "Parte I — Deus e divindade",
+        "text": "Acreditas que Deus (ou os deuses) intervém diretamente na vida humana?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Sim, intervém frequentemente.",
+            "weights": {
+              "1": 2,
+              "2": 2,
+              "8": 2,
+              "7": 2,
+              "19": 2,
+              "6": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Sim, mas apenas em determinadas circunstâncias.",
+            "weights": {
+              "1": 2,
+              "2": 2,
+              "8": 2,
+              "15": 2,
+              "16": 1,
+              "10": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Intervém através de leis espirituais e universais.",
+            "weights": {
+              "9": 2,
+              "10": 2,
+              "4": 1,
+              "3": 1,
+              "17": 1,
+              "15": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Não, o universo funciona independentemente de qualquer intervenção divina.",
+            "weights": {
+              "4": 2,
+              "11": 2,
+              "17": 2,
+              "18": 2,
+              "3": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Não sei.",
+            "weights": {
+              "18": 1,
+              "4": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "part": "Parte I — Deus e divindade",
+        "text": "Se existir um Deus supremo, como imaginas a sua natureza?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Uma entidade pessoal que ama, comunica e estabelece relações com os humanos.",
+            "weights": {
+              "1": 3,
+              "2": 3,
+              "8": 3,
+              "7": 3,
+              "16": 2,
+              "19": 2,
+              "10": 2
+            }
+          },
+          {
+            "key": "B",
+            "text": "Uma entidade omnipotente, omnisciente e transcendente.",
+            "weights": {
+              "2": 3,
+              "1": 2,
+              "8": 2,
+              "15": 2,
+              "7": 2,
+              "10": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Uma consciência universal presente em todos os seres.",
+            "weights": {
+              "3": 2,
+              "17": 2,
+              "4": 1,
+              "13": 1,
+              "10": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Uma realidade impessoal que ultrapassa a compreensão humana.",
+            "weights": {
+              "17": 3,
+              "4": 2,
+              "18": 1,
+              "3": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Uma força criadora que não interfere no mundo.",
+            "weights": {
+              "17": 2,
+              "11": 1,
+              "18": 1,
+              "4": 1
+            }
+          },
+          {
+            "key": "F",
+            "text": "Não acredito necessariamente num Deus supremo.",
+            "weights": {
+              "4": 3,
+              "11": 2,
+              "17": 2,
+              "18": 2,
+              "6": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "part": "Parte I — Deus e divindade",
+        "text": "Consideras possível que existam várias manifestações de uma mesma divindade?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Sim, diferentes deuses podem representar manifestações de uma realidade divina.",
+            "weights": {
+              "3": 3,
+              "13": 2,
+              "10": 2,
+              "5": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Sim, mas existe apenas um Deus verdadeiro.",
+            "weights": {
+              "1": 2,
+              "2": 2,
+              "7": 2,
+              "8": 2,
+              "15": 2
+            }
+          },
+          {
+            "key": "C",
+            "text": "Não, existe apenas um Deus e não possui outras manifestações.",
+            "weights": {
+              "2": 3,
+              "8": 3,
+              "7": 2,
+              "1": 2,
+              "15": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Sim, o divino manifesta-se de inúmeras formas na natureza.",
+            "weights": {
+              "6": 3,
+              "12": 3,
+              "5": 2,
+              "17": 2,
+              "3": 2
+            }
+          },
+          {
+            "key": "E",
+            "text": "Não acredito em divindades.",
+            "weights": {
+              "4": 3,
+              "11": 2,
+              "18": 2,
+              "17": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "part": "Parte I — Deus e divindade",
+        "text": "Acreditas que os seres humanos podem estabelecer uma ligação direta com o divino?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Sim, através da oração.",
+            "weights": {
+              "1": 3,
+              "2": 3,
+              "8": 3,
+              "7": 2,
+              "16": 1,
+              "19": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Sim, através da meditação e contemplação.",
+            "weights": {
+              "4": 3,
+              "3": 2,
+              "17": 2,
+              "10": 1,
+              "11": 1,
+              "9": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Sim, através de rituais e cerimónias.",
+            "weights": {
+              "5": 2,
+              "6": 2,
+              "12": 2,
+              "3": 2,
+              "13": 1,
+              "8": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Sim, através da natureza e da consciência interior.",
+            "weights": {
+              "17": 3,
+              "12": 3,
+              "6": 2,
+              "3": 2,
+              "4": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Não existe necessariamente uma entidade divina com quem estabelecer contacto.",
+            "weights": {
+              "4": 2,
+              "11": 2,
+              "18": 2,
+              "17": 1
+            }
+          },
+          {
+            "key": "F",
+            "text": "Não sei.",
+            "weights": {
+              "18": 1,
+              "4": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "part": "Parte II — Origem e natureza do universo",
+        "text": "Como acreditas que o universo começou?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Foi criado por Deus.",
+            "weights": {
+              "1": 3,
+              "2": 3,
+              "8": 3,
+              "7": 3,
+              "15": 2,
+              "10": 2,
+              "19": 2
+            }
+          },
+          {
+            "key": "B",
+            "text": "É eterno e nunca teve um princípio absoluto.",
+            "weights": {
+              "3": 2,
+              "4": 2,
+              "17": 2,
+              "11": 2,
+              "18": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Passa por ciclos intermináveis de criação e destruição.",
+            "weights": {
+              "3": 3,
+              "4": 2,
+              "17": 2,
+              "5": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Surgiu através de processos naturais.",
+            "weights": {
+              "4": 3,
+              "18": 2,
+              "17": 2,
+              "11": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "É uma manifestação de uma realidade espiritual superior.",
+            "weights": {
+              "17": 2,
+              "3": 2,
+              "10": 1,
+              "9": 1,
+              "13": 1
+            }
+          },
+          {
+            "key": "F",
+            "text": "Não sei.",
+            "weights": {
+              "18": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "part": "Parte II — Origem e natureza do universo",
+        "text": "Acreditas que o universo possui uma finalidade?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Sim, faz parte de um plano divino.",
+            "weights": {
+              "1": 3,
+              "2": 3,
+              "8": 2,
+              "7": 2,
+              "15": 2,
+              "19": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Sim, existe um processo de evolução espiritual.",
+            "weights": {
+              "9": 2,
+              "4": 2,
+              "3": 2,
+              "10": 2,
+              "14": 1,
+              "19": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Sim, procura naturalmente o equilíbrio e a harmonia.",
+            "weights": {
+              "17": 3,
+              "18": 2,
+              "12": 2,
+              "5": 2,
+              "6": 2
+            }
+          },
+          {
+            "key": "D",
+            "text": "Não necessariamente, a existência não precisa de uma finalidade.",
+            "weights": {
+              "4": 2,
+              "18": 2,
+              "11": 2,
+              "17": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Não sei.",
+            "weights": {
+              "18": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "part": "Parte II — Origem e natureza do universo",
+        "text": "Como interpretas a natureza?",
+        "options": [
+          {
+            "key": "A",
+            "text": "É uma criação divina.",
+            "weights": {
+              "1": 2,
+              "2": 2,
+              "8": 2,
+              "7": 2,
+              "15": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "É uma manifestação do divino.",
+            "weights": {
+              "3": 2,
+              "17": 2,
+              "10": 1,
+              "13": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "É sagrada e possui uma dimensão espiritual própria.",
+            "weights": {
+              "6": 3,
+              "12": 3,
+              "3": 2,
+              "5": 2,
+              "11": 1,
+              "17": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "É um sistema natural sem significado sobrenatural.",
+            "weights": {
+              "4": 2,
+              "18": 2,
+              "11": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "É uma realidade que deve ser respeitada e preservada por razões éticas.",
+            "weights": {
+              "18": 2,
+              "4": 1,
+              "11": 1,
+              "17": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "part": "Parte II — Origem e natureza do universo",
+        "text": "Acreditas que existem dimensões ou mundos espirituais além do mundo físico?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Sim, existem vários planos espirituais.",
+            "weights": {
+              "9": 3,
+              "13": 2,
+              "3": 1,
+              "10": 1,
+              "14": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Sim, existe um céu e/ou inferno.",
+            "weights": {
+              "1": 3,
+              "2": 3,
+              "8": 2,
+              "15": 2,
+              "7": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Sim, existem diferentes mundos associados ao ciclo de renascimentos.",
+            "weights": {
+              "3": 3,
+              "4": 2,
+              "7": 2,
+              "11": 2
+            }
+          },
+          {
+            "key": "D",
+            "text": "Sim, existe um mundo espiritual habitado por espíritos e antepassados.",
+            "weights": {
+              "6": 3,
+              "12": 2,
+              "5": 2,
+              "13": 1,
+              "9": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Não acredito nisso.",
+            "weights": {
+              "4": 2,
+              "18": 2,
+              "11": 2,
+              "17": 1
+            }
+          },
+          {
+            "key": "F",
+            "text": "Não sei.",
+            "weights": {
+              "18": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "part": "Parte II — Origem e natureza do universo",
+        "text": "Qual destas ideias sobre o universo te atrai mais?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Um universo criado e governado por Deus.",
+            "weights": {
+              "1": 3,
+              "2": 3,
+              "8": 2,
+              "7": 2,
+              "15": 2,
+              "19": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Um universo eterno, organizado por leis cósmicas.",
+            "weights": {
+              "17": 2,
+              "3": 2,
+              "18": 1,
+              "11": 1,
+              "4": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Um universo composto por múltiplas dimensões e realidades.",
+            "weights": {
+              "9": 2,
+              "13": 2,
+              "3": 1,
+              "4": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Um universo em constante transformação e renovação.",
+            "weights": {
+              "17": 2,
+              "3": 1,
+              "4": 1,
+              "5": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Um universo natural sem propósito sobrenatural.",
+            "weights": {
+              "4": 3,
+              "18": 2,
+              "11": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 11,
+        "part": "Parte III — Morte e vida depois da morte",
+        "text": "O que acreditas que acontece depois da morte?",
+        "options": [
+          {
+            "key": "A",
+            "text": "A alma vai para o céu ou inferno.",
+            "weights": {
+              "1": 3,
+              "2": 3,
+              "8": 1,
+              "15": 2,
+              "7": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "A alma reencarna noutro corpo.",
+            "weights": {
+              "3": 3,
+              "4": 2,
+              "7": 2,
+              "11": 2,
+              "9": 2,
+              "13": 2
+            }
+          },
+          {
+            "key": "C",
+            "text": "A consciência continua noutro plano espiritual.",
+            "weights": {
+              "9": 3,
+              "13": 2,
+              "10": 1,
+              "6": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Existe uma união com uma realidade divina universal.",
+            "weights": {
+              "17": 2,
+              "3": 2,
+              "4": 1,
+              "10": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "A consciência individual termina.",
+            "weights": {
+              "4": 2,
+              "18": 2,
+              "11": 1,
+              "17": 1
+            }
+          },
+          {
+            "key": "F",
+            "text": "Não sei.",
+            "weights": {
+              "18": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 12,
+        "part": "Parte III — Morte e vida depois da morte",
+        "text": "Acreditas na reencarnação?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Sim, é uma realidade fundamental da existência.",
+            "weights": {
+              "3": 3,
+              "4": 2,
+              "7": 2,
+              "11": 2,
+              "9": 2,
+              "13": 2
+            }
+          },
+          {
+            "key": "B",
+            "text": "Sim, mas não necessariamente em todas as circunstâncias.",
+            "weights": {
+              "3": 1,
+              "4": 1,
+              "9": 1,
+              "10": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Talvez, mas não tenho certezas.",
+            "weights": {
+              "9": 1,
+              "3": 1,
+              "4": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Não, existe apenas uma vida terrena.",
+            "weights": {
+              "1": 2,
+              "2": 2,
+              "8": 2,
+              "15": 1,
+              "18": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Não sei.",
+            "weights": {
+              "18": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 13,
+        "part": "Parte III — Morte e vida depois da morte",
+        "text": "Acreditas que as nossas ações influenciam o destino depois da morte?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Sim, através do julgamento divino.",
+            "weights": {
+              "1": 3,
+              "2": 3,
+              "8": 2,
+              "15": 2,
+              "7": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Sim, através do karma.",
+            "weights": {
+              "3": 3,
+              "4": 2,
+              "7": 2,
+              "11": 2,
+              "9": 2,
+              "13": 2,
+              "5": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Sim, através da evolução espiritual.",
+            "weights": {
+              "9": 2,
+              "10": 1,
+              "4": 1,
+              "3": 1,
+              "14": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Sim, através da relação com os antepassados e o mundo espiritual.",
+            "weights": {
+              "6": 3,
+              "12": 2,
+              "5": 2
+            }
+          },
+          {
+            "key": "E",
+            "text": "Não existe necessariamente um destino depois da morte.",
+            "weights": {
+              "4": 2,
+              "18": 2,
+              "17": 1
+            }
+          },
+          {
+            "key": "F",
+            "text": "Não sei.",
+            "weights": {
+              "18": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 14,
+        "part": "Parte III — Morte e vida depois da morte",
+        "text": "Acreditas que é possível comunicar com os mortos?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Sim, os espíritos podem comunicar com os vivos.",
+            "weights": {
+              "9": 3,
+              "13": 2,
+              "6": 2,
+              "5": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Sim, mas apenas em circunstâncias especiais.",
+            "weights": {
+              "9": 1,
+              "6": 1,
+              "13": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Sim, através dos antepassados e de tradições espirituais.",
+            "weights": {
+              "6": 3,
+              "5": 2,
+              "12": 2,
+              "13": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Não, essa comunicação não é possível.",
+            "weights": {
+              "1": 1,
+              "2": 1,
+              "8": 1,
+              "4": 1,
+              "18": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Não sei.",
+            "weights": {
+              "18": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 15,
+        "part": "Parte III — Morte e vida depois da morte",
+        "text": "Qual destas possibilidades consideras mais desejável?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Viver eternamente na presença de Deus.",
+            "weights": {
+              "1": 3,
+              "2": 3,
+              "8": 2,
+              "7": 2,
+              "15": 2
+            }
+          },
+          {
+            "key": "B",
+            "text": "Libertar-me do ciclo de renascimentos.",
+            "weights": {
+              "3": 2,
+              "4": 3,
+              "11": 2
+            }
+          },
+          {
+            "key": "C",
+            "text": "Alcançar uma existência espiritual mais elevada.",
+            "weights": {
+              "9": 2,
+              "10": 2,
+              "4": 1,
+              "3": 1,
+              "14": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Regressar à natureza ou à realidade universal.",
+            "weights": {
+              "17": 3,
+              "3": 2,
+              "6": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Reencarnar e continuar a evolução espiritual.",
+            "weights": {
+              "3": 2,
+              "9": 2,
+              "7": 1,
+              "13": 1
+            }
+          },
+          {
+            "key": "F",
+            "text": "Não tenho preferência.",
+            "weights": {
+              "18": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 16,
+        "part": "Parte IV — Alma, consciência e identidade",
+        "text": "Acreditas que os seres humanos possuem uma alma?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Sim, uma alma individual e eterna.",
+            "weights": {
+              "1": 3,
+              "2": 3,
+              "8": 2,
+              "7": 2,
+              "15": 2
+            }
+          },
+          {
+            "key": "B",
+            "text": "Sim, uma essência espiritual que evolui.",
+            "weights": {
+              "9": 2,
+              "3": 2,
+              "4": 1,
+              "10": 1,
+              "7": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Sim, mas a alma não é permanente e imutável.",
+            "weights": {
+              "4": 3,
+              "11": 1,
+              "17": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Existe uma consciência universal da qual fazemos parte.",
+            "weights": {
+              "3": 2,
+              "17": 2,
+              "4": 1,
+              "10": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Não, somos inteiramente seres biológicos.",
+            "weights": {
+              "4": 2,
+              "18": 2,
+              "11": 1
+            }
+          },
+          {
+            "key": "F",
+            "text": "Não sei.",
+            "weights": {
+              "18": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 17,
+        "part": "Parte IV — Alma, consciência e identidade",
+        "text": "Acreditas que todos os seres vivos possuem uma dimensão espiritual?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Sim, todos os seres vivos possuem alma.",
+            "weights": {
+              "3": 2,
+              "11": 3,
+              "6": 2,
+              "12": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Sim, mas existem diferentes níveis de consciência espiritual.",
+            "weights": {
+              "4": 2,
+              "9": 1,
+              "3": 1,
+              "7": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Sim, toda a natureza participa de uma realidade divina.",
+            "weights": {
+              "17": 2,
+              "3": 2,
+              "12": 2,
+              "6": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Não necessariamente, apenas os seres humanos possuem alma.",
+            "weights": {
+              "1": 2,
+              "2": 2,
+              "8": 2,
+              "15": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Não acredito em almas.",
+            "weights": {
+              "4": 2,
+              "18": 2,
+              "11": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 18,
+        "part": "Parte IV — Alma, consciência e identidade",
+        "text": "O que consideras que constitui verdadeiramente o ser humano?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Corpo, alma e espírito.",
+            "weights": {
+              "1": 3,
+              "2": 2,
+              "8": 2,
+              "15": 1,
+              "9": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Corpo e consciência.",
+            "weights": {
+              "4": 2,
+              "18": 2
+            }
+          },
+          {
+            "key": "C",
+            "text": "Uma essência espiritual temporariamente ligada a um corpo.",
+            "weights": {
+              "9": 2,
+              "3": 2,
+              "4": 1,
+              "10": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Uma manifestação individual de uma consciência universal.",
+            "weights": {
+              "3": 2,
+              "17": 2,
+              "10": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Uma combinação de fatores biológicos, psicológicos e sociais.",
+            "weights": {
+              "4": 2,
+              "18": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": 19,
+        "part": "Parte IV — Alma, consciência e identidade",
+        "text": "Acreditas que os seres humanos podem atingir um estado espiritual superior?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Sim, através da graça e da relação com Deus.",
+            "weights": {
+              "1": 3,
+              "2": 3,
+              "8": 2,
+              "7": 2,
+              "15": 2
+            }
+          },
+          {
+            "key": "B",
+            "text": "Sim, através da iluminação.",
+            "weights": {
+              "4": 3,
+              "3": 1,
+              "10": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Sim, através da evolução da alma.",
+            "weights": {
+              "9": 2,
+              "3": 2,
+              "7": 1,
+              "13": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Sim, através do conhecimento, disciplina e virtude.",
+            "weights": {
+              "18": 3,
+              "17": 1,
+              "11": 1,
+              "8": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Não existe necessariamente um estado espiritual superior.",
+            "weights": {
+              "4": 2,
+              "18": 1,
+              "17": 1
+            }
+          },
+          {
+            "key": "F",
+            "text": "Não sei.",
+            "weights": {
+              "18": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 20,
+        "part": "Parte IV — Alma, consciência e identidade",
+        "text": "Consideras que a consciência pode existir independentemente do cérebro?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Sim, definitivamente.",
+            "weights": {
+              "9": 3,
+              "3": 1,
+              "6": 1,
+              "10": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Sim, provavelmente.",
+            "weights": {
+              "9": 2,
+              "3": 1,
+              "4": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Talvez, mas não tenho certezas.",
+            "weights": {
+              "9": 1,
+              "4": 1,
+              "3": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Não, a consciência depende do cérebro.",
+            "weights": {
+              "4": 2,
+              "18": 2,
+              "11": 1,
+              "17": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Não sei.",
+            "weights": {
+              "18": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 21,
+        "part": "Parte V — Moralidade, karma e justiça",
+        "text": "De onde acreditas que vem a moralidade?",
+        "options": [
+          {
+            "key": "A",
+            "text": "De Deus e dos seus mandamentos.",
+            "weights": {
+              "1": 3,
+              "2": 3,
+              "8": 3,
+              "7": 2,
+              "15": 2
+            }
+          },
+          {
+            "key": "B",
+            "text": "De princípios universais e eternos.",
+            "weights": {
+              "10": 1,
+              "7": 1,
+              "15": 1,
+              "18": 1,
+              "3": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Da compaixão e da compreensão do sofrimento.",
+            "weights": {
+              "4": 3,
+              "11": 2,
+              "1": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Da natureza e da ordem universal.",
+            "weights": {
+              "17": 2,
+              "3": 1,
+              "6": 1,
+              "12": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Da razão e da consciência humana.",
+            "weights": {
+              "18": 3,
+              "4": 1,
+              "11": 1
+            }
+          },
+          {
+            "key": "F",
+            "text": "Da tradição e dos antepassados.",
+            "weights": {
+              "6": 2,
+              "5": 2,
+              "8": 1,
+              "12": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 22,
+        "part": "Parte V — Moralidade, karma e justiça",
+        "text": "Acreditas na existência de pecado?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Sim, existem transgressões contra a vontade divina.",
+            "weights": {
+              "1": 3,
+              "2": 3,
+              "8": 2,
+              "15": 2
+            }
+          },
+          {
+            "key": "B",
+            "text": "Sim, existem ações que prejudicam a evolução espiritual.",
+            "weights": {
+              "9": 2,
+              "3": 1,
+              "4": 1,
+              "7": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Não exatamente; existem ações prejudiciais e consequências naturais.",
+            "weights": {
+              "4": 2,
+              "18": 2,
+              "17": 1,
+              "11": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "O conceito de pecado depende da cultura e da sociedade.",
+            "weights": {
+              "18": 2,
+              "4": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Não acredito em pecado.",
+            "weights": {
+              "4": 1,
+              "18": 2,
+              "11": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 23,
+        "part": "Parte V — Moralidade, karma e justiça",
+        "text": "Acreditas no karma?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Sim, todas as ações têm consequências espirituais.",
+            "weights": {
+              "9": 2,
+              "3": 2,
+              "4": 1,
+              "7": 1,
+              "11": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Sim, influencia futuras reencarnações.",
+            "weights": {
+              "3": 3,
+              "7": 2,
+              "11": 2,
+              "9": 2,
+              "4": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Sim, mas interpreto-o como uma lei de causa e efeito.",
+            "weights": {
+              "4": 2,
+              "17": 1,
+              "9": 1,
+              "18": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Não, existe apenas a responsabilidade moral pelas nossas ações.",
+            "weights": {
+              "1": 1,
+              "2": 1,
+              "8": 1,
+              "18": 2,
+              "15": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Não sei.",
+            "weights": {
+              "18": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 24,
+        "part": "Parte V — Moralidade, karma e justiça",
+        "text": "Qual destas virtudes consideras mais importante?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Fé.",
+            "weights": {
+              "1": 2,
+              "2": 2,
+              "8": 1,
+              "7": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Compaixão.",
+            "weights": {
+              "4": 3,
+              "11": 2,
+              "1": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Sabedoria.",
+            "weights": {
+              "4": 1,
+              "18": 2,
+              "17": 1,
+              "3": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Justiça.",
+            "weights": {
+              "2": 2,
+              "8": 2,
+              "15": 1,
+              "18": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Humildade.",
+            "weights": {
+              "4": 1,
+              "18": 1,
+              "1": 1,
+              "2": 1
+            }
+          },
+          {
+            "key": "F",
+            "text": "Autodisciplina.",
+            "weights": {
+              "11": 2,
+              "18": 2,
+              "15": 1
+            }
+          },
+          {
+            "key": "G",
+            "text": "Harmonia.",
+            "weights": {
+              "17": 3,
+              "18": 2,
+              "12": 1,
+              "5": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 25,
+        "part": "Parte V — Moralidade, karma e justiça",
+        "text": "Como consideras que devemos tratar os animais?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Com respeito, mas os seres humanos possuem uma posição especial.",
+            "weights": {
+              "1": 2,
+              "2": 2,
+              "8": 2,
+              "15": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Todos os seres vivos merecem igual respeito moral.",
+            "weights": {
+              "11": 3,
+              "4": 2,
+              "3": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Devemos evitar causar sofrimento desnecessário.",
+            "weights": {
+              "4": 2,
+              "18": 2,
+              "11": 2,
+              "17": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Os animais possuem uma dimensão espiritual.",
+            "weights": {
+              "6": 2,
+              "12": 2,
+              "3": 1,
+              "11": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Devemos respeitá-los enquanto parte do equilíbrio natural.",
+            "weights": {
+              "17": 2,
+              "12": 1,
+              "18": 1,
+              "5": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 26,
+        "part": "Parte VI — Práticas e espiritualidade",
+        "text": "Qual destas práticas espirituais preferes?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Oração.",
+            "weights": {
+              "1": 3,
+              "2": 3,
+              "8": 2,
+              "7": 2,
+              "16": 1,
+              "15": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Meditação.",
+            "weights": {
+              "4": 3,
+              "3": 2,
+              "17": 1,
+              "10": 1,
+              "11": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Rituais e cerimónias.",
+            "weights": {
+              "5": 2,
+              "6": 2,
+              "12": 2,
+              "3": 2,
+              "13": 1,
+              "8": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Contemplação da natureza.",
+            "weights": {
+              "17": 3,
+              "12": 3,
+              "6": 2
+            }
+          },
+          {
+            "key": "E",
+            "text": "Estudo de textos sagrados e filosóficos.",
+            "weights": {
+              "18": 2,
+              "8": 1,
+              "2": 1,
+              "1": 1,
+              "10": 1
+            }
+          },
+          {
+            "key": "F",
+            "text": "Serviço comunitário e caridade.",
+            "weights": {
+              "7": 2,
+              "14": 2,
+              "1": 2,
+              "2": 1,
+              "10": 1
+            }
+          },
+          {
+            "key": "G",
+            "text": "Não tenho preferência.",
+            "weights": {
+              "18": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 27,
+        "part": "Parte VI — Práticas e espiritualidade",
+        "text": "Gostarias de pertencer a uma comunidade religiosa organizada?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Sim, considero a comunidade essencial.",
+            "weights": {
+              "2": 2,
+              "8": 2,
+              "7": 2,
+              "1": 1,
+              "5": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Sim, mas mantendo liberdade individual.",
+            "weights": {
+              "10": 2,
+              "7": 1,
+              "1": 1,
+              "9": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Talvez, dependendo da comunidade.",
+            "weights": {
+              "9": 1,
+              "10": 1,
+              "18": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Prefiro uma espiritualidade individual.",
+            "weights": {
+              "4": 2,
+              "17": 2,
+              "18": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Não.",
+            "weights": {
+              "4": 1,
+              "17": 2,
+              "11": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 28,
+        "part": "Parte VI — Práticas e espiritualidade",
+        "text": "Que importância atribuis aos rituais?",
+        "options": [
+          {
+            "key": "A",
+            "text": "São fundamentais para a vida religiosa.",
+            "weights": {
+              "5": 2,
+              "6": 2,
+              "12": 2,
+              "8": 2,
+              "3": 2
+            }
+          },
+          {
+            "key": "B",
+            "text": "São importantes, mas não indispensáveis.",
+            "weights": {
+              "1": 1,
+              "7": 1,
+              "13": 1,
+              "10": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Têm valor simbólico e cultural.",
+            "weights": {
+              "5": 1,
+              "12": 1,
+              "18": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Prefiro práticas espirituais espontâneas.",
+            "weights": {
+              "4": 2,
+              "17": 2
+            }
+          },
+          {
+            "key": "E",
+            "text": "Não considero os rituais necessários.",
+            "weights": {
+              "4": 2,
+              "18": 2,
+              "11": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 29,
+        "part": "Parte VI — Práticas e espiritualidade",
+        "text": "Como te sentes em relação ao jejum e à disciplina espiritual?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Considero-os práticas importantes.",
+            "weights": {
+              "2": 2,
+              "1": 1,
+              "11": 2,
+              "15": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Podem ajudar no crescimento espiritual.",
+            "weights": {
+              "11": 2,
+              "4": 1,
+              "1": 1,
+              "9": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "São úteis apenas quando praticados voluntariamente.",
+            "weights": {
+              "18": 1,
+              "4": 1,
+              "17": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Não considero que tenham grande valor espiritual.",
+            "weights": {
+              "4": 1,
+              "18": 1,
+              "17": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Não sei.",
+            "weights": {
+              "18": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 30,
+        "part": "Parte VI — Práticas e espiritualidade",
+        "text": "Qual destas experiências gostarias mais de desenvolver?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Sentir uma ligação profunda com Deus.",
+            "weights": {
+              "1": 3,
+              "2": 3,
+              "8": 2,
+              "7": 2,
+              "16": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Alcançar paz interior e iluminação.",
+            "weights": {
+              "4": 3,
+              "17": 1,
+              "10": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Sentir ligação com a natureza e o universo.",
+            "weights": {
+              "17": 3,
+              "12": 2,
+              "6": 2,
+              "3": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Desenvolver capacidades de compreensão espiritual.",
+            "weights": {
+              "9": 1,
+              "10": 1,
+              "4": 1,
+              "18": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Honrar os antepassados.",
+            "weights": {
+              "6": 3,
+              "5": 2,
+              "12": 1,
+              "13": 1
+            }
+          },
+          {
+            "key": "F",
+            "text": "Viver de acordo com princípios de justiça e harmonia.",
+            "weights": {
+              "18": 2,
+              "7": 1,
+              "15": 1,
+              "2": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 31,
+        "part": "Parte VII — Natureza, humanidade e sociedade",
+        "text": "Qual consideras ser a relação ideal entre humanidade e natureza?",
+        "options": [
+          {
+            "key": "A",
+            "text": "A humanidade deve cuidar da criação divina.",
+            "weights": {
+              "1": 2,
+              "2": 2,
+              "8": 1,
+              "15": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "A humanidade é parte integrante da natureza e não deve dominar os outros seres.",
+            "weights": {
+              "17": 2,
+              "11": 2,
+              "4": 1,
+              "6": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "A natureza é uma manifestação sagrada do universo.",
+            "weights": {
+              "17": 2,
+              "3": 1,
+              "12": 2,
+              "6": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "A natureza deve ser preservada por responsabilidade ética.",
+            "weights": {
+              "18": 2,
+              "4": 1,
+              "11": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Os seres humanos devem viver em equilíbrio com o ambiente.",
+            "weights": {
+              "17": 2,
+              "18": 1,
+              "12": 1,
+              "5": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 32,
+        "part": "Parte VII — Natureza, humanidade e sociedade",
+        "text": "Qual é a tua posição sobre os antepassados?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Devemos honrá-los e preservar a sua memória.",
+            "weights": {
+              "5": 2,
+              "6": 2,
+              "18": 2,
+              "12": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Podem continuar espiritualmente presentes nas nossas vidas.",
+            "weights": {
+              "6": 3,
+              "9": 2,
+              "12": 2,
+              "13": 1,
+              "5": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "São importantes culturalmente, mas não possuem influência sobrenatural.",
+            "weights": {
+              "18": 2,
+              "4": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Não considero a ancestralidade particularmente importante.",
+            "weights": {
+              "4": 1,
+              "17": 1,
+              "18": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Não sei.",
+            "weights": {
+              "18": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 33,
+        "part": "Parte VII — Natureza, humanidade e sociedade",
+        "text": "Qual deveria ser o principal objetivo da sociedade?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Viver segundo princípios divinos.",
+            "weights": {
+              "1": 2,
+              "2": 2,
+              "8": 2,
+              "19": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Promover a compaixão e reduzir o sofrimento.",
+            "weights": {
+              "4": 3,
+              "11": 2,
+              "1": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Alcançar harmonia e equilíbrio social.",
+            "weights": {
+              "17": 3,
+              "18": 2,
+              "5": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Promover igualdade, justiça e unidade.",
+            "weights": {
+              "7": 2,
+              "10": 2,
+              "2": 1,
+              "15": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Preservar a tradição e a ordem social.",
+            "weights": {
+              "18": 2,
+              "8": 1,
+              "12": 1,
+              "5": 1
+            }
+          },
+          {
+            "key": "F",
+            "text": "Garantir liberdade e desenvolvimento individual.",
+            "weights": {
+              "4": 1,
+              "17": 1,
+              "18": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 34,
+        "part": "Parte VII — Natureza, humanidade e sociedade",
+        "text": "Qual é a tua opinião sobre a igualdade entre todos os seres humanos?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Todos são iguais perante Deus.",
+            "weights": {
+              "1": 2,
+              "2": 2,
+              "8": 2,
+              "7": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Todos os seres possuem igual dignidade espiritual.",
+            "weights": {
+              "7": 2,
+              "10": 2,
+              "4": 1,
+              "9": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Todos devem possuir os mesmos direitos e oportunidades.",
+            "weights": {
+              "18": 2,
+              "4": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "A igualdade é importante, mas as diferenças de funções e responsabilidades devem ser reconhecidas.",
+            "weights": {
+              "18": 2,
+              "5": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Não tenho uma posição definida.",
+            "weights": {
+              "18": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 35,
+        "part": "Parte VII — Natureza, humanidade e sociedade",
+        "text": "Consideras que a religião deve influenciar a política?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Sim, os princípios religiosos devem orientar a sociedade.",
+            "weights": {
+              "2": 2,
+              "1": 1,
+              "8": 1,
+              "19": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Sim, mas sem impor uma religião.",
+            "weights": {
+              "10": 2,
+              "7": 1,
+              "9": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Deve contribuir apenas através de valores éticos.",
+            "weights": {
+              "18": 1,
+              "1": 1,
+              "15": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Religião e Estado devem permanecer separados.",
+            "weights": {
+              "4": 2,
+              "18": 2
+            }
+          },
+          {
+            "key": "E",
+            "text": "Não tenho opinião.",
+            "weights": {
+              "18": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 36,
+        "part": "Parte VIII — Textos sagrados e autoridade religiosa",
+        "text": "Como interpretas os textos sagrados?",
+        "options": [
+          {
+            "key": "A",
+            "text": "São revelações divinas e devem ser seguidos.",
+            "weights": {
+              "1": 3,
+              "2": 3,
+              "8": 3,
+              "7": 2,
+              "15": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "São ensinamentos espirituais que podem conter verdades universais.",
+            "weights": {
+              "10": 2,
+              "7": 1,
+              "9": 1,
+              "3": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "São textos históricos e filosóficos que devem ser interpretados criticamente.",
+            "weights": {
+              "18": 2,
+              "4": 1,
+              "17": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "São símbolos que representam realidades espirituais.",
+            "weights": {
+              "17": 1,
+              "4": 1,
+              "13": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Não considero os textos sagrados necessários.",
+            "weights": {
+              "4": 2,
+              "17": 1,
+              "18": 1,
+              "11": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 37,
+        "part": "Parte VIII — Textos sagrados e autoridade religiosa",
+        "text": "Acreditas que existiram profetas ou mensageiros divinos?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Sim, Deus comunicou com a humanidade através de profetas.",
+            "weights": {
+              "1": 3,
+              "2": 3,
+              "8": 3,
+              "7": 2,
+              "15": 2
+            }
+          },
+          {
+            "key": "B",
+            "text": "Sim, existiram vários mensageiros ao longo da história.",
+            "weights": {
+              "10": 3,
+              "7": 1,
+              "9": 1,
+              "13": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Sim, existiram mestres espirituais iluminados.",
+            "weights": {
+              "4": 2,
+              "3": 1,
+              "17": 1,
+              "10": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Não necessariamente; foram sobretudo filósofos e líderes humanos.",
+            "weights": {
+              "18": 2,
+              "4": 1,
+              "17": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Não sei.",
+            "weights": {
+              "18": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 38,
+        "part": "Parte VIII — Textos sagrados e autoridade religiosa",
+        "text": "Como encaras a existência de uma autoridade religiosa central?",
+        "options": [
+          {
+            "key": "A",
+            "text": "É importante que exista uma autoridade legítima.",
+            "weights": {
+              "2": 2,
+              "1": 1,
+              "8": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "É útil, mas não deve ser absoluta.",
+            "weights": {
+              "10": 1,
+              "7": 1,
+              "1": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Cada pessoa deve interpretar a espiritualidade individualmente.",
+            "weights": {
+              "4": 2,
+              "17": 2,
+              "18": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "A autoridade deve resultar da sabedoria e da experiência.",
+            "weights": {
+              "4": 1,
+              "18": 2,
+              "10": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Não considero necessária uma autoridade religiosa.",
+            "weights": {
+              "4": 1,
+              "17": 2,
+              "18": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 39,
+        "part": "Parte VIII — Textos sagrados e autoridade religiosa",
+        "text": "Acreditas que uma religião pode possuir toda a verdade espiritual?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Sim, uma religião possui a verdade definitiva.",
+            "weights": {
+              "1": 3,
+              "2": 3,
+              "8": 2
+            }
+          },
+          {
+            "key": "B",
+            "text": "Sim, mas outras religiões podem possuir partes dessa verdade.",
+            "weights": {
+              "10": 2,
+              "1": 1,
+              "7": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Não, nenhuma religião possui toda a verdade.",
+            "weights": {
+              "10": 2,
+              "4": 1,
+              "18": 2
+            }
+          },
+          {
+            "key": "D",
+            "text": "A verdade espiritual pode existir fora das religiões.",
+            "weights": {
+              "4": 1,
+              "17": 2,
+              "18": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Não sei.",
+            "weights": {
+              "18": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 40,
+        "part": "Parte VIII — Textos sagrados e autoridade religiosa",
+        "text": "O que valorizas mais num ensinamento religioso?",
+        "options": [
+          {
+            "key": "A",
+            "text": "A sua origem divina.",
+            "weights": {
+              "1": 3,
+              "2": 2,
+              "8": 2,
+              "15": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "A sua coerência filosófica.",
+            "weights": {
+              "18": 3,
+              "4": 1,
+              "17": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "A sua capacidade de transformar a vida.",
+            "weights": {
+              "1": 1,
+              "4": 1,
+              "9": 1,
+              "10": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "A sua antiguidade e tradição.",
+            "weights": {
+              "8": 1,
+              "5": 1,
+              "18": 1,
+              "3": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "A sua compatibilidade com a razão e a ciência.",
+            "weights": {
+              "9": 2,
+              "10": 1,
+              "4": 1,
+              "18": 1
+            }
+          },
+          {
+            "key": "F",
+            "text": "A sua capacidade de promover a paz e a justiça.",
+            "weights": {
+              "10": 2,
+              "7": 1,
+              "4": 1,
+              "15": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 41,
+        "part": "Parte IX — Propósito da existência",
+        "text": "Qual consideras ser o principal propósito da vida?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Conhecer, amar e servir Deus.",
+            "weights": {
+              "1": 3,
+              "2": 3,
+              "8": 2,
+              "7": 2,
+              "16": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Alcançar a iluminação.",
+            "weights": {
+              "4": 3,
+              "10": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Libertar-se do ciclo de renascimentos.",
+            "weights": {
+              "3": 2,
+              "4": 2,
+              "11": 2
+            }
+          },
+          {
+            "key": "D",
+            "text": "Evoluir espiritualmente.",
+            "weights": {
+              "9": 2,
+              "10": 2,
+              "14": 1,
+              "19": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Viver em harmonia com o universo.",
+            "weights": {
+              "17": 3,
+              "3": 1,
+              "18": 1
+            }
+          },
+          {
+            "key": "F",
+            "text": "Construir uma vida com significado através das nossas ações.",
+            "weights": {
+              "18": 3,
+              "4": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 42,
+        "part": "Parte IX — Propósito da existência",
+        "text": "Acreditas que o sofrimento tem um significado espiritual?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Sim, pode fazer parte de um plano divino.",
+            "weights": {
+              "1": 2,
+              "2": 2,
+              "8": 1,
+              "15": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Sim, está relacionado com o karma.",
+            "weights": {
+              "3": 2,
+              "4": 1,
+              "7": 1,
+              "9": 2,
+              "11": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "O sofrimento é uma realidade que devemos compreender e superar.",
+            "weights": {
+              "4": 3,
+              "18": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Pode contribuir para o crescimento pessoal.",
+            "weights": {
+              "18": 2,
+              "4": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Não possui necessariamente um significado espiritual.",
+            "weights": {
+              "4": 1,
+              "18": 2,
+              "17": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 43,
+        "part": "Parte IX — Propósito da existência",
+        "text": "Qual destas ideias te parece mais importante?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Salvação.",
+            "weights": {
+              "1": 3,
+              "2": 2,
+              "15": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Libertação espiritual.",
+            "weights": {
+              "3": 2,
+              "4": 1,
+              "11": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Iluminação.",
+            "weights": {
+              "4": 3,
+              "10": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Harmonia universal.",
+            "weights": {
+              "17": 3,
+              "18": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Evolução da consciência.",
+            "weights": {
+              "9": 2,
+              "10": 1,
+              "4": 1
+            }
+          },
+          {
+            "key": "F",
+            "text": "Virtude e sabedoria.",
+            "weights": {
+              "18": 3,
+              "17": 1
+            }
+          },
+          {
+            "key": "G",
+            "text": "Amor e serviço aos outros.",
+            "weights": {
+              "1": 2,
+              "7": 2,
+              "14": 2,
+              "4": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 44,
+        "part": "Parte IX — Propósito da existência",
+        "text": "Acreditas que todas as pessoas podem alcançar a salvação ou libertação espiritual?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Sim, todas as pessoas têm essa possibilidade.",
+            "weights": {
+              "10": 2,
+              "7": 1,
+              "4": 1,
+              "19": 1,
+              "14": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Sim, através de diferentes caminhos.",
+            "weights": {
+              "10": 3,
+              "4": 1,
+              "3": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Depende das ações e do desenvolvimento espiritual de cada pessoa.",
+            "weights": {
+              "3": 1,
+              "4": 1,
+              "9": 1,
+              "11": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Não necessariamente, existem condições específicas.",
+            "weights": {
+              "1": 1,
+              "2": 1,
+              "8": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Não acredito em salvação ou libertação espiritual.",
+            "weights": {
+              "4": 1,
+              "18": 2,
+              "17": 1
+            }
+          },
+          {
+            "key": "F",
+            "text": "Não sei.",
+            "weights": {
+              "18": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 45,
+        "part": "Parte IX — Propósito da existência",
+        "text": "Como imaginas a humanidade no futuro espiritual?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Mais próxima de Deus.",
+            "weights": {
+              "1": 2,
+              "2": 2,
+              "8": 1,
+              "15": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Mais iluminada e consciente.",
+            "weights": {
+              "4": 2,
+              "10": 1,
+              "9": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Mais harmoniosa e equilibrada.",
+            "weights": {
+              "17": 3,
+              "18": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Mais unida, justa e pacífica.",
+            "weights": {
+              "10": 3,
+              "7": 1,
+              "15": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Espiritualmente diversificada, sem um destino comum.",
+            "weights": {
+              "4": 1,
+              "17": 1,
+              "18": 1
+            }
+          },
+          {
+            "key": "F",
+            "text": "Não sei.",
+            "weights": {
+              "18": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 46,
+        "part": "Parte X — Identidade religiosa e visão pessoal",
+        "text": "Qual das seguintes tradições ou filosofias desperta maior curiosidade em ti?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Tradições abraâmicas: Cristianismo, Islão e Judaísmo.",
+            "weights": {
+              "1": 2,
+              "2": 2,
+              "8": 2
+            }
+          },
+          {
+            "key": "B",
+            "text": "Tradições indianas: Hinduísmo, Budismo, Sikhismo e Jainismo.",
+            "weights": {
+              "3": 2,
+              "4": 2,
+              "7": 1,
+              "11": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Tradições chinesas: Taoismo, Confucionismo e religiões tradicionais chinesas.",
+            "weights": {
+              "17": 2,
+              "18": 2,
+              "5": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Tradições japonesas: Xintoísmo.",
+            "weights": {
+              "12": 3
+            }
+          },
+          {
+            "key": "E",
+            "text": "Tradições espirituais ancestrais e indígenas.",
+            "weights": {
+              "6": 3
+            }
+          },
+          {
+            "key": "F",
+            "text": "Espiritismo e tradições espiritualistas.",
+            "weights": {
+              "9": 3
+            }
+          },
+          {
+            "key": "G",
+            "text": "Religiões universalistas: Fé Bahá'í e Cao Dai.",
+            "weights": {
+              "10": 2,
+              "13": 2
+            }
+          },
+          {
+            "key": "H",
+            "text": "Outras tradições.",
+            "weights": {
+              "14": 1,
+              "15": 1,
+              "16": 1,
+              "19": 1,
+              "20": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 47,
+        "part": "Parte X — Identidade religiosa e visão pessoal",
+        "text": "Se tivesses de escolher uma característica fundamental da tua espiritualidade, qual seria?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Monoteísmo.",
+            "weights": {
+              "1": 2,
+              "2": 3,
+              "8": 2,
+              "7": 2,
+              "15": 1,
+              "19": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Politeísmo.",
+            "weights": {
+              "3": 3,
+              "13": 1,
+              "6": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Panteísmo.",
+            "weights": {
+              "17": 3,
+              "3": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Não teísmo.",
+            "weights": {
+              "4": 3,
+              "18": 2,
+              "11": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Animismo.",
+            "weights": {
+              "6": 3,
+              "12": 3
+            }
+          },
+          {
+            "key": "F",
+            "text": "Espiritualismo.",
+            "weights": {
+              "9": 3,
+              "13": 1
+            }
+          },
+          {
+            "key": "G",
+            "text": "Ainda não sei.",
+            "weights": {
+              "18": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 48,
+        "part": "Parte X — Identidade religiosa e visão pessoal",
+        "text": "Preferes uma religião que:",
+        "options": [
+          {
+            "key": "A",
+            "text": "Possua doutrinas bem definidas e estruturadas.",
+            "weights": {
+              "1": 2,
+              "2": 2,
+              "8": 2
+            }
+          },
+          {
+            "key": "B",
+            "text": "Permita interpretações e experiências pessoais.",
+            "weights": {
+              "4": 2,
+              "10": 1,
+              "17": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Valorize a filosofia e a contemplação.",
+            "weights": {
+              "18": 2,
+              "4": 1,
+              "17": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Preserve tradições ancestrais e culturais.",
+            "weights": {
+              "6": 2,
+              "5": 2,
+              "12": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Promova a união de diferentes religiões.",
+            "weights": {
+              "10": 3,
+              "13": 1
+            }
+          },
+          {
+            "key": "F",
+            "text": "Não imponha crenças obrigatórias.",
+            "weights": {
+              "4": 2,
+              "17": 2,
+              "18": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 49,
+        "part": "Parte X — Identidade religiosa e visão pessoal",
+        "text": "Se descobrisses que uma religião contradiz algumas das tuas crenças pessoais, o que farias?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Procuraria compreender e adaptar as minhas crenças.",
+            "weights": {
+              "10": 2,
+              "7": 1,
+              "19": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Questionaria e interpretaria os ensinamentos.",
+            "weights": {
+              "4": 2,
+              "18": 1,
+              "10": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Manteria as minhas convicções pessoais.",
+            "weights": {
+              "4": 1,
+              "18": 2,
+              "17": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Procuraria outra tradição mais compatível.",
+            "weights": {
+              "4": 1,
+              "18": 1
+            }
+          },
+          {
+            "key": "E",
+            "text": "Não sei.",
+            "weights": {
+              "18": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 50,
+        "part": "Parte X — Identidade religiosa e visão pessoal",
+        "text": "Qual destas descrições representa melhor aquilo que procuras?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Uma relação profunda com um Deus único.",
+            "weights": {
+              "1": 3,
+              "2": 3,
+              "8": 2,
+              "7": 2,
+              "16": 1,
+              "19": 1
+            }
+          },
+          {
+            "key": "B",
+            "text": "Uma ligação com várias divindades e manifestações do divino.",
+            "weights": {
+              "3": 3,
+              "5": 2,
+              "6": 1,
+              "13": 1
+            }
+          },
+          {
+            "key": "C",
+            "text": "Um caminho de iluminação, sabedoria e libertação.",
+            "weights": {
+              "4": 3,
+              "3": 1,
+              "11": 1,
+              "10": 1
+            }
+          },
+          {
+            "key": "D",
+            "text": "Uma filosofia de harmonia, equilíbrio e simplicidade.",
+            "weights": {
+              "17": 3,
+              "18": 2
+            }
+          },
+          {
+            "key": "E",
+            "text": "Uma espiritualidade ligada à natureza e aos antepassados.",
+            "weights": {
+              "6": 3,
+              "12": 3,
+              "5": 2
+            }
+          },
+          {
+            "key": "F",
+            "text": "Uma compreensão da alma, dos espíritos e da vida depois da morte.",
+            "weights": {
+              "9": 3,
+              "13": 2
+            }
+          },
+          {
+            "key": "G",
+            "text": "Uma religião universal que una a humanidade.",
+            "weights": {
+              "10": 3,
+              "13": 1
+            }
+          },
+          {
+            "key": "H",
+            "text": "Uma filosofia ética e racional para viver melhor.",
+            "weights": {
+              "18": 3,
+              "4": 1
+            }
+          },
+          {
+            "key": "I",
+            "text": "Ainda estou a explorar e não tenho uma preferência.",
+            "weights": {
+              "18": 1
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
