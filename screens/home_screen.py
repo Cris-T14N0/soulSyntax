@@ -59,6 +59,7 @@ class HomeScreen(Screen):
                 if not religion:
                     yield Button("Take the quiz", id="quiz", variant="primary")
                 yield Button("Quick Quizz", id="quick-quiz", variant="success")
+                yield Button("Books", id="books")
                 yield Button("Log out", id="logout", variant="error")
         yield Footer()
 
@@ -85,6 +86,18 @@ class HomeScreen(Screen):
         from screens.quiz_screen import QuizScreen
 
         self.app.push_screen(QuizScreen(quick=True))
+
+    @on(Button.Pressed, "#books")
+    def _books(self, event: Button.Pressed) -> None:
+        """Clicar no botão Books."""
+        self.action_books()
+
+    def action_books(self) -> None:
+        """Abre o ecrã de livros."""
+        # Import local para evitar import circular entre os ecrãs.
+        from screens.books_screen import BooksScreen
+
+        self.app.push_screen(BooksScreen())
 
     @on(Button.Pressed, "#logout")
     def _logout(self, event: Button.Pressed) -> None:
