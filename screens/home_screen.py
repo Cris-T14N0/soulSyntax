@@ -1,7 +1,8 @@
 """Ecrã principal mostrado após o login.
 
 Mostra uma saudação com o username, a tradição mais compatível (se o
-quiz já foi feito), o botão para iniciar o quiz e o botão de logout.
+quiz já foi feito), os botões para iniciar o quiz completo ou o Quick
+Quizz e o botão de logout.
 """
 
 from textual import on
@@ -29,9 +30,7 @@ class HomeScreen(Screen):
 
         # Descobre o nome da tradição mais compatível, se já houver resultado.
         religion = (
-            Religion.get(user.most_prone_religion)
-            if user.most_prone_religion
-            else None
+            Religion.get(user.most_prone_religion) if user.most_prone_religion else None
         )
         religion_name = religion.name_pt if religion else "not taken the quiz yet"
 
@@ -42,8 +41,8 @@ class HomeScreen(Screen):
                 yield Static(
                     f"Welcome, {user.username}!\n\n"
                     + (
-                        "Answer the religious affinity quiz to discover which "
-                        "tradition is closest to your beliefs."
+                        "Take the full religious affinity quiz to discover which "
+                        "tradition is closest to your beliefs, or try the Quick Quiz for a faster preview."
                         if not religion
                         else f"Your most compatible tradition is {religion_name}."
                     ),
@@ -59,6 +58,7 @@ class HomeScreen(Screen):
                 )
                 if not religion:
                     yield Button("Take the quiz", id="quiz", variant="primary")
+                yield Button("Quick Quizz", id="quick-quiz", variant="success")
                 yield Button("Log out", id="logout", variant="error")
         yield Footer()
 
@@ -73,6 +73,18 @@ class HomeScreen(Screen):
         from screens.quiz_screen import QuizScreen
 
         self.app.push_screen(QuizScreen())
+
+    @on(Button.Pressed, "#quick-quiz")
+    def _quick_quiz(self, event: Button.Pressed) -> None:
+        """Clicar no botão do Quick Quizz."""
+        self.action_quick_quiz()
+
+    def action_quick_quiz(self) -> None:
+        """Abre a variante rápida, só com as perguntas flagged."""
+        # Import local para evitar import circular entre os ecrãs.
+        from screens.quiz_screen import QuizScreen
+
+        self.app.push_screen(QuizScreen(quick=True))
 
     @on(Button.Pressed, "#logout")
     def _logout(self, event: Button.Pressed) -> None:

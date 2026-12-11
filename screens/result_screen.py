@@ -20,10 +20,12 @@ class ResultScreen(Screen):
         Binding("f1", "home", "Início"),
     ]
 
-    def __init__(self, result: dict):
+    def __init__(self, result: dict, quick: bool = False):
         super().__init__()
         # Resultado calculado por Quizz.score().
         self.result = result
+        # Indica se veio do Quick Quizz (20 perguntas, não persistido).
+        self.quick = quick
 
     def compose(self) -> ComposeResult:
         """Constrói o texto do resultado e o botão para voltar."""
@@ -31,6 +33,12 @@ class ResultScreen(Screen):
         winner = self.result["winner"]
 
         lines = []
+        if self.quick:
+            lines.append("[b]Quick Quizz — 20 perguntas[/b]")
+            lines.append(
+                "Resultado exploratório: não altera o teu perfil."
+            )
+            lines.append("")
         if winner:
             lines.append(
                 f"Tradição mais compatível: [b]{winner['name_pt']}[/b] "

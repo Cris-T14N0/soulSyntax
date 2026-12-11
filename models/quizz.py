@@ -43,6 +43,20 @@ class Quizz:
                 return cls(data)
         return None
 
+    @classmethod
+    def quick(cls, quiz_id: int = 1) -> "Quizz | None":
+        """Devolve a variante rápida, só com perguntas marcadas quickQuizz."""
+        quiz = cls.get(quiz_id)
+        if quiz is None:
+            return None
+        quiz.questions = [
+            question
+            for question in quiz.questions
+            if question.get("quickQuizz") is True
+        ]
+        quiz.title = "Quick Quizz"
+        return quiz
+
     def score(self, answers: dict) -> dict:
         """Calcula o ranking de tradições a partir das respostas.
 

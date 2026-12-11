@@ -64,7 +64,7 @@ AuthScreen {
     padding: 2;
 }
 
-/* Barra lateral direita com o perfil e o logout. */
+/* Barra lateral direita com o perfil, os botões do quiz e o logout. */
 #right-bar {
     width: 35;
     height: 100%;

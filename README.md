@@ -12,6 +12,7 @@ beliefs. Everything is stored in local JSON files (no external database).
 - Login and registration with per-user persistence.
 - User ids and automatic sequential id generation.
 - 50-question religious affinity quiz (10 thematic parts).
+- Quick Quizz variant with 20 questions, repeatable and non-persistent.
 - Comparison against 20 religious/philosophical traditions.
 - Ranking with compatibility percentages, top 3, winner, short
   theological/philosophical/spiritual analysis and detected contradictions.
@@ -62,9 +63,12 @@ python main.py
    **Log in** validates the credentials and loads the user.
 4. On success, `app.current_user` is set and the app switches to `HomeScreen`.
 5. From the home screen the user can start the quiz (only shown while the
-   quiz has not been taken yet) or log out.
+   quiz has not been taken yet), run the **Quick Quizz** (always available)
+   or log out.
 6. Each quiz answer is recorded; at the end `Quizz.score()` computes the
    ranking, the winner is saved to the user and `ResultScreen` is shown.
+   The Quick Quizz uses only the questions flagged with `quickQuizz` and
+   never saves the winner to the user.
 7. Back on `HomeScreen`, the profile shows the most compatible tradition.
 
 ## Data files
@@ -112,7 +116,8 @@ A list of the 20 traditions:
 
 A list of quizzes. Each quiz has questions; each question has a `part`,
 a `text` and `options`; each option has a `key` (A, B, ...) and a `weights`
-map of `religion_id -> weight`:
+map of `religion_id -> weight`. Questions can also carry
+`"quickQuizz": true` to be included in the Quick Quizz variant:
 
 ```json
 [
@@ -123,6 +128,7 @@ map of `religion_id -> weight`:
     "questions": [
       {
         "id": 1,
+        "quickQuizz": true,
         "part": "Parte I — Deus e divindade",
         "text": "Qual destas afirmações está mais próxima daquilo em que acreditas?",
         "options": [
@@ -140,8 +146,8 @@ map of `religion_id -> weight`:
   handles its own persistence in `users.json` (`all`, `register`, `login`,
   `set_most_prone_religion`).
 - **Religion** (`models/religion.py`): loads `religions.json` (`all`, `get`).
-- **Quizz** (`models/quizz.py`): loads `quizzes.json` (`all`, `get`) and owns
-  the scoring logic (`score`, `_contradictions`).
+- **Quizz** (`models/quizz.py`): loads `quizzes.json` (`all`, `get`,
+  `quick`) and owns the scoring logic (`score`, `_contradictions`).
 
 Screens (`screens/`) are the "views" and the `App` wires everything together.
 
@@ -171,6 +177,7 @@ answers diverge from the winning tradition.
 
 `ResultScreen` displays:
 
+- A **Quick Quizz** notice when the result comes from the 20-question variant.
 - **Top 3** traditions with percentages.
 - **Análise teológica**, **filosófica** and **espiritual** of the winner.
 - **Top 20** full ranking with percentages.

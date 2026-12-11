@@ -6,6 +6,7 @@
     "questions": [
       {
         "id": 1,
+        "quickQuizz": true,
         "part": "Parte I — Deus e divindade",
         "text": "Qual destas afirmações está mais próxima daquilo em que acreditas?",
         "options": [
@@ -446,6 +447,7 @@
       },
       {
         "id": 7,
+        "quickQuizz": true,
         "part": "Parte II — Origem e natureza do universo",
         "text": "Acreditas que o universo possui uma finalidade?",
         "options": [
@@ -757,6 +759,7 @@
       },
       {
         "id": 12,
+        "quickQuizz": true,
         "part": "Parte III — Morte e vida depois da morte",
         "text": "Acreditas na reencarnação?",
         "options": [
@@ -813,6 +816,7 @@
       },
       {
         "id": 13,
+        "quickQuizz": true,
         "part": "Parte III — Morte e vida depois da morte",
         "text": "Acreditas que as nossas ações influenciam o destino depois da morte?",
         "options": [
@@ -934,6 +938,7 @@
       },
       {
         "id": 15,
+        "quickQuizz": true,
         "part": "Parte III — Morte e vida depois da morte",
         "text": "Qual destas possibilidades consideras mais desejável?",
         "options": [
@@ -998,6 +1003,7 @@
       },
       {
         "id": 16,
+        "quickQuizz": true,
         "part": "Parte IV — Alma, consciência e identidade",
         "text": "Acreditas que os seres humanos possuem uma alma?",
         "options": [
@@ -1118,6 +1124,7 @@
       },
       {
         "id": 18,
+        "quickQuizz": true,
         "part": "Parte IV — Alma, consciência e identidade",
         "text": "O que consideras que constitui verdadeiramente o ser humano?",
         "options": [
@@ -1234,6 +1241,7 @@
       },
       {
         "id": 20,
+        "quickQuizz": true,
         "part": "Parte IV — Alma, consciência e identidade",
         "text": "Consideras que a consciência pode existir independentemente do cérebro?",
         "options": [
@@ -1286,6 +1294,7 @@
       },
       {
         "id": 21,
+        "quickQuizz": true,
         "part": "Parte V — Moralidade, karma e justiça",
         "text": "De onde acreditas que vem a moralidade?",
         "options": [
@@ -1353,6 +1362,7 @@
       },
       {
         "id": 22,
+        "quickQuizz": true,
         "part": "Parte V — Moralidade, karma e justiça",
         "text": "Acreditas na existência de pecado?",
         "options": [
@@ -1464,6 +1474,7 @@
       },
       {
         "id": 24,
+        "quickQuizz": true,
         "part": "Parte V — Moralidade, karma e justiça",
         "text": "Qual destas virtudes consideras mais importante?",
         "options": [
@@ -1675,6 +1686,7 @@
       },
       {
         "id": 27,
+        "quickQuizz": true,
         "part": "Parte VI — Práticas e espiritualidade",
         "text": "Gostarias de pertencer a uma comunidade religiosa organizada?",
         "options": [
@@ -1836,6 +1848,7 @@
       },
       {
         "id": 30,
+        "quickQuizz": true,
         "part": "Parte VI — Práticas e espiritualidade",
         "text": "Qual destas experiências gostarias mais de desenvolver?",
         "options": [
@@ -2011,6 +2024,7 @@
       },
       {
         "id": 33,
+        "quickQuizz": true,
         "part": "Parte VII — Natureza, humanidade e sociedade",
         "text": "Qual deveria ser o principal objetivo da sociedade?",
         "options": [
@@ -2125,6 +2139,7 @@
       },
       {
         "id": 35,
+        "quickQuizz": true,
         "part": "Parte VII — Natureza, humanidade e sociedade",
         "text": "Consideras que a religião deve influenciar a política?",
         "options": [
@@ -2568,6 +2583,7 @@
       },
       {
         "id": 43,
+        "quickQuizz": true,
         "part": "Parte IX — Propósito da existência",
         "text": "Qual destas ideias te parece mais importante?",
         "options": [
@@ -2636,6 +2652,7 @@
       },
       {
         "id": 44,
+        "quickQuizz": true,
         "part": "Parte IX — Propósito da existência",
         "text": "Acreditas que todas as pessoas podem alcançar a salvação ou libertação espiritual?",
         "options": [
@@ -2832,6 +2849,7 @@
       },
       {
         "id": 47,
+        "quickQuizz": true,
         "part": "Parte X — Identidade religiosa e visão pessoal",
         "text": "Se tivesses de escolher uma característica fundamental da tua espiritualidade, qual seria?",
         "options": [
@@ -2900,6 +2918,7 @@
       },
       {
         "id": 48,
+        "quickQuizz": true,
         "part": "Parte X — Identidade religiosa e visão pessoal",
         "text": "Preferes uma religião que:",
         "options": [
@@ -3009,6 +3028,7 @@
       },
       {
         "id": 50,
+        "quickQuizz": true,
         "part": "Parte X — Identidade religiosa e visão pessoal",
         "text": "Qual destas descrições representa melhor aquilo que procuras?",
         "options": [

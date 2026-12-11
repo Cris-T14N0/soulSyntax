@@ -24,10 +24,11 @@ class QuizScreen(Screen):
         Binding("escape", "cancel", "Cancelar"),
     ]
 
-    def __init__(self):
+    def __init__(self, quick: bool = False):
         super().__init__()
-        # Carrega o quiz com id 1 (o teste de afinidade religiosa).
-        self.quiz = Quizz.get(1)
+        # A variante rápida usa só as perguntas marcadas com quickQuizz.
+        self.quick = quick
+        self.quiz = Quizz.quick() if quick else Quizz.get(1)
         self.index = 0
         # answers: {id_pergunta: chave_da_opcao}
         self.answers = {}
@@ -76,13 +77,14 @@ class QuizScreen(Screen):
             self._finish()
 
     def _finish(self) -> None:
-        """Calcula o resultado e guarda a tradição no utilizador."""
+        """Calcula o resultado e, no quiz completo, guarda a tradição."""
         result = self.quiz.score(self.answers)
         winner = result["winner"]
-        if winner:
+        # O Quick Quizz é exploratório: não altera o perfil do utilizador.
+        if winner and not self.quick:
             # Grava o id da religião mais compatível no users.json.
             self.app.current_user.set_most_prone_religion(winner["religion_id"])
-        self.app.push_screen(ResultScreen(result))
+        self.app.push_screen(ResultScreen(result, quick=self.quick))
 
     def action_cancel(self) -> None:
         """Cancela o quiz e volta ao ecrã principal."""
