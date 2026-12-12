@@ -2,7 +2,8 @@
 
 Mostra uma saudação com o username, a tradição mais compatível (se o
 quiz já foi feito), sugestões de livros para essa tradição, os botões
-para iniciar o quiz completo ou o Quick Quizz, os livros e o logout.
+para iniciar o quiz completo ou o Quick Quizz, os livros, as definições
+e o logout.
 """
 
 from rich.markup import escape
@@ -75,16 +76,25 @@ class HomeScreen(Screen):
                         yield VerticalScroll(id="home-books-list")
             # Barra lateral com informação do perfil, o botão do quiz
             # (só enquanto o quiz não foi feito) e o logout.
-            with Vertical(id="right-bar"):
+            with VerticalScroll(id="right-bar"):
                 yield Static(
                     "Profile\n\n"
                     f"Name: {user.username}\n"
-                    f"Most prone religion: {religion_name}"
+                    f"Most prone religion: {religion_name}",
+                    id="profile-box",
                 )
+                yield Label("ACTIONS", classes="sidebar-section")
                 if not religion:
                     yield Button("Take the quiz", id="quiz", variant="primary")
+                else:
+                    # Só aparece depois de o quiz completo já ter sido feito.
+                    yield Button("Retake quiz", id="retake-quiz", variant="primary")
                 yield Button("Quick Quizz", id="quick-quiz", variant="success")
+                yield Label("EXPLORE", classes="sidebar-section")
                 yield Button("Books", id="books")
+                # Espaçador que empurra o logout para o fundo da barra.
+                yield Static(id="sidebar-spacer")
+                yield Button("Settings", id="settings")
                 yield Button("Log out", id="logout", variant="error")
         yield Footer()
 
@@ -189,6 +199,13 @@ class HomeScreen(Screen):
         """Clicar no botão para iniciar o quiz."""
         self.action_quiz()
 
+    @on(Button.Pressed, "#retake-quiz")
+    def _retake_quiz(self, event: Button.Pressed) -> None:
+        """Clicar no botão para repetir o quiz completo."""
+        # Reutiliza o fluxo do quiz; ao terminar, QuizScreen guarda a nova
+        # tradição mais compatível no perfil do utilizador.
+        self.action_quiz()
+
     def action_quiz(self) -> None:
         """Abre o ecrã do questionário."""
         # Import local para evitar import circular entre os ecrãs.
@@ -219,6 +236,18 @@ class HomeScreen(Screen):
         from screens.books_screen import BooksScreen
 
         self.app.push_screen(BooksScreen())
+
+    @on(Button.Pressed, "#settings")
+    def _settings(self, event: Button.Pressed) -> None:
+        """Clicar no botão Settings."""
+        self.action_settings()
+
+    def action_settings(self) -> None:
+        """Abre o ecrã de definições da conta."""
+        # Import local para evitar import circular entre os ecrãs.
+        from screens.settings_screen import SettingsScreen
+
+        self.app.push_screen(SettingsScreen())
 
     @on(Button.Pressed, "#logout")
     def _logout(self, event: Button.Pressed) -> None:

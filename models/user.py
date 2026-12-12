@@ -106,3 +106,42 @@ class User:
                 user["most_prone_religion"] = religion_id
                 break
         USERS_FILE.write_text(json.dumps(users, indent=2), encoding="utf-8")
+
+    def update_username(self, username: str) -> None:
+        """Troca o username deste utilizador e grava a alteração no JSON.
+
+        Levanta ValueError se o username ficar vazio ou já pertencer a
+        outro utilizador (erros mostrados no ecrã de definições).
+        """
+        username = username.strip()
+        if not username:
+            raise ValueError("Username is required")
+
+        users = self.all()
+
+        # O username tem de ser único; o próprio utilizador pode mantê-lo.
+        if any(
+            user.get("id") != self.id and user["username"] == username
+            for user in users
+        ):
+            raise ValueError("Username already exists")
+
+        self.username = username
+        for user in users:
+            if user.get("id") == self.id:
+                user["username"] = username
+                break
+        USERS_FILE.write_text(json.dumps(users, indent=2), encoding="utf-8")
+
+    def update_password(self, password: str) -> None:
+        """Troca a password deste utilizador e grava a alteração no JSON."""
+        if not password:
+            raise ValueError("Password is required")
+
+        self.password = password
+        users = self.all()
+        for user in users:
+            if user.get("id") == self.id:
+                user["password"] = password
+                break
+        USERS_FILE.write_text(json.dumps(users, indent=2), encoding="utf-8")

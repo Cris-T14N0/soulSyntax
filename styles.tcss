@@ -66,12 +66,41 @@ AuthScreen {
 
 /* Barra lateral direita com o perfil, os botões do quiz e o logout. */
 #right-bar {
-    width: 35;
+    width: 38;
     height: 100%;
     background: $panel;
     color: $text;
-    padding: 2;
+    padding: 2 3;
     border-left: vkey $accent;
+}
+
+/* Caixa do perfil no topo da barra lateral. */
+#profile-box {
+    width: 100%;
+    height: auto;
+    padding: 1 2;
+    background: $boost;
+    border: round $accent;
+}
+
+/* Títulos das secções da barra lateral ("ACTIONS", "EXPLORE"). */
+.sidebar-section {
+    color: $text-muted;
+    text-style: bold;
+    margin-top: 1;
+}
+
+/* Botões da barra lateral ocupam toda a largura e ficam afastados. */
+#right-bar Button {
+    width: 100%;
+    height: 3;
+    margin-bottom: 1;
+}
+
+/* Empurra o botão de logout para o fundo da barra lateral. */
+#sidebar-spacer {
+    width: 100%;
+    height: 1fr;
 }
 
 /* Texto de boas-vindas na área principal. */
@@ -246,4 +275,71 @@ AuthScreen {
 
 #reader-text {
     height: auto;
+}
+
+/* ---------- ecrã de definições (SettingsScreen) ---------- */
+
+/* Centra o formulário no ecrã, como a caixa de autenticação. */
+SettingsScreen {
+    align: center middle;
+}
+
+/* Caixa do formulário de definições (com scroll em ecrãs baixos). */
+#settings-box {
+    width: 64;
+    height: auto;
+    max-height: 100%;
+    padding: 1 2;
+    background: $panel;
+    border: round $accent;
+}
+
+#settings-title {
+    width: 100%;
+    text-align: center;
+    text-style: bold;
+    margin-bottom: 1;
+}
+
+/* Títulos das secções ("ACCOUNT", "APPEARANCE"). */
+.settings-section {
+    color: $accent;
+    text-style: bold;
+    margin-top: 1;
+}
+
+/* Etiquetas acima de cada campo. */
+.settings-label {
+    color: $text-muted;
+}
+
+/* Campos e botões do formulário ocupam toda a largura. */
+#settings-box Input {
+    margin-bottom: 1;
+}
+
+#settings-box Button {
+    width: 100%;
+    margin-bottom: 1;
+}
+
+/* Os botões de tema ficam lado a lado, cada um com metade da largura. */
+#theme-buttons {
+    height: auto;
+}
+
+#theme-buttons Button {
+    width: 1fr;
+    margin-bottom: 1;
+}
+
+/* Espaço reservado para as mensagens de sucesso/erro. */
+#settings-name-msg,
+#settings-pwd-msg {
+    height: auto;
+}
+
+#theme-msg {
+    color: $text-muted;
+    margin-bottom: 1;
 }
