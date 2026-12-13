@@ -1,89 +1,167 @@
 # soulSyntax
 
-Terminal-based religious affinity quiz app built with
-[Textual](https://textual.textualize.io/).
+Aplicação de terminal para questionários de afinidade religiosa, construída
+com [Textual](https://textual.textualize.io/).
 
-Users can register/log in, take a 50-question questionnaire and discover
-which of 19 religious and philosophical traditions is closest to their
-beliefs. A separate 19-question quiz tests knowledge of sacred texts and
-religious traditions. Everything is stored in local JSON files (no external
-database).
+Os utilizadores podem criar uma conta ou iniciar sessão, responder a um
+questionário de 50 perguntas e descobrir qual das 19 tradições religiosas e
+filosóficas é mais compatível com as suas respostas. Existe também um
+questionário independente, com 19 perguntas, sobre textos sagrados e tradições
+religiosas. Os dados são guardados localmente em ficheiros JSON, sem base de
+dados externa. A interface e o conteúdo apresentado pela aplicação estão em
+inglês.
 
-## Features
+## Funcionalidades
 
-- Login and registration with per-user persistence.
-- User ids and automatic sequential id generation.
-- 50-question religious affinity quiz (10 thematic parts).
-- Quick Quiz variant with 20 questions, repeatable and non-persistent.
-- 19-question knowledge quiz about sacred texts and religious traditions,
-  with per-question corrections and no changes to the user profile.
-- Comparison against 19 religious/philosophical traditions.
-- Ranking with compatibility percentages, top 3, winner, short
-  theological/philosophical/spiritual analysis and detected contradictions.
-- The most compatible tradition is stored on the user (`most_prone_religion`).
-- Keyboard shortcuts (F1/F2 on auth, F1 on home/result, Escape to cancel the quiz).
-- Fully commented Python source (Portuguese comments/docstrings).
+- Registo e início de sessão com dados guardados por utilizador.
+- IDs de utilizador atribuídos automaticamente e de forma sequencial.
+- Questionário de afinidade religiosa com 50 perguntas em 10 partes temáticas.
+- **Quick Quiz** com 20 perguntas, repetível e sem guardar o resultado no perfil.
+- Questionário de conhecimento com 19 perguntas e correção individual, sem
+  alterar o perfil de afinidade.
+- Comparação com 19 tradições religiosas e filosóficas.
+- Resultados com percentagens, as três tradições mais compatíveis, a vencedora,
+  análises teológicas, filosóficas e espirituais, e respostas em conflito.
+- A tradição mais compatível é guardada no utilizador (`most_prone_religion`).
+- Atalhos de teclado: `F1`/`F2` na autenticação, `F1` no ecrã inicial e nos
+  resultados, e `Escape` para cancelar um questionário.
+- Código Python comentado, com comentários e docstrings maioritariamente em
+  português europeu.
 
-## Project structure
+## Estrutura do projeto
 
 ```
 soulSyntax/
-├── main.py                 # Entry point (python main.py)
-├── app.py                  # Textual App: holds current_user, opens AuthScreen
-├── styles.tcss             # Textual CSS for all screens
-├── users.json              # Local user "database" (git-ignored)
-├── religions.json          # The 19 traditions and their descriptions
-├── quizzes.json            # Quiz definition: questions, options, weights
+├── main.py                 # Ponto de entrada (python main.py)
+├── app.py                  # App Textual: guarda current_user e abre AuthScreen
+├── styles.tcss             # Estilos Textual de todos os ecrãs
+├── users.json              # Base de dados local de utilizadores (ignorada pelo Git)
+├── religions.json          # As 19 tradições e respetivas descrições
+├── quizzes.json            # Definição dos questionários, opções e pesos
 ├── models/
-│   ├── user.py             # User model + users.json persistence
-│   ├── religion.py         # Religion model + religions.json access
-│   └── quizz.py            # Quizz model + affinity scoring logic
+│   ├── user.py             # Modelo de utilizador e persistência em users.json
+│   ├── religion.py         # Modelo de tradição e acesso a religions.json
+│   ├── quizz.py            # Leitura e cálculo dos resultados dos questionários
+│   └── sacred_texts.py     # Provedores de livros e APIs de textos sagrados
 └── screens/
-    ├── auth_screen.py      # Login / register
-    ├── home_screen.py      # Dashboard / profile / take quiz / logout
-    ├── quiz_screen.py      # One question at a time (affinity or knowledge)
-    └── result_screen.py    # Ranking/analysis or knowledge corrections
+    ├── auth_screen.py      # Início de sessão e registo
+    ├── home_screen.py      # Painel, perfil, questionários e saída
+    ├── books_screen.py     # Consulta de livros, capítulos e passagens
+    ├── settings_screen.py  # Alteração da conta e da aparência
+    ├── quiz_screen.py      # Apresentação individual das perguntas
+    └── result_screen.py    # Ranking, análises e correções
 ```
 
-## Setup
+## Configuração
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install textual
 ```
 
-## Run
+## Executar
 
 ```bash
 python main.py
 ```
 
-## Application flow
+## Fluxo da aplicação
 
-1. `main.py` runs `soulSyntax` (the Textual `App`).
-2. `AuthScreen` is pushed on mount.
-3. **Register** creates a user in `users.json` with an auto-incremented `id`.
-   **Log in** validates the credentials and loads the user.
-4. On success, `app.current_user` is set and the app switches to `HomeScreen`.
-5. From the home screen the user can start the affinity quiz (only shown while
-   the quiz has not been taken yet), run the **Quick Quiz**, take the
-   **Knowledge Quiz** (always available) or log out.
-6. Each quiz answer is recorded; at the end `Quizz.score()` computes either
-   the affinity ranking or the knowledge score. For the full affinity quiz,
-   the winner is saved to the user and `ResultScreen` is shown. The Quick
-   Quick Quiz uses only the questions flagged with `quickQuizz`; the Knowledge Quiz
-   checks each question's `correct` key. Neither of those variants saves a
-   winner to the user.
-7. Back on `HomeScreen`, the profile shows the most compatible tradition.
+1. `main.py` inicia `soulSyntax`, a aplicação Textual.
+2. Ao arrancar, a aplicação abre `AuthScreen`.
+3. **Register** cria um utilizador em `users.json` com um `id` sequencial.
+   **Log in** valida as credenciais e carrega o utilizador.
+4. Após a autenticação, o utilizador é guardado em `app.current_user` e a
+   aplicação muda para `HomeScreen`.
+5. No ecrã inicial é possível iniciar o questionário de afinidade (disponível
+   enquanto ainda não existir um resultado), jogar o **Quick Quiz**, fazer o
+   **Knowledge Quiz** ou terminar a sessão.
+6. As respostas são registadas e, no fim, `Quizz.score()` calcula o ranking de
+   afinidade ou a pontuação de conhecimento. Só o questionário completo de
+   afinidade guarda a tradição vencedora no perfil. O **Quick Quiz** usa apenas
+   perguntas marcadas com `quickQuizz`; o **Knowledge Quiz** compara cada
+   resposta com a chave `correct`. Estes dois não guardam um vencedor.
+7. Ao regressar a `HomeScreen`, o perfil apresenta a tradição mais compatível.
 
-## Data files
+## Guia dos ecrãs
 
-All three files are read/written with the standard `json` module. Paths are
-resolved relative to the source file, so the app works regardless of the
-current working directory.
+### Autenticação
 
-### `users.json` (git-ignored)
+O primeiro ecrã contém os campos de nome e palavra-passe, além dos botões
+**Log in** e **Register**. O registo cria um utilizador local com um ID
+sequencial. O início de sessão valida as credenciais em `users.json`; após
+autenticação bem-sucedida, abre-se o ecrã inicial. `F1` executa **Log in** e
+`F2` executa **Register**.
+
+### Ecrã inicial
+
+O ecrã inicial dá as boas-vindas ao utilizador autenticado e mostra o perfil.
+Antes de concluir o questionário completo de afinidade, indica que ainda não
+há resultado e apresenta **Take the quiz**. Depois, mostra a tradição mais
+compatível e apresenta **Retake quiz**. A barra lateral também contém **Quick
+Quiz**, **Knowledge Quiz**, **Books**, **Settings** e **Log out**. Quando
+existem livros disponíveis, a área principal apresenta sugestões relacionadas
+com a tradição guardada. `F1` termina a sessão.
+
+### Questionários de afinidade
+
+**Take the quiz** e **Retake quiz** abrem o mesmo questionário de 50 perguntas.
+As perguntas são apresentadas uma de cada vez; ao selecionar uma opção, a sua
+chave é guardada e o ecrã avança. No fim, a aplicação compara as opções
+escolhidas com os pesos atribuídos às 19 tradições. Só este questionário
+completo guarda a tradição vencedora no perfil.
+
+O **Quick Quiz** usa o mesmo cálculo de afinidade, mas filtra as perguntas e
+mantém apenas as 20 que têm `"quickQuizz": true`. O resultado é exploratório e
+não é guardado no perfil.
+
+### Questionário de conhecimento
+
+O **Knowledge Quiz** tem 19 perguntas sobre textos sagrados, origens e tradições
+religiosas. Cada pergunta define em `quizzes.json` a chave da opção correta. O
+resultado mostra a pontuação, a percentagem e, para cada pergunta, a resposta
+escolhida e a resposta correta. Este questionário não altera o perfil de afinidade.
+
+### Resultados
+
+Os resultados de afinidade mostram a tradição vencedora, as três primeiras, o
+ranking completo, breves descrições teológicas, filosóficas e espirituais, e até
+oito perguntas em que a resposta escolhida atribuiu pouco peso à vencedora.
+A percentagem é uma interpretação dos pesos definidos, não uma medida da
+identidade religiosa. Os resultados de conhecimento têm um formato próprio,
+com a pontuação e a correção de cada pergunta. **Back to home** ou `F1` regressa
+ao ecrã inicial.
+
+### Livros
+
+No ecrã **Books**, o utilizador escolhe uma tradição e consulta os livros,
+capítulos e passagens disponíveis. A fonte é determinada pelo URL `book` em
+`religions.json`. Os pedidos são executados em segundo plano para que o
+carregamento não bloqueie a interface. Quando a fonte tem livros disponíveis,
+o ecrã também sugere livros da tradição guardada no perfil. `Escape` regressa
+ao ecrã inicial; `F2` e `F3` mudam de capítulo.
+
+### Definições
+
+Em **Settings**, o utilizador autenticado pode alterar o nome de utilizador ou
+a palavra-passe. A alteração da palavra-passe exige confirmação. Os botões
+**Dark** e **Light** mudam o tema da aplicação, e **Back to home** regressa ao
+ecrã inicial. As alterações da conta são guardadas em `users.json`.
+
+### Terminar sessão
+
+**Log out** limpa o utilizador autenticado da memória e regressa ao ecrã de
+autenticação. A conta e o resultado de afinidade guardados não são eliminados.
+
+## Ficheiros de dados
+
+Os ficheiros de dados são processados com o módulo padrão `json`. Os caminhos
+são resolvidos relativamente ao código-fonte, pelo que a aplicação funciona
+independentemente da pasta de onde é iniciada. `users.json` é lido e escrito;
+`religions.json` e `quizzes.json` são usados como dados de referência.
+
+### `users.json` (ignorado pelo Git)
 
 ```json
 [
@@ -96,14 +174,14 @@ current working directory.
 ]
 ```
 
-- `id`: unique, sequential integer.
-- `most_prone_religion`: id of the winning tradition, or `null` if the quiz
-  has not been taken yet.
-- Missing files or invalid JSON are handled gracefully (treated as empty).
+- `id`: número inteiro único e sequencial.
+- `most_prone_religion`: ID da tradição vencedora ou `null` se o questionário
+  ainda não tiver sido concluído.
+- Ficheiros em falta ou JSON inválido são tratados como ficheiros vazios.
 
 ### `religions.json`
 
-A list of the 19 traditions:
+Lista das 19 tradições:
 
 ```json
 [
@@ -118,13 +196,17 @@ A list of the 19 traditions:
 ]
 ```
 
+O campo `name` contém o nome em inglês apresentado na interface. `name_pt` é
+mantido nos dados, mas não é usado atualmente pelos ecrãs.
+
 ### `quizzes.json`
 
-A list of quizzes. Affinity quizzes use `"mode": "affinity"` (or omit
-`mode`) and each option has a `weights` map of `religion_id -> weight`.
-Knowledge quizzes use `"mode": "knowledge"` and each question has a
-`"correct"` option key instead of weights. Questions can also carry
-`"quickQuizz": true` to be included in the Quick Quiz variant:
+Lista de questionários. Os questionários de afinidade usam `"mode": "affinity"`
+(ou omitem `mode`) e cada opção tem um mapa `weights` de
+`religion_id -> weight`. Os questionários de conhecimento usam
+`"mode": "knowledge"` e cada pergunta tem a chave da opção `"correct"` em vez
+de pesos. Uma pergunta pode ainda ter `"quickQuizz": true` para ser incluída no
+**Quick Quiz**:
 
 ```json
 [
@@ -166,80 +248,83 @@ Knowledge quizzes use `"mode": "knowledge"` and each question has a
 ]
 ```
 
-## Models (MVC-style)
+## Modelos (estilo MVC)
 
-- **User** (`models/user.py`): the model for an authenticated user. It also
-  handles its own persistence in `users.json` (`all`, `register`, `login`,
+- **User** (`models/user.py`): representa o utilizador autenticado e trata da
+  persistência em `users.json` (`all`, `register`, `login`,
   `set_most_prone_religion`).
-- **Religion** (`models/religion.py`): loads `religions.json` (`all`, `get`).
-- **Quizz** (`models/quizz.py`): loads `quizzes.json` (`all`, `get`,
-  `quick`) and owns both scoring modes (`score`, `_score_knowledge`,
+- **Religion** (`models/religion.py`): carrega `religions.json` (`all`, `get`).
+- **Quizz** (`models/quizz.py`): carrega `quizzes.json` (`all`, `get`, `quick`)
+  e calcula os dois tipos de resultado (`score`, `_score_knowledge`,
   `_contradictions`).
 
-Screens (`screens/`) are the "views" and the `App` wires everything together.
+Os ecrãs (`screens/`) são as vistas; a `App` coordena os componentes.
 
-## How the affinity scoring works
+## Cálculo da afinidade
 
-For a given tradition, the app computes:
+Para cada tradição, a aplicação calcula:
 
-1. **Raw score**: sum of the weights that the user's chosen options assign to
-   that tradition.
-2. **Maximum possible score**: for each question, the highest weight that
-   tradition could receive from any option; summed over all questions.
-3. **Percentage**: `round(100 * raw_score / maximum_possible)`.
+1. **Pontuação obtida**: soma dos pesos que as opções escolhidas pelo utilizador
+   atribuem à tradição.
+2. **Pontuação máxima possível**: soma do peso mais alto que a tradição poderia
+   receber em cada pergunta.
+3. **Percentagem**: `round(100 * raw_score / maximum_possible)`.
 
-The ranking sorts all 19 traditions by percentage (ties broken by name).
-The winner is the tradition with the highest percentage.
+O ranking ordena as 19 tradições por percentagem; em caso de empate, usa o
+nome. A vencedora é a tradição com a percentagem mais alta.
 
-A **contradiction** is a question where the chosen option gives the winning
-tradition less than half of the maximum weight it could have received for
-that question. These are surfaced in the results to show where the user's
-answers diverge from the winning tradition.
+Uma **resposta em conflito** é uma pergunta em que a opção escolhida atribui à
+tradição vencedora menos de metade do peso máximo que poderia receber nessa
+pergunta. Estas respostas são apresentadas para mostrar onde as escolhas do
+utilizador divergem da tradição mais compatível.
 
-> Percentages are an interpretative measure of affinity with the answers,
-> not a scientific probability nor an objective measure of religious
-> belonging.
+> As percentagens são uma interpretação da afinidade entre as respostas e as
+> tradições; não representam uma probabilidade científica nem uma medida
+> objetiva de pertença religiosa.
 
-## How the knowledge scoring works
+## Cálculo do conhecimento
 
-The Knowledge Quiz compares each answer with the question's `"correct"`
-option key. The result stores the number of correct answers, the total, a
-percentage, and a per-question detail (chosen answer, correct answer and
-whether it was right). It does not modify `most_prone_religion`.
+O **Knowledge Quiz** compara cada resposta com a chave `"correct"` da pergunta.
+O resultado contém o número de respostas certas, o total, a percentagem e os
+detalhes de cada pergunta (resposta escolhida, resposta correta e indicação de
+acerto). Este questionário não altera `most_prone_religion`.
 
-## Result format
+## Formato dos resultados
 
-`ResultScreen` displays:
+`ResultScreen` apresenta:
 
-- A **Quick Quiz** notice when the result comes from the 20-question variant.
-- **Top 3** traditions with percentages.
-- **Theological**, **philosophical**, and **spiritual** analysis of the winner.
-- Full ranking with percentages.
-- **Conflicting answers** (up to 8 questions).
-- **Conclusion** identifying the most compatible tradition.
+- Uma indicação de **Quick Quiz** quando o resultado vem da variante de 20 perguntas.
+- As três tradições mais compatíveis, com as respetivas percentagens.
+- Análises teológica, filosófica e espiritual da vencedora.
+- O ranking completo com percentagens.
+- Até oito respostas em conflito.
+- Uma conclusão que identifica a tradição mais compatível.
 
-For the **Knowledge Quiz**, `ResultScreen` instead displays:
+No **Knowledge Quiz**, `ResultScreen` apresenta:
 
-- Score (`correct/total`) and percentage.
-- A short conclusion based on the score.
-- Per-question correction, showing the chosen and correct answers.
+- A pontuação (`correct/total`) e a percentagem.
+- Uma breve conclusão baseada na pontuação.
+- A correção de cada pergunta, com a resposta escolhida e a resposta correta.
 
-## Keyboard shortcuts
+## Atalhos de teclado
 
-| Screen        | Key      | Action        |
+| Ecrã          | Tecla    | Ação          |
 |---------------|----------|---------------|
 | AuthScreen    | `F1`     | Log in        |
 | AuthScreen    | `F2`     | Register      |
-| AuthScreen    | `Enter`  | Next field / log in |
+| AuthScreen    | `Enter`  | Campo seguinte / Log in |
 | HomeScreen    | `F1`     | Log out       |
-| QuizScreen    | `Escape` | Cancel quiz   |
-| ResultScreen  | `F1`     | Back to home  |
+| QuizScreen    | `Escape` | Cancelar o questionário |
+| BooksScreen   | `Escape` | Regressar ao ecrã inicial |
+| BooksScreen   | `F2`     | Capítulo anterior |
+| BooksScreen   | `F3`     | Capítulo seguinte |
+| ResultScreen  | `F1`     | Regressar ao ecrã inicial |
 
-## Notes / limitations
+## Notas e limitações
 
-- Passwords are stored in plain text in `users.json`, which is git-ignored.
-  This is fine for a local school project but not for real use; hashing would
-  be the next step.
-- `users.json` is intentionally not committed (it contains user data). A fresh
-  clone starts with no users and the file is created on first registration.
-- UI styles are defined in `styles.tcss`.
+- As palavras-passe são guardadas em texto simples em `users.json`, que é
+  ignorado pelo Git. É aceitável para um projeto escolar local, mas não para
+  utilização real; o próximo passo seria guardar hashes.
+- `users.json` não é incluído no repositório porque contém dados dos
+  utilizadores. Num clone novo, o ficheiro é criado no primeiro registo.
+- Os estilos da interface estão definidos em `styles.tcss`.

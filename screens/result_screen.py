@@ -93,14 +93,7 @@ class ResultScreen(Screen):
                 f"answers, not an objective measure of religious belonging."
             )
 
-        yield Header(show_clock=True)
-        with Vertical(id="result-container"):
-            # O ranking fica numa área com scroll...
-            with VerticalScroll(id="result-box"):
-                yield Static("\n".join(lines), id="result-text")
-            # ...e o botão fica sempre visível por baixo.
-            yield Button("Back to home", id="home", variant="primary")
-        yield Footer()
+        yield from self._compose_result_layout(lines)
 
     def _compose_knowledge(self) -> ComposeResult:
         """Constrói o resultado de um quiz de conhecimento."""
@@ -143,6 +136,10 @@ class ResultScreen(Screen):
                 )
             lines.append("")
 
+        yield from self._compose_result_layout(lines)
+
+    def _compose_result_layout(self, lines: list[str]) -> ComposeResult:
+        """Mostra o texto do resultado numa estrutura comum aos dois quizzes."""
         yield Header(show_clock=True)
         with Vertical(id="result-container"):
             with VerticalScroll(id="result-box"):
