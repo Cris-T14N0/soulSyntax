@@ -66,6 +66,23 @@ python -m pip install textual
 python main.py
 ```
 
+## Criar executável Windows
+
+Num computador Windows com Python 3.12 e o iniciador `py`, abre o PowerShell na
+pasta do projeto e executa:
+
+```powershell
+.\build_windows.ps1
+```
+
+O script cria um executável de consola autónomo em `dist\soulSyntax.exe` e
+inclui o Textual, os ficheiros JSON e os estilos. O utilizador final não precisa
+de instalar Python. Os dados das contas ficam em
+`%LOCALAPPDATA%\soulSyntax\users.json` e mantêm-se entre atualizações do EXE.
+
+Também é possível iniciar a compilação no GitHub em **Actions > Build Windows
+executable > Run workflow** e descarregar o artefacto `soulSyntax-windows`.
+
 ## Fluxo da aplicação
 
 1. `main.py` inicia `soulSyntax`, a aplicação Textual.

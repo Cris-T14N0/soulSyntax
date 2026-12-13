@@ -6,12 +6,11 @@ que funciona como a nossa base de dados.
 """
 
 import json
-from pathlib import Path
 
-# Caminho para o users.json, na raiz do projeto.
-# É calculado a partir da localização deste ficheiro para funcionar
-# independentemente da pasta a partir da qual a app é executada.
-USERS_FILE = Path(__file__).resolve().parent.parent / "users.json"
+from models.paths import user_data_path
+
+# Em execução normal, o ficheiro fica na raiz do projeto; no EXE, fica em AppData.
+USERS_FILE = user_data_path("users.json")
 
 
 class User:
@@ -77,8 +76,14 @@ class User:
             "password": password,
             "most_prone_religion": None,
         })
-        USERS_FILE.write_text(json.dumps(users, indent=2), encoding="utf-8")
+        cls._save(users)
         return cls(new_id, username, password, None)
+
+    @staticmethod
+    def _save(users: list[dict]) -> None:
+        """Persist users and create the per-user data directory if needed."""
+        USERS_FILE.parent.mkdir(parents=True, exist_ok=True)
+        USERS_FILE.write_text(json.dumps(users, indent=2), encoding="utf-8")
 
     @classmethod
     def login(cls, username: str, password: str) -> "User":
@@ -105,7 +110,7 @@ class User:
             if user.get("id") == self.id:
                 user["most_prone_religion"] = religion_id
                 break
-        USERS_FILE.write_text(json.dumps(users, indent=2), encoding="utf-8")
+        self._save(users)
 
     def update_username(self, username: str) -> None:
         """Troca o username deste utilizador e grava a alteração no JSON.
@@ -131,7 +136,7 @@ class User:
             if user.get("id") == self.id:
                 user["username"] = username
                 break
-        USERS_FILE.write_text(json.dumps(users, indent=2), encoding="utf-8")
+        self._save(users)
 
     def update_password(self, password: str) -> None:
         """Troca a password deste utilizador e grava a alteração no JSON."""
@@ -144,4 +149,4 @@ class User:
             if user.get("id") == self.id:
                 user["password"] = password
                 break
-        USERS_FILE.write_text(json.dumps(users, indent=2), encoding="utf-8")
+        self._save(users)

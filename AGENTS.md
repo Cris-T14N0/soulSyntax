@@ -1,19 +1,20 @@
 # AGENTS.md
 
-soulSyntax is a Textual TUI religious-affinity and knowledge quiz. Plain Python,
-no packaging, with JSON files as the only storage. `README.md` covers features,
-data schemas, scoring, and shortcuts; this file records the non-obvious
-operational details.
+soulSyntax is a Textual TUI religious-affinity and knowledge quiz. It is a plain
+Python app with JSON files as its data store. A Windows console executable can
+be built with `build_windows.ps1`; `README.md` covers features, data schemas,
+scoring, and shortcuts, while this file records non-obvious operational details.
 
 ## Run
 
 - Entry point: `py main.py` from the repo root. On this Windows machine `python`
   and `python3` are Microsoft Store stubs that fail; use `py`.
-- Only runtime dependency is `textual` (nothing else imports third-party code).
-  There is no `requirements.txt` / `pyproject.toml` despite what the README says.
-  Install with `py -m pip install textual`; it is not currently installed here.
-- No tests, linter, formatter, typechecker, CI, or build step exist. Don't invent
-  commands. Verify changes by launching the app and exercising the affected screen.
+- The only runtime dependency is `textual` (nothing else imports third-party
+  code). There is no `requirements.txt` or `pyproject.toml`; install it with
+  `py -3 -m pip install textual` on Windows.
+- There are no automated tests, linter, formatter, or typechecker. The Windows
+  workflow builds an executable but does not run UI tests. Verify changes by
+  launching the app and exercising the affected screen.
 - Imports are top-level packages (`models`, `screens`) with no install step; ad-hoc
   scripts that import them must run with the repo root on `sys.path`.
 
@@ -27,7 +28,9 @@ operational details.
 - Screen cycles are broken intentionally with imports inside methods (e.g.
   `home_screen.action_quiz`). Keep the top-level screen import graph acyclic.
 - Models own their JSON I/O via module-level paths built from
-  `Path(__file__).resolve().parent.parent`, so data access works from any CWD.
+  `models/paths.py`. In source mode, data files resolve from the project root;
+  in a PyInstaller bundle, read-only resources resolve from `_MEIPASS` and
+  `users.json` is stored under `%LOCALAPPDATA%\soulSyntax`.
   `User` reads/writes `users.json`; `Religion` reads `religions.json`;
   `Quizz` reads `quizzes.json` and owns scoring.
 
@@ -62,3 +65,6 @@ operational details.
   (`#auth-box`, `#quiz-*`, `#result-*`, `.option`). Add styles there, not inline.
 - Screens are `Screen` subclasses using per-screen `BINDINGS` and
   `@on(Button.Pressed, "#widget-id")` handlers; follow that pattern for new UI.
+- `build_windows.ps1` creates `dist/soulSyntax.exe` with PyInstaller. It bundles
+  `religions.json`, `quizzes.json`, and `styles.tcss`; the GitHub Actions workflow
+  uploads the EXE as an artifact on pushes to `main`, `v*` tags, or manual runs.

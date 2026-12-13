@@ -7,12 +7,12 @@ comparam as respostas com a chave indicada em ``correct``.
 """
 
 import json
-from pathlib import Path
 
+from models.paths import resource_path
 from models.religion import Religion
 
 # Caminho para o quizzes.json, na raiz do projeto (tal como o users.json).
-QUIZZES_FILE = Path(__file__).resolve().parent.parent / "quizzes.json"
+QUIZZES_FILE = resource_path("quizzes.json")
 
 
 class Quizz:

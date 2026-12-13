@@ -5,10 +5,11 @@ teológica, filosófica e espiritual. Os dados vivem em religions.json.
 """
 
 import json
-from pathlib import Path
+
+from models.paths import resource_path
 
 # Caminho para o religions.json, na raiz do projeto.
-RELIGIONS_FILE = Path(__file__).resolve().parent.parent / "religions.json"
+RELIGIONS_FILE = resource_path("religions.json")
 
 
 class Religion:
