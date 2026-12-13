@@ -1,8 +1,9 @@
-"""Ecrã do questionário de afinidade religiosa.
+"""Ecrã do questionário.
 
 Mostra uma pergunta de cada vez (com as respetivas opções como botões).
 As respostas são guardadas em memória; no fim, o modelo Quizz calcula o
-ranking das tradições e o resultado é mostrado no ResultScreen.
+resultado (ranking de afinidade ou pontuação de conhecimento) e o
+ResultScreen apresenta-o.
 """
 
 from textual import on
@@ -21,14 +22,14 @@ class QuizScreen(Screen):
 
     # Escape volta ao início sem guardar resultado.
     BINDINGS = [
-        Binding("escape", "cancel", "Cancelar"),
+        Binding("escape", "cancel", "Cancel"),
     ]
 
-    def __init__(self, quick: bool = False):
+    def __init__(self, quick: bool = False, quiz_id: int = 1):
         super().__init__()
         # A variante rápida usa só as perguntas marcadas com quickQuizz.
         self.quick = quick
-        self.quiz = Quizz.quick() if quick else Quizz.get(1)
+        self.quiz = Quizz.quick(quiz_id) if quick else Quizz.get(quiz_id)
         self.index = 0
         # answers: {id_pergunta: chave_da_opcao}
         self.answers = {}
@@ -46,7 +47,7 @@ class QuizScreen(Screen):
         yield Header(show_clock=True)
         with VerticalScroll(id="quiz-box"):
             yield Label(self.quiz.title, id="quiz-title")
-            yield Label(f"Pergunta {self.index + 1} de {total}", id="quiz-progress")
+            yield Label(f"Question {self.index + 1} of {total}", id="quiz-progress")
             yield Label(question["part"], id="quiz-part")
             yield Static(question["text"], id="quiz-question")
             # Cada opção é um botão; o id guarda a chave da opção (A, B, ...).
@@ -77,8 +78,12 @@ class QuizScreen(Screen):
             self._finish()
 
     def _finish(self) -> None:
-        """Calcula o resultado e, no quiz completo, guarda a tradição."""
+        """Calcula o resultado e, no quiz de afinidade, guarda a tradição."""
         result = self.quiz.score(self.answers)
+        if result.get("mode") == "knowledge":
+            # O quiz de conhecimento não altera o perfil do utilizador.
+            self.app.push_screen(ResultScreen(result))
+            return
         winner = result["winner"]
         # O Quick Quizz é exploratório: não altera o perfil do utilizador.
         if winner and not self.quick:

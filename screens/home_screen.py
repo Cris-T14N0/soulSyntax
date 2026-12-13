@@ -2,11 +2,10 @@
 
 Mostra uma saudação com o username, a tradição mais compatível (se o
 quiz já foi feito), sugestões de livros para essa tradição, os botões
-para iniciar o quiz completo ou o Quick Quizz, os livros, as definições
-e o logout.
+para iniciar o quiz completo, o Quick Quizz ou o quiz de conhecimento,
+os livros, as definições e o logout.
 """
 
-from rich.markup import escape
 from textual import on
 from textual.app import ComposeResult
 from textual.binding import Binding
@@ -47,7 +46,7 @@ class HomeScreen(Screen):
             else None
         )
         self._religion = religion
-        religion_name = religion.name_pt if religion else "not taken the quiz yet"
+        religion_name = religion.name if religion else "You haven't taken the quiz yet."
 
         yield Header(show_clock=True)
         with Horizontal(id="body-container"):
@@ -66,7 +65,7 @@ class HomeScreen(Screen):
                 if religion:
                     with Vertical(id="home-books-box"):
                         yield Label(
-                            f"Suggested books for {religion.name_pt}",
+                            f"Suggested books for {religion.name}",
                             id="home-books-title",
                         )
                         yield Label(
@@ -80,7 +79,7 @@ class HomeScreen(Screen):
                 yield Static(
                     "Profile\n\n"
                     f"Name: {user.username}\n"
-                    f"Most prone religion: {religion_name}",
+                    f"Most compatible tradition: {religion_name}",
                     id="profile-box",
                 )
                 yield Label("ACTIONS", classes="sidebar-section")
@@ -89,7 +88,8 @@ class HomeScreen(Screen):
                 else:
                     # Só aparece depois de o quiz completo já ter sido feito.
                     yield Button("Retake quiz", id="retake-quiz", variant="primary")
-                yield Button("Quick Quizz", id="quick-quiz", variant="success")
+                yield Button("Quick Quiz", id="quick-quiz", variant="success")
+                yield Button("Knowledge Quiz", id="knowledge-quiz")
                 yield Label("EXPLORE", classes="sidebar-section")
                 yield Button("Books", id="books")
                 # Espaçador que empurra o logout para o fundo da barra.
@@ -142,9 +142,8 @@ class HomeScreen(Screen):
         container = self.query_one("#home-books-list", VerticalScroll)
 
         if error is not None:
-            status.update(
-                f"[red]Could not load book suggestions: {escape(str(error))}[/red]"
-            )
+            # Não mostramos a mensagem remota, que pode não estar em inglês.
+            status.update("[red]Could not load book suggestions. Try again later.[/red]")
             return
 
         if not books:
@@ -224,6 +223,18 @@ class HomeScreen(Screen):
         from screens.quiz_screen import QuizScreen
 
         self.app.push_screen(QuizScreen(quick=True))
+
+    @on(Button.Pressed, "#knowledge-quiz")
+    def _knowledge_quiz(self, event: Button.Pressed) -> None:
+        """Clicar no botão do quiz de conhecimento."""
+        self.action_knowledge_quiz()
+
+    def action_knowledge_quiz(self) -> None:
+        """Abre o quiz sobre textos e tradições (sem alterar o perfil)."""
+        # Import local para evitar import circular entre os ecrãs.
+        from screens.quiz_screen import QuizScreen
+
+        self.app.push_screen(QuizScreen(quiz_id=2))
 
     @on(Button.Pressed, "#books")
     def _books(self, event: Button.Pressed) -> None:

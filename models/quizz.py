@@ -1,9 +1,9 @@
 """Modelo de quiz.
 
-Lê as perguntas de quizzes.json e calcula a afinidade religiosa do
-utilizador. A afinidade é obtida somando os "pesos" que cada opção
-escolhida atribui a cada tradição; no fim, cada pontuação é convertida
-numa percentagem face ao máximo possível para essa tradição.
+Lê as perguntas de quizzes.json. Os quizzes de afinidade somam os "pesos"
+que cada opção escolhida atribui a cada tradição e convertem a pontuação
+numa percentagem face ao máximo possível. Os quizzes de conhecimento
+comparam as respostas com a chave indicada em ``correct``.
 """
 
 import json
@@ -20,6 +20,7 @@ class Quizz:
 
     def __init__(self, data: dict):
         self.id = data["id"]
+        self.mode = data.get("mode", "affinity")
         self.title = data.get("title", "Quiz")
         self.description = data.get("description", "")
         self.questions = data.get("questions", [])
@@ -54,15 +55,20 @@ class Quizz:
             for question in quiz.questions
             if question.get("quickQuizz") is True
         ]
-        quiz.title = "Quick Quizz"
+        quiz.title = "Quick Quiz"
         return quiz
 
     def score(self, answers: dict) -> dict:
-        """Calcula o ranking de tradições a partir das respostas.
+        """Calcula o resultado do quiz a partir das respostas.
 
-        `answers` mapeia o id da pergunta para a chave da opção escolhida,
-        por exemplo {1: "A", 2: "C", ...}.
+        Em quizzes de afinidade devolve o ranking das tradições; em quizzes
+        de conhecimento devolve o número de respostas certas e o detalhe de
+        cada pergunta. ``answers`` mapeia o id da pergunta para a chave da
+        opção escolhida, por exemplo {1: "A", 2: "C", ...}.
         """
+        if self.mode == "knowledge":
+            return self._score_knowledge(answers)
+
         religions = Religion.all()
 
         # Pontuação obtida e pontuação máxima possível por tradição.
@@ -109,10 +115,49 @@ class Quizz:
         winner = ranking[0] if ranking else None
 
         return {
+            "mode": "affinity",
             "ranking": ranking,
             "top3": ranking[:3],
             "winner": winner,
             "contradictions": self._contradictions(answers, winner),
+        }
+
+    def _score_knowledge(self, answers: dict) -> dict:
+        """Avalia um quiz de conhecimento comparando com a chave correta."""
+        details = []
+        correct_count = 0
+        for question in self.questions:
+            chosen = answers.get(question["id"])
+            correct = question.get("correct", "")
+            option_texts = {
+                option.get("key", ""): option.get("text", "")
+                for option in question.get("options", [])
+            }
+            # Respostas em falta ou com chaves desconhecidas contam como incorretas.
+            is_correct = chosen == correct
+            if is_correct:
+                correct_count += 1
+            details.append({
+                "question_id": question["id"],
+                "part": question.get("part", ""),
+                "text": question.get("text", ""),
+                "chosen": chosen,
+                "chosen_text": option_texts.get(chosen, "No answer"),
+                "correct": correct,
+                "correct_text": option_texts.get(correct, ""),
+                "is_correct": is_correct,
+            })
+
+        total = len(self.questions)
+        # Um quiz vazio devolve 0% em vez de provocar uma divisão por zero.
+        return {
+            "mode": "knowledge",
+            "quiz_id": self.id,
+            "title": self.title,
+            "correct": correct_count,
+            "total": total,
+            "percentage": round(100 * correct_count / total) if total else 0,
+            "details": details,
         }
 
     def _contradictions(self, answers: dict, winner: dict | None) -> list[dict]:

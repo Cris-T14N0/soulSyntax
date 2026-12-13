@@ -1,18 +1,19 @@
 [
   {
     "id": 1,
-    "title": "Teste de Afinidade Religiosa",
-    "description": "Questionário de 50 perguntas que compara as tuas respostas com 20 tradições religiosas e filosóficas.",
+    "mode": "affinity",
+    "title": "Religious Affinity Test",
+    "description": "50-question quiz that compares your answers with 19 religious and philosophical traditions.",
     "questions": [
       {
         "id": 1,
         "quickQuizz": true,
-        "part": "Parte I — Deus e divindade",
-        "text": "Qual destas afirmações está mais próxima daquilo em que acreditas?",
+        "part": "Part I — God and divinity",
+        "text": "Which of these statements is closest to what you believe?",
         "options": [
           {
             "key": "A",
-            "text": "Existe apenas um Deus, consciente, pessoal e criador de tudo.",
+            "text": "There is only one God, conscious, personal and creator of everything.",
             "weights": {
               "1": 3,
               "2": 3,
@@ -25,7 +26,7 @@
           },
           {
             "key": "B",
-            "text": "Existe um único Deus, mas não necessariamente com características humanas ou pessoais.",
+            "text": "There is a single God, but not necessarily with human or personal characteristics.",
             "weights": {
               "2": 3,
               "15": 2,
@@ -37,10 +38,9 @@
           },
           {
             "key": "C",
-            "text": "Existem vários deuses ou divindades reais.",
+            "text": "There are several real gods or deities.",
             "weights": {
               "3": 3,
-              "5": 2,
               "6": 2,
               "12": 2,
               "13": 1
@@ -48,19 +48,18 @@
           },
           {
             "key": "D",
-            "text": "Existe uma força divina universal presente em tudo.",
+            "text": "There is a universal divine force present in everything.",
             "weights": {
               "17": 3,
               "3": 2,
               "10": 1,
               "4": 1,
-              "5": 1,
               "18": 1
             }
           },
           {
             "key": "E",
-            "text": "Deus e o universo são, de alguma forma, a mesma realidade.",
+            "text": "God and the universe are, in some way, the same reality.",
             "weights": {
               "17": 3,
               "3": 2,
@@ -71,11 +70,10 @@
           },
           {
             "key": "F",
-            "text": "Existem espíritos, entidades ou forças sobrenaturais, mas não necessariamente um Deus supremo.",
+            "text": "There are supernatural spirits, entities or forces, but not necessarily a supreme God.",
             "weights": {
               "6": 3,
               "12": 3,
-              "5": 2,
               "9": 2,
               "4": 2,
               "17": 1
@@ -83,7 +81,7 @@
           },
           {
             "key": "G",
-            "text": "Não acredito em Deus ou divindades.",
+            "text": "I don't believe in God or deities.",
             "weights": {
               "4": 3,
               "11": 2,
@@ -93,7 +91,7 @@
           },
           {
             "key": "H",
-            "text": "Não sei se Deus existe, mas estou aberto a essa possibilidade.",
+            "text": "I don't know if God exists, but I'm open to the possibility.",
             "weights": {
               "4": 1,
               "18": 1,
@@ -103,7 +101,7 @@
           },
           {
             "key": "I",
-            "text": "Outra visão.",
+            "text": "Another view.",
             "weights": {}
           }
         ]
@@ -111,12 +109,12 @@
       {
         "id": 2,
         "quickQuizz": false,
-        "part": "Parte I — Deus e divindade",
-        "text": "Acreditas que Deus (ou os deuses) intervém diretamente na vida humana?",
+        "part": "Part I — God and divinity",
+        "text": "Do you believe that God (or the gods) intervene directly in human life?",
         "options": [
           {
             "key": "A",
-            "text": "Sim, intervém frequentemente.",
+            "text": "Yes, it intervenes frequently.",
             "weights": {
               "1": 2,
               "2": 2,
@@ -128,7 +126,7 @@
           },
           {
             "key": "B",
-            "text": "Sim, mas apenas em determinadas circunstâncias.",
+            "text": "Yes, but only in certain circumstances.",
             "weights": {
               "1": 2,
               "2": 2,
@@ -140,7 +138,7 @@
           },
           {
             "key": "C",
-            "text": "Intervém através de leis espirituais e universais.",
+            "text": "It intervenes through spiritual and universal laws.",
             "weights": {
               "9": 2,
               "10": 2,
@@ -152,7 +150,7 @@
           },
           {
             "key": "D",
-            "text": "Não, o universo funciona independentemente de qualquer intervenção divina.",
+            "text": "No, the universe works independently of any divine intervention.",
             "weights": {
               "4": 2,
               "11": 2,
@@ -163,7 +161,7 @@
           },
           {
             "key": "E",
-            "text": "Não sei.",
+            "text": "I don't know.",
             "weights": {
               "18": 1,
               "4": 1
@@ -174,12 +172,12 @@
       {
         "id": 3,
         "quickQuizz": false,
-        "part": "Parte I — Deus e divindade",
-        "text": "Se existir um Deus supremo, como imaginas a sua natureza?",
+        "part": "Part I — God and divinity",
+        "text": "If there is a supreme God, how do you imagine its nature?",
         "options": [
           {
             "key": "A",
-            "text": "Uma entidade pessoal que ama, comunica e estabelece relações com os humanos.",
+            "text": "A personal entity that loves, communicates and establishes relationships with humans.",
             "weights": {
               "1": 3,
               "2": 3,
@@ -192,7 +190,7 @@
           },
           {
             "key": "B",
-            "text": "Uma entidade omnipotente, omnisciente e transcendente.",
+            "text": "An omnipotent, omniscient and transcendent entity.",
             "weights": {
               "2": 3,
               "1": 2,
@@ -204,7 +202,7 @@
           },
           {
             "key": "C",
-            "text": "Uma consciência universal presente em todos os seres.",
+            "text": "A universal consciousness present in all beings.",
             "weights": {
               "3": 2,
               "17": 2,
@@ -215,7 +213,7 @@
           },
           {
             "key": "D",
-            "text": "Uma realidade impessoal que ultrapassa a compreensão humana.",
+            "text": "An impersonal reality that surpasses human understanding.",
             "weights": {
               "17": 3,
               "4": 2,
@@ -225,7 +223,7 @@
           },
           {
             "key": "E",
-            "text": "Uma força criadora que não interfere no mundo.",
+            "text": "A creative force that does not interfere in the world.",
             "weights": {
               "17": 2,
               "11": 1,
@@ -235,7 +233,7 @@
           },
           {
             "key": "F",
-            "text": "Não acredito necessariamente num Deus supremo.",
+            "text": "I don't necessarily believe in a supreme God.",
             "weights": {
               "4": 3,
               "11": 2,
@@ -249,22 +247,21 @@
       {
         "id": 4,
         "quickQuizz": false,
-        "part": "Parte I — Deus e divindade",
-        "text": "Consideras possível que existam várias manifestações de uma mesma divindade?",
+        "part": "Part I — God and divinity",
+        "text": "Do you consider it possible that there are several manifestations of the same divinity?",
         "options": [
           {
             "key": "A",
-            "text": "Sim, diferentes deuses podem representar manifestações de uma realidade divina.",
+            "text": "Yes, different gods can represent manifestations of a divine reality.",
             "weights": {
               "3": 3,
               "13": 2,
-              "10": 2,
-              "5": 1
+              "10": 2
             }
           },
           {
             "key": "B",
-            "text": "Sim, mas existe apenas um Deus verdadeiro.",
+            "text": "Yes, but there is only one true God.",
             "weights": {
               "1": 2,
               "2": 2,
@@ -275,7 +272,7 @@
           },
           {
             "key": "C",
-            "text": "Não, existe apenas um Deus e não possui outras manifestações.",
+            "text": "No, there is only one God and he has no other manifestations.",
             "weights": {
               "2": 3,
               "8": 3,
@@ -286,18 +283,17 @@
           },
           {
             "key": "D",
-            "text": "Sim, o divino manifesta-se de inúmeras formas na natureza.",
+            "text": "Yes, the divine manifests itself in countless ways in nature.",
             "weights": {
               "6": 3,
               "12": 3,
-              "5": 2,
               "17": 2,
               "3": 2
             }
           },
           {
             "key": "E",
-            "text": "Não acredito em divindades.",
+            "text": "I don't believe in deities.",
             "weights": {
               "4": 3,
               "11": 2,
@@ -310,12 +306,12 @@
       {
         "id": 5,
         "quickQuizz": false,
-        "part": "Parte I — Deus e divindade",
-        "text": "Acreditas que os seres humanos podem estabelecer uma ligação direta com o divino?",
+        "part": "Part I — God and divinity",
+        "text": "Do you believe that human beings can establish a direct connection with the divine?",
         "options": [
           {
             "key": "A",
-            "text": "Sim, através da oração.",
+            "text": "Yes, through prayer.",
             "weights": {
               "1": 3,
               "2": 3,
@@ -327,7 +323,7 @@
           },
           {
             "key": "B",
-            "text": "Sim, através da meditação e contemplação.",
+            "text": "Yes, through meditation and contemplation.",
             "weights": {
               "4": 3,
               "3": 2,
@@ -339,9 +335,8 @@
           },
           {
             "key": "C",
-            "text": "Sim, através de rituais e cerimónias.",
+            "text": "Yes, through rituals and ceremonies.",
             "weights": {
-              "5": 2,
               "6": 2,
               "12": 2,
               "3": 2,
@@ -351,7 +346,7 @@
           },
           {
             "key": "D",
-            "text": "Sim, através da natureza e da consciência interior.",
+            "text": "Yes, through nature and inner consciousness.",
             "weights": {
               "17": 3,
               "12": 3,
@@ -362,7 +357,7 @@
           },
           {
             "key": "E",
-            "text": "Não existe necessariamente uma entidade divina com quem estabelecer contacto.",
+            "text": "There is not necessarily a divine entity with whom to establish contact.",
             "weights": {
               "4": 2,
               "11": 2,
@@ -372,7 +367,7 @@
           },
           {
             "key": "F",
-            "text": "Não sei.",
+            "text": "I don't know.",
             "weights": {
               "18": 1,
               "4": 1
@@ -383,12 +378,12 @@
       {
         "id": 6,
         "quickQuizz": false,
-        "part": "Parte II — Origem e natureza do universo",
-        "text": "Como acreditas que o universo começou?",
+        "part": "Part II — Origin and nature of the universe",
+        "text": "How do you think the universe began?",
         "options": [
           {
             "key": "A",
-            "text": "Foi criado por Deus.",
+            "text": "It was created by God.",
             "weights": {
               "1": 3,
               "2": 3,
@@ -401,7 +396,7 @@
           },
           {
             "key": "B",
-            "text": "É eterno e nunca teve um princípio absoluto.",
+            "text": "It is eternal and never had an absolute beginning.",
             "weights": {
               "3": 2,
               "4": 2,
@@ -412,17 +407,16 @@
           },
           {
             "key": "C",
-            "text": "Passa por ciclos intermináveis de criação e destruição.",
+            "text": "It goes through endless cycles of creation and destruction.",
             "weights": {
               "3": 3,
               "4": 2,
-              "17": 2,
-              "5": 1
+              "17": 2
             }
           },
           {
             "key": "D",
-            "text": "Surgiu através de processos naturais.",
+            "text": "It arose through natural processes.",
             "weights": {
               "4": 3,
               "18": 2,
@@ -432,7 +426,7 @@
           },
           {
             "key": "E",
-            "text": "É uma manifestação de uma realidade espiritual superior.",
+            "text": "It is a manifestation of a higher spiritual reality.",
             "weights": {
               "17": 2,
               "3": 2,
@@ -443,7 +437,7 @@
           },
           {
             "key": "F",
-            "text": "Não sei.",
+            "text": "I don't know.",
             "weights": {
               "18": 1
             }
@@ -453,12 +447,12 @@
       {
         "id": 7,
         "quickQuizz": true,
-        "part": "Parte II — Origem e natureza do universo",
-        "text": "Acreditas que o universo possui uma finalidade?",
+        "part": "Part II — Origin and nature of the universe",
+        "text": "Do you believe that the universe has a purpose?",
         "options": [
           {
             "key": "A",
-            "text": "Sim, faz parte de um plano divino.",
+            "text": "Yes, it is part of a divine plan.",
             "weights": {
               "1": 3,
               "2": 3,
@@ -470,7 +464,7 @@
           },
           {
             "key": "B",
-            "text": "Sim, existe um processo de evolução espiritual.",
+            "text": "Yes, there is a process of spiritual evolution.",
             "weights": {
               "9": 2,
               "4": 2,
@@ -482,18 +476,17 @@
           },
           {
             "key": "C",
-            "text": "Sim, procura naturalmente o equilíbrio e a harmonia.",
+            "text": "Yes, nature naturally seeks balance and harmony.",
             "weights": {
               "17": 3,
               "18": 2,
               "12": 2,
-              "5": 2,
               "6": 2
             }
           },
           {
             "key": "D",
-            "text": "Não necessariamente, a existência não precisa de uma finalidade.",
+            "text": "Not necessarily, existence does not need a purpose.",
             "weights": {
               "4": 2,
               "18": 2,
@@ -503,7 +496,7 @@
           },
           {
             "key": "E",
-            "text": "Não sei.",
+            "text": "I don't know.",
             "weights": {
               "18": 1
             }
@@ -513,12 +506,12 @@
       {
         "id": 8,
         "quickQuizz": false,
-        "part": "Parte II — Origem e natureza do universo",
-        "text": "Como interpretas a natureza?",
+        "part": "Part II — Origin and nature of the universe",
+        "text": "How do you interpret nature?",
         "options": [
           {
             "key": "A",
-            "text": "É uma criação divina.",
+            "text": "It is a divine creation.",
             "weights": {
               "1": 2,
               "2": 2,
@@ -529,7 +522,7 @@
           },
           {
             "key": "B",
-            "text": "É uma manifestação do divino.",
+            "text": "It is a manifestation of the divine.",
             "weights": {
               "3": 2,
               "17": 2,
@@ -539,19 +532,18 @@
           },
           {
             "key": "C",
-            "text": "É sagrada e possui uma dimensão espiritual própria.",
+            "text": "It is sacred and has its own spiritual dimension.",
             "weights": {
               "6": 3,
               "12": 3,
               "3": 2,
-              "5": 2,
               "11": 1,
               "17": 1
             }
           },
           {
             "key": "D",
-            "text": "É um sistema natural sem significado sobrenatural.",
+            "text": "It is a natural system with no supernatural significance.",
             "weights": {
               "4": 2,
               "18": 2,
@@ -560,7 +552,7 @@
           },
           {
             "key": "E",
-            "text": "É uma realidade que deve ser respeitada e preservada por razões éticas.",
+            "text": "It is a reality that must be respected and preserved for ethical reasons.",
             "weights": {
               "18": 2,
               "4": 1,
@@ -573,12 +565,12 @@
       {
         "id": 9,
         "quickQuizz": false,
-        "part": "Parte II — Origem e natureza do universo",
-        "text": "Acreditas que existem dimensões ou mundos espirituais além do mundo físico?",
+        "part": "Part II — Origin and nature of the universe",
+        "text": "Do you believe that there are spiritual dimensions or worlds beyond the physical world?",
         "options": [
           {
             "key": "A",
-            "text": "Sim, existem vários planos espirituais.",
+            "text": "Yes, there are several spiritual planes.",
             "weights": {
               "9": 3,
               "13": 2,
@@ -589,7 +581,7 @@
           },
           {
             "key": "B",
-            "text": "Sim, existe um céu e/ou inferno.",
+            "text": "Yes, there is a heaven and/or hell.",
             "weights": {
               "1": 3,
               "2": 3,
@@ -600,7 +592,7 @@
           },
           {
             "key": "C",
-            "text": "Sim, existem diferentes mundos associados ao ciclo de renascimentos.",
+            "text": "Yes, there are different worlds associated with the cycle of rebirths.",
             "weights": {
               "3": 3,
               "4": 2,
@@ -610,18 +602,17 @@
           },
           {
             "key": "D",
-            "text": "Sim, existe um mundo espiritual habitado por espíritos e antepassados.",
+            "text": "Yes, there is a spiritual world inhabited by spirits and ancestors.",
             "weights": {
               "6": 3,
               "12": 2,
-              "5": 2,
               "13": 1,
               "9": 1
             }
           },
           {
             "key": "E",
-            "text": "Não acredito nisso.",
+            "text": "I don't believe that.",
             "weights": {
               "4": 2,
               "18": 2,
@@ -631,7 +622,7 @@
           },
           {
             "key": "F",
-            "text": "Não sei.",
+            "text": "I don't know.",
             "weights": {
               "18": 1
             }
@@ -641,12 +632,12 @@
       {
         "id": 10,
         "quickQuizz": false,
-        "part": "Parte II — Origem e natureza do universo",
-        "text": "Qual destas ideias sobre o universo te atrai mais?",
+        "part": "Part II — Origin and nature of the universe",
+        "text": "Which view of the universe appeals to you most?",
         "options": [
           {
             "key": "A",
-            "text": "Um universo criado e governado por Deus.",
+            "text": "A universe created and governed by God.",
             "weights": {
               "1": 3,
               "2": 3,
@@ -658,7 +649,7 @@
           },
           {
             "key": "B",
-            "text": "Um universo eterno, organizado por leis cósmicas.",
+            "text": "An eternal universe, organized by cosmic laws.",
             "weights": {
               "17": 2,
               "3": 2,
@@ -669,7 +660,7 @@
           },
           {
             "key": "C",
-            "text": "Um universo composto por múltiplas dimensões e realidades.",
+            "text": "A universe composed of multiple dimensions and realities.",
             "weights": {
               "9": 2,
               "13": 2,
@@ -679,17 +670,16 @@
           },
           {
             "key": "D",
-            "text": "Um universo em constante transformação e renovação.",
+            "text": "A universe in constant transformation and renewal.",
             "weights": {
               "17": 2,
               "3": 1,
-              "4": 1,
-              "5": 1
+              "4": 1
             }
           },
           {
             "key": "E",
-            "text": "Um universo natural sem propósito sobrenatural.",
+            "text": "A natural universe without supernatural purpose.",
             "weights": {
               "4": 3,
               "18": 2,
@@ -701,12 +691,12 @@
       {
         "id": 11,
         "quickQuizz": false,
-        "part": "Parte III — Morte e vida depois da morte",
-        "text": "O que acreditas que acontece depois da morte?",
+        "part": "Part III — Death and life after death",
+        "text": "What do you believe happens after death?",
         "options": [
           {
             "key": "A",
-            "text": "A alma vai para o céu ou inferno.",
+            "text": "The soul goes to heaven or hell.",
             "weights": {
               "1": 3,
               "2": 3,
@@ -717,7 +707,7 @@
           },
           {
             "key": "B",
-            "text": "A alma reencarna noutro corpo.",
+            "text": "The soul reincarnates in another body.",
             "weights": {
               "3": 3,
               "4": 2,
@@ -729,7 +719,7 @@
           },
           {
             "key": "C",
-            "text": "A consciência continua noutro plano espiritual.",
+            "text": "Consciousness continues on another spiritual plane.",
             "weights": {
               "9": 3,
               "13": 2,
@@ -739,7 +729,7 @@
           },
           {
             "key": "D",
-            "text": "Existe uma união com uma realidade divina universal.",
+            "text": "There is a union with a universal divine reality.",
             "weights": {
               "17": 2,
               "3": 2,
@@ -749,7 +739,7 @@
           },
           {
             "key": "E",
-            "text": "A consciência individual termina.",
+            "text": "Individual consciousness ends.",
             "weights": {
               "4": 2,
               "18": 2,
@@ -759,7 +749,7 @@
           },
           {
             "key": "F",
-            "text": "Não sei.",
+            "text": "I don't know.",
             "weights": {
               "18": 1
             }
@@ -769,12 +759,12 @@
       {
         "id": 12,
         "quickQuizz": true,
-        "part": "Parte III — Morte e vida depois da morte",
-        "text": "Acreditas na reencarnação?",
+        "part": "Part III — Death and life after death",
+        "text": "Do you believe in reincarnation?",
         "options": [
           {
             "key": "A",
-            "text": "Sim, é uma realidade fundamental da existência.",
+            "text": "Yes, it is a fundamental reality of existence.",
             "weights": {
               "3": 3,
               "4": 2,
@@ -786,7 +776,7 @@
           },
           {
             "key": "B",
-            "text": "Sim, mas não necessariamente em todas as circunstâncias.",
+            "text": "Yes, but not necessarily in all circumstances.",
             "weights": {
               "3": 1,
               "4": 1,
@@ -796,7 +786,7 @@
           },
           {
             "key": "C",
-            "text": "Talvez, mas não tenho certezas.",
+            "text": "Maybe, but I'm not sure.",
             "weights": {
               "9": 1,
               "3": 1,
@@ -805,7 +795,7 @@
           },
           {
             "key": "D",
-            "text": "Não, existe apenas uma vida terrena.",
+            "text": "No, there is only one earthly life.",
             "weights": {
               "1": 2,
               "2": 2,
@@ -816,7 +806,7 @@
           },
           {
             "key": "E",
-            "text": "Não sei.",
+            "text": "I don't know.",
             "weights": {
               "18": 1
             }
@@ -826,12 +816,12 @@
       {
         "id": 13,
         "quickQuizz": true,
-        "part": "Parte III — Morte e vida depois da morte",
-        "text": "Acreditas que as nossas ações influenciam o destino depois da morte?",
+        "part": "Part III — Death and life after death",
+        "text": "Do you believe that our actions influence our destiny after death?",
         "options": [
           {
             "key": "A",
-            "text": "Sim, através do julgamento divino.",
+            "text": "Yes, through divine judgment.",
             "weights": {
               "1": 3,
               "2": 3,
@@ -842,20 +832,19 @@
           },
           {
             "key": "B",
-            "text": "Sim, através do karma.",
+            "text": "Yes, through karma.",
             "weights": {
               "3": 3,
               "4": 2,
               "7": 2,
               "11": 2,
               "9": 2,
-              "13": 2,
-              "5": 1
+              "13": 2
             }
           },
           {
             "key": "C",
-            "text": "Sim, através da evolução espiritual.",
+            "text": "Yes, through spiritual evolution.",
             "weights": {
               "9": 2,
               "10": 1,
@@ -866,16 +855,15 @@
           },
           {
             "key": "D",
-            "text": "Sim, através da relação com os antepassados e o mundo espiritual.",
+            "text": "Yes, through the relationship with ancestors and the spiritual world.",
             "weights": {
               "6": 3,
-              "12": 2,
-              "5": 2
+              "12": 2
             }
           },
           {
             "key": "E",
-            "text": "Não existe necessariamente um destino depois da morte.",
+            "text": "There is not necessarily a destination after death.",
             "weights": {
               "4": 2,
               "18": 2,
@@ -884,7 +872,7 @@
           },
           {
             "key": "F",
-            "text": "Não sei.",
+            "text": "I don't know.",
             "weights": {
               "18": 1
             }
@@ -894,22 +882,21 @@
       {
         "id": 14,
         "quickQuizz": false,
-        "part": "Parte III — Morte e vida depois da morte",
-        "text": "Acreditas que é possível comunicar com os mortos?",
+        "part": "Part III — Death and life after death",
+        "text": "Do you believe it is possible to communicate with the dead?",
         "options": [
           {
             "key": "A",
-            "text": "Sim, os espíritos podem comunicar com os vivos.",
+            "text": "Yes, spirits can communicate with the living.",
             "weights": {
               "9": 3,
               "13": 2,
-              "6": 2,
-              "5": 1
+              "6": 2
             }
           },
           {
             "key": "B",
-            "text": "Sim, mas apenas em circunstâncias especiais.",
+            "text": "Yes, but only in special circumstances.",
             "weights": {
               "9": 1,
               "6": 1,
@@ -918,17 +905,16 @@
           },
           {
             "key": "C",
-            "text": "Sim, através dos antepassados e de tradições espirituais.",
+            "text": "Yes, through ancestors and spiritual traditions.",
             "weights": {
               "6": 3,
-              "5": 2,
               "12": 2,
               "13": 1
             }
           },
           {
             "key": "D",
-            "text": "Não, essa comunicação não é possível.",
+            "text": "No, this communication is not possible.",
             "weights": {
               "1": 1,
               "2": 1,
@@ -939,7 +925,7 @@
           },
           {
             "key": "E",
-            "text": "Não sei.",
+            "text": "I don't know.",
             "weights": {
               "18": 1
             }
@@ -949,12 +935,12 @@
       {
         "id": 15,
         "quickQuizz": true,
-        "part": "Parte III — Morte e vida depois da morte",
-        "text": "Qual destas possibilidades consideras mais desejável?",
+        "part": "Part III — Death and life after death",
+        "text": "Which of these outcomes do you consider most desirable?",
         "options": [
           {
             "key": "A",
-            "text": "Viver eternamente na presença de Deus.",
+            "text": "Live eternally in the presence of God.",
             "weights": {
               "1": 3,
               "2": 3,
@@ -965,7 +951,7 @@
           },
           {
             "key": "B",
-            "text": "Libertar-me do ciclo de renascimentos.",
+            "text": "Free myself from the cycle of rebirths.",
             "weights": {
               "3": 2,
               "4": 3,
@@ -974,7 +960,7 @@
           },
           {
             "key": "C",
-            "text": "Alcançar uma existência espiritual mais elevada.",
+            "text": "Achieve a higher spiritual existence.",
             "weights": {
               "9": 2,
               "10": 2,
@@ -985,7 +971,7 @@
           },
           {
             "key": "D",
-            "text": "Regressar à natureza ou à realidade universal.",
+            "text": "Return to nature or universal reality.",
             "weights": {
               "17": 3,
               "3": 2,
@@ -994,7 +980,7 @@
           },
           {
             "key": "E",
-            "text": "Reencarnar e continuar a evolução espiritual.",
+            "text": "Reincarnate and continue spiritual evolution.",
             "weights": {
               "3": 2,
               "9": 2,
@@ -1004,7 +990,7 @@
           },
           {
             "key": "F",
-            "text": "Não tenho preferência.",
+            "text": "I have no preference.",
             "weights": {
               "18": 1
             }
@@ -1014,12 +1000,12 @@
       {
         "id": 16,
         "quickQuizz": true,
-        "part": "Parte IV — Alma, consciência e identidade",
-        "text": "Acreditas que os seres humanos possuem uma alma?",
+        "part": "Part IV — Soul, consciousness and identity",
+        "text": "Do you believe that human beings have a soul?",
         "options": [
           {
             "key": "A",
-            "text": "Sim, uma alma individual e eterna.",
+            "text": "Yes, an individual and eternal soul.",
             "weights": {
               "1": 3,
               "2": 3,
@@ -1030,7 +1016,7 @@
           },
           {
             "key": "B",
-            "text": "Sim, uma essência espiritual que evolui.",
+            "text": "Yes, a spiritual essence that evolves.",
             "weights": {
               "9": 2,
               "3": 2,
@@ -1041,7 +1027,7 @@
           },
           {
             "key": "C",
-            "text": "Sim, mas a alma não é permanente e imutável.",
+            "text": "Yes, but the soul is not permanent and immutable.",
             "weights": {
               "4": 3,
               "11": 1,
@@ -1050,7 +1036,7 @@
           },
           {
             "key": "D",
-            "text": "Existe uma consciência universal da qual fazemos parte.",
+            "text": "There is a universal consciousness that we are part of.",
             "weights": {
               "3": 2,
               "17": 2,
@@ -1060,7 +1046,7 @@
           },
           {
             "key": "E",
-            "text": "Não, somos inteiramente seres biológicos.",
+            "text": "No, we are entirely biological beings.",
             "weights": {
               "4": 2,
               "18": 2,
@@ -1069,7 +1055,7 @@
           },
           {
             "key": "F",
-            "text": "Não sei.",
+            "text": "I don't know.",
             "weights": {
               "18": 1
             }
@@ -1079,12 +1065,12 @@
       {
         "id": 17,
         "quickQuizz": false,
-        "part": "Parte IV — Alma, consciência e identidade",
-        "text": "Acreditas que todos os seres vivos possuem uma dimensão espiritual?",
+        "part": "Part IV — Soul, consciousness and identity",
+        "text": "Do you believe that all living beings have a spiritual dimension?",
         "options": [
           {
             "key": "A",
-            "text": "Sim, todos os seres vivos possuem alma.",
+            "text": "Yes, all living beings have a soul.",
             "weights": {
               "3": 2,
               "11": 3,
@@ -1094,7 +1080,7 @@
           },
           {
             "key": "B",
-            "text": "Sim, mas existem diferentes níveis de consciência espiritual.",
+            "text": "Yes, but there are different levels of spiritual awareness.",
             "weights": {
               "4": 2,
               "9": 1,
@@ -1104,7 +1090,7 @@
           },
           {
             "key": "C",
-            "text": "Sim, toda a natureza participa de uma realidade divina.",
+            "text": "Yes, all of nature participates in a divine reality.",
             "weights": {
               "17": 2,
               "3": 2,
@@ -1114,7 +1100,7 @@
           },
           {
             "key": "D",
-            "text": "Não necessariamente, apenas os seres humanos possuem alma.",
+            "text": "Not necessarily, only human beings have souls.",
             "weights": {
               "1": 2,
               "2": 2,
@@ -1124,7 +1110,7 @@
           },
           {
             "key": "E",
-            "text": "Não acredito em almas.",
+            "text": "I don't believe in souls.",
             "weights": {
               "4": 2,
               "18": 2,
@@ -1136,12 +1122,12 @@
       {
         "id": 18,
         "quickQuizz": true,
-        "part": "Parte IV — Alma, consciência e identidade",
-        "text": "O que consideras que constitui verdadeiramente o ser humano?",
+        "part": "Part IV — Soul, consciousness and identity",
+        "text": "What do you believe truly makes a human being?",
         "options": [
           {
             "key": "A",
-            "text": "Corpo, alma e espírito.",
+            "text": "Body, soul and spirit.",
             "weights": {
               "1": 3,
               "2": 2,
@@ -1152,7 +1138,7 @@
           },
           {
             "key": "B",
-            "text": "Corpo e consciência.",
+            "text": "Body and consciousness.",
             "weights": {
               "4": 2,
               "18": 2
@@ -1160,7 +1146,7 @@
           },
           {
             "key": "C",
-            "text": "Uma essência espiritual temporariamente ligada a um corpo.",
+            "text": "A spiritual essence temporarily attached to a body.",
             "weights": {
               "9": 2,
               "3": 2,
@@ -1170,7 +1156,7 @@
           },
           {
             "key": "D",
-            "text": "Uma manifestação individual de uma consciência universal.",
+            "text": "An individual manifestation of a universal consciousness.",
             "weights": {
               "3": 2,
               "17": 2,
@@ -1179,7 +1165,7 @@
           },
           {
             "key": "E",
-            "text": "Uma combinação de fatores biológicos, psicológicos e sociais.",
+            "text": "A combination of biological, psychological and social factors.",
             "weights": {
               "4": 2,
               "18": 3
@@ -1190,12 +1176,12 @@
       {
         "id": 19,
         "quickQuizz": false,
-        "part": "Parte IV — Alma, consciência e identidade",
-        "text": "Acreditas que os seres humanos podem atingir um estado espiritual superior?",
+        "part": "Part IV — Soul, consciousness and identity",
+        "text": "Do you believe that human beings can reach a higher spiritual state?",
         "options": [
           {
             "key": "A",
-            "text": "Sim, através da graça e da relação com Deus.",
+            "text": "Yes, through grace and a relationship with God.",
             "weights": {
               "1": 3,
               "2": 3,
@@ -1206,7 +1192,7 @@
           },
           {
             "key": "B",
-            "text": "Sim, através da iluminação.",
+            "text": "Yes, through enlightenment.",
             "weights": {
               "4": 3,
               "3": 1,
@@ -1215,7 +1201,7 @@
           },
           {
             "key": "C",
-            "text": "Sim, através da evolução da alma.",
+            "text": "Yes, through the evolution of the soul.",
             "weights": {
               "9": 2,
               "3": 2,
@@ -1225,7 +1211,7 @@
           },
           {
             "key": "D",
-            "text": "Sim, através do conhecimento, disciplina e virtude.",
+            "text": "Yes, through knowledge, discipline and virtue.",
             "weights": {
               "18": 3,
               "17": 1,
@@ -1235,7 +1221,7 @@
           },
           {
             "key": "E",
-            "text": "Não existe necessariamente um estado espiritual superior.",
+            "text": "There is not necessarily a higher spiritual state.",
             "weights": {
               "4": 2,
               "18": 1,
@@ -1244,7 +1230,7 @@
           },
           {
             "key": "F",
-            "text": "Não sei.",
+            "text": "I don't know.",
             "weights": {
               "18": 1
             }
@@ -1254,12 +1240,12 @@
       {
         "id": 20,
         "quickQuizz": true,
-        "part": "Parte IV — Alma, consciência e identidade",
-        "text": "Consideras que a consciência pode existir independentemente do cérebro?",
+        "part": "Part IV — Soul, consciousness and identity",
+        "text": "Do you think consciousness can exist independently of the brain?",
         "options": [
           {
             "key": "A",
-            "text": "Sim, definitivamente.",
+            "text": "Yes, definitely.",
             "weights": {
               "9": 3,
               "3": 1,
@@ -1269,7 +1255,7 @@
           },
           {
             "key": "B",
-            "text": "Sim, provavelmente.",
+            "text": "Yes, probably.",
             "weights": {
               "9": 2,
               "3": 1,
@@ -1278,7 +1264,7 @@
           },
           {
             "key": "C",
-            "text": "Talvez, mas não tenho certezas.",
+            "text": "Maybe, but I'm not sure.",
             "weights": {
               "9": 1,
               "4": 1,
@@ -1287,7 +1273,7 @@
           },
           {
             "key": "D",
-            "text": "Não, a consciência depende do cérebro.",
+            "text": "No, consciousness depends on the brain.",
             "weights": {
               "4": 2,
               "18": 2,
@@ -1297,7 +1283,7 @@
           },
           {
             "key": "E",
-            "text": "Não sei.",
+            "text": "I don't know.",
             "weights": {
               "18": 1
             }
@@ -1307,12 +1293,12 @@
       {
         "id": 21,
         "quickQuizz": true,
-        "part": "Parte V — Moralidade, karma e justiça",
-        "text": "De onde acreditas que vem a moralidade?",
+        "part": "Part V — Morality, karma and justice",
+        "text": "Where do you think morality comes from?",
         "options": [
           {
             "key": "A",
-            "text": "De Deus e dos seus mandamentos.",
+            "text": "It comes from God and His commandments.",
             "weights": {
               "1": 3,
               "2": 3,
@@ -1323,7 +1309,7 @@
           },
           {
             "key": "B",
-            "text": "De princípios universais e eternos.",
+            "text": "It comes from universal and eternal principles.",
             "weights": {
               "10": 1,
               "7": 1,
@@ -1334,7 +1320,7 @@
           },
           {
             "key": "C",
-            "text": "Da compaixão e da compreensão do sofrimento.",
+            "text": "It comes from compassion and an understanding of suffering.",
             "weights": {
               "4": 3,
               "11": 2,
@@ -1343,7 +1329,7 @@
           },
           {
             "key": "D",
-            "text": "Da natureza e da ordem universal.",
+            "text": "It comes from nature and the universal order.",
             "weights": {
               "17": 2,
               "3": 1,
@@ -1353,7 +1339,7 @@
           },
           {
             "key": "E",
-            "text": "Da razão e da consciência humana.",
+            "text": "It comes from reason and human conscience.",
             "weights": {
               "18": 3,
               "4": 1,
@@ -1362,10 +1348,9 @@
           },
           {
             "key": "F",
-            "text": "Da tradição e dos antepassados.",
+            "text": "It comes from tradition and ancestors.",
             "weights": {
               "6": 2,
-              "5": 2,
               "8": 1,
               "12": 1
             }
@@ -1375,12 +1360,12 @@
       {
         "id": 22,
         "quickQuizz": true,
-        "part": "Parte V — Moralidade, karma e justiça",
-        "text": "Acreditas na existência de pecado?",
+        "part": "Part V — Morality, karma and justice",
+        "text": "Do you believe in the existence of sin?",
         "options": [
           {
             "key": "A",
-            "text": "Sim, existem transgressões contra a vontade divina.",
+            "text": "Yes, there are transgressions against the divine will.",
             "weights": {
               "1": 3,
               "2": 3,
@@ -1390,7 +1375,7 @@
           },
           {
             "key": "B",
-            "text": "Sim, existem ações que prejudicam a evolução espiritual.",
+            "text": "Yes, there are actions that harm spiritual evolution.",
             "weights": {
               "9": 2,
               "3": 1,
@@ -1400,7 +1385,7 @@
           },
           {
             "key": "C",
-            "text": "Não exatamente; existem ações prejudiciais e consequências naturais.",
+            "text": "Not exactly; there are harmful actions and natural consequences.",
             "weights": {
               "4": 2,
               "18": 2,
@@ -1410,7 +1395,7 @@
           },
           {
             "key": "D",
-            "text": "O conceito de pecado depende da cultura e da sociedade.",
+            "text": "The concept of sin depends on culture and society.",
             "weights": {
               "18": 2,
               "4": 1
@@ -1418,7 +1403,7 @@
           },
           {
             "key": "E",
-            "text": "Não acredito em pecado.",
+            "text": "I don't believe in sin.",
             "weights": {
               "4": 1,
               "18": 2,
@@ -1430,12 +1415,12 @@
       {
         "id": 23,
         "quickQuizz": false,
-        "part": "Parte V — Moralidade, karma e justiça",
-        "text": "Acreditas no karma?",
+        "part": "Part V — Morality, karma and justice",
+        "text": "Do you believe in karma?",
         "options": [
           {
             "key": "A",
-            "text": "Sim, todas as ações têm consequências espirituais.",
+            "text": "Yes, all actions have spiritual consequences.",
             "weights": {
               "9": 2,
               "3": 2,
@@ -1446,7 +1431,7 @@
           },
           {
             "key": "B",
-            "text": "Sim, influencia futuras reencarnações.",
+            "text": "Yes, it influences future reincarnations.",
             "weights": {
               "3": 3,
               "7": 2,
@@ -1457,7 +1442,7 @@
           },
           {
             "key": "C",
-            "text": "Sim, mas interpreto-o como uma lei de causa e efeito.",
+            "text": "Yes, but I interpret it as a law of cause and effect.",
             "weights": {
               "4": 2,
               "17": 1,
@@ -1467,7 +1452,7 @@
           },
           {
             "key": "D",
-            "text": "Não, existe apenas a responsabilidade moral pelas nossas ações.",
+            "text": "No, there is only moral responsibility for our actions.",
             "weights": {
               "1": 1,
               "2": 1,
@@ -1478,7 +1463,7 @@
           },
           {
             "key": "E",
-            "text": "Não sei.",
+            "text": "I don't know.",
             "weights": {
               "18": 1
             }
@@ -1488,12 +1473,12 @@
       {
         "id": 24,
         "quickQuizz": true,
-        "part": "Parte V — Moralidade, karma e justiça",
-        "text": "Qual destas virtudes consideras mais importante?",
+        "part": "Part V — Morality, karma and justice",
+        "text": "Which of these virtues do you consider most important?",
         "options": [
           {
             "key": "A",
-            "text": "Fé.",
+            "text": "Faith.",
             "weights": {
               "1": 2,
               "2": 2,
@@ -1503,7 +1488,7 @@
           },
           {
             "key": "B",
-            "text": "Compaixão.",
+            "text": "Compassion.",
             "weights": {
               "4": 3,
               "11": 2,
@@ -1512,7 +1497,7 @@
           },
           {
             "key": "C",
-            "text": "Sabedoria.",
+            "text": "Wisdom.",
             "weights": {
               "4": 1,
               "18": 2,
@@ -1522,7 +1507,7 @@
           },
           {
             "key": "D",
-            "text": "Justiça.",
+            "text": "Justice.",
             "weights": {
               "2": 2,
               "8": 2,
@@ -1532,7 +1517,7 @@
           },
           {
             "key": "E",
-            "text": "Humildade.",
+            "text": "Humility.",
             "weights": {
               "4": 1,
               "18": 1,
@@ -1542,7 +1527,7 @@
           },
           {
             "key": "F",
-            "text": "Autodisciplina.",
+            "text": "Self-discipline.",
             "weights": {
               "11": 2,
               "18": 2,
@@ -1551,12 +1536,11 @@
           },
           {
             "key": "G",
-            "text": "Harmonia.",
+            "text": "Harmony.",
             "weights": {
               "17": 3,
               "18": 2,
-              "12": 1,
-              "5": 1
+              "12": 1
             }
           }
         ]
@@ -1564,12 +1548,12 @@
       {
         "id": 25,
         "quickQuizz": false,
-        "part": "Parte V — Moralidade, karma e justiça",
-        "text": "Como consideras que devemos tratar os animais?",
+        "part": "Part V — Morality, karma and justice",
+        "text": "How do you think we should treat animals?",
         "options": [
           {
             "key": "A",
-            "text": "Com respeito, mas os seres humanos possuem uma posição especial.",
+            "text": "With respect, but human beings have a special position.",
             "weights": {
               "1": 2,
               "2": 2,
@@ -1579,7 +1563,7 @@
           },
           {
             "key": "B",
-            "text": "Todos os seres vivos merecem igual respeito moral.",
+            "text": "All living beings deserve equal moral respect.",
             "weights": {
               "11": 3,
               "4": 2,
@@ -1588,7 +1572,7 @@
           },
           {
             "key": "C",
-            "text": "Devemos evitar causar sofrimento desnecessário.",
+            "text": "We must avoid causing unnecessary suffering.",
             "weights": {
               "4": 2,
               "18": 2,
@@ -1598,7 +1582,7 @@
           },
           {
             "key": "D",
-            "text": "Os animais possuem uma dimensão espiritual.",
+            "text": "Animals have a spiritual dimension.",
             "weights": {
               "6": 2,
               "12": 2,
@@ -1608,12 +1592,11 @@
           },
           {
             "key": "E",
-            "text": "Devemos respeitá-los enquanto parte do equilíbrio natural.",
+            "text": "We must respect them as part of the natural balance.",
             "weights": {
               "17": 2,
               "12": 1,
-              "18": 1,
-              "5": 1
+              "18": 1
             }
           }
         ]
@@ -1621,12 +1604,12 @@
       {
         "id": 26,
         "quickQuizz": false,
-        "part": "Parte VI — Práticas e espiritualidade",
-        "text": "Qual destas práticas espirituais preferes?",
+        "part": "Part VI — Practices and spirituality",
+        "text": "Which of these spiritual practices do you prefer?",
         "options": [
           {
             "key": "A",
-            "text": "Oração.",
+            "text": "Prayer.",
             "weights": {
               "1": 3,
               "2": 3,
@@ -1638,7 +1621,7 @@
           },
           {
             "key": "B",
-            "text": "Meditação.",
+            "text": "Meditation.",
             "weights": {
               "4": 3,
               "3": 2,
@@ -1649,9 +1632,8 @@
           },
           {
             "key": "C",
-            "text": "Rituais e cerimónias.",
+            "text": "Rituals and ceremonies.",
             "weights": {
-              "5": 2,
               "6": 2,
               "12": 2,
               "3": 2,
@@ -1661,7 +1643,7 @@
           },
           {
             "key": "D",
-            "text": "Contemplação da natureza.",
+            "text": "Contemplation of nature.",
             "weights": {
               "17": 3,
               "12": 3,
@@ -1670,7 +1652,7 @@
           },
           {
             "key": "E",
-            "text": "Estudo de textos sagrados e filosóficos.",
+            "text": "Study of sacred and philosophical texts.",
             "weights": {
               "18": 2,
               "8": 1,
@@ -1681,7 +1663,7 @@
           },
           {
             "key": "F",
-            "text": "Serviço comunitário e caridade.",
+            "text": "Community service and charity.",
             "weights": {
               "7": 2,
               "14": 2,
@@ -1692,7 +1674,7 @@
           },
           {
             "key": "G",
-            "text": "Não tenho preferência.",
+            "text": "I have no preference.",
             "weights": {
               "18": 1
             }
@@ -1702,23 +1684,22 @@
       {
         "id": 27,
         "quickQuizz": true,
-        "part": "Parte VI — Práticas e espiritualidade",
-        "text": "Gostarias de pertencer a uma comunidade religiosa organizada?",
+        "part": "Part VI — Practices and spirituality",
+        "text": "Would you like to belong to an organized religious community?",
         "options": [
           {
             "key": "A",
-            "text": "Sim, considero a comunidade essencial.",
+            "text": "Yes, I consider community essential.",
             "weights": {
               "2": 2,
               "8": 2,
               "7": 2,
-              "1": 1,
-              "5": 1
+              "1": 1
             }
           },
           {
             "key": "B",
-            "text": "Sim, mas mantendo liberdade individual.",
+            "text": "Yes, but maintaining individual freedom.",
             "weights": {
               "10": 2,
               "7": 1,
@@ -1728,7 +1709,7 @@
           },
           {
             "key": "C",
-            "text": "Talvez, dependendo da comunidade.",
+            "text": "Maybe, depending on the community.",
             "weights": {
               "9": 1,
               "10": 1,
@@ -1737,7 +1718,7 @@
           },
           {
             "key": "D",
-            "text": "Prefiro uma espiritualidade individual.",
+            "text": "I prefer an individual spirituality.",
             "weights": {
               "4": 2,
               "17": 2,
@@ -1746,7 +1727,7 @@
           },
           {
             "key": "E",
-            "text": "Não.",
+            "text": "No.",
             "weights": {
               "4": 1,
               "17": 2,
@@ -1758,14 +1739,13 @@
       {
         "id": 28,
         "quickQuizz": false,
-        "part": "Parte VI — Práticas e espiritualidade",
-        "text": "Que importância atribuis aos rituais?",
+        "part": "Part VI — Practices and spirituality",
+        "text": "How important are rituals to you?",
         "options": [
           {
             "key": "A",
-            "text": "São fundamentais para a vida religiosa.",
+            "text": "They are fundamental to religious life.",
             "weights": {
-              "5": 2,
               "6": 2,
               "12": 2,
               "8": 2,
@@ -1774,7 +1754,7 @@
           },
           {
             "key": "B",
-            "text": "São importantes, mas não indispensáveis.",
+            "text": "They are important, but not indispensable.",
             "weights": {
               "1": 1,
               "7": 1,
@@ -1784,16 +1764,15 @@
           },
           {
             "key": "C",
-            "text": "Têm valor simbólico e cultural.",
+            "text": "They have symbolic and cultural value.",
             "weights": {
-              "5": 1,
               "12": 1,
               "18": 1
             }
           },
           {
             "key": "D",
-            "text": "Prefiro práticas espirituais espontâneas.",
+            "text": "I prefer spontaneous spiritual practices.",
             "weights": {
               "4": 2,
               "17": 2
@@ -1801,7 +1780,7 @@
           },
           {
             "key": "E",
-            "text": "Não considero os rituais necessários.",
+            "text": "I don't consider rituals necessary.",
             "weights": {
               "4": 2,
               "18": 2,
@@ -1813,12 +1792,12 @@
       {
         "id": 29,
         "quickQuizz": false,
-        "part": "Parte VI — Práticas e espiritualidade",
-        "text": "Como te sentes em relação ao jejum e à disciplina espiritual?",
+        "part": "Part VI — Practices and spirituality",
+        "text": "How do you feel about fasting and spiritual discipline?",
         "options": [
           {
             "key": "A",
-            "text": "Considero-os práticas importantes.",
+            "text": "I consider them important practices.",
             "weights": {
               "2": 2,
               "1": 1,
@@ -1828,7 +1807,7 @@
           },
           {
             "key": "B",
-            "text": "Podem ajudar no crescimento espiritual.",
+            "text": "They can help with spiritual growth.",
             "weights": {
               "11": 2,
               "4": 1,
@@ -1838,7 +1817,7 @@
           },
           {
             "key": "C",
-            "text": "São úteis apenas quando praticados voluntariamente.",
+            "text": "They are useful only when practiced voluntarily.",
             "weights": {
               "18": 1,
               "4": 1,
@@ -1847,7 +1826,7 @@
           },
           {
             "key": "D",
-            "text": "Não considero que tenham grande valor espiritual.",
+            "text": "I don't consider them to have great spiritual value.",
             "weights": {
               "4": 1,
               "18": 1,
@@ -1856,7 +1835,7 @@
           },
           {
             "key": "E",
-            "text": "Não sei.",
+            "text": "I don't know.",
             "weights": {
               "18": 1
             }
@@ -1866,12 +1845,12 @@
       {
         "id": 30,
         "quickQuizz": true,
-        "part": "Parte VI — Práticas e espiritualidade",
-        "text": "Qual destas experiências gostarias mais de desenvolver?",
+        "part": "Part VI — Practices and spirituality",
+        "text": "Which of these experiences would you most like to develop?",
         "options": [
           {
             "key": "A",
-            "text": "Sentir uma ligação profunda com Deus.",
+            "text": "Feel a deep connection with God.",
             "weights": {
               "1": 3,
               "2": 3,
@@ -1882,7 +1861,7 @@
           },
           {
             "key": "B",
-            "text": "Alcançar paz interior e iluminação.",
+            "text": "Achieve inner peace and enlightenment.",
             "weights": {
               "4": 3,
               "17": 1,
@@ -1891,7 +1870,7 @@
           },
           {
             "key": "C",
-            "text": "Sentir ligação com a natureza e o universo.",
+            "text": "Feeling connected to nature and the universe.",
             "weights": {
               "17": 3,
               "12": 2,
@@ -1901,7 +1880,7 @@
           },
           {
             "key": "D",
-            "text": "Desenvolver capacidades de compreensão espiritual.",
+            "text": "Develop spiritual insight.",
             "weights": {
               "9": 1,
               "10": 1,
@@ -1911,17 +1890,16 @@
           },
           {
             "key": "E",
-            "text": "Honrar os antepassados.",
+            "text": "Honor ancestors.",
             "weights": {
               "6": 3,
-              "5": 2,
               "12": 1,
               "13": 1
             }
           },
           {
             "key": "F",
-            "text": "Viver de acordo com princípios de justiça e harmonia.",
+            "text": "Live according to principles of justice and harmony.",
             "weights": {
               "18": 2,
               "7": 1,
@@ -1934,12 +1912,12 @@
       {
         "id": 31,
         "quickQuizz": false,
-        "part": "Parte VII — Natureza, humanidade e sociedade",
-        "text": "Qual consideras ser a relação ideal entre humanidade e natureza?",
+        "part": "Part VII — Nature, humanity and society",
+        "text": "What is the ideal relationship between humanity and nature?",
         "options": [
           {
             "key": "A",
-            "text": "A humanidade deve cuidar da criação divina.",
+            "text": "Humanity must take care of divine creation.",
             "weights": {
               "1": 2,
               "2": 2,
@@ -1949,7 +1927,7 @@
           },
           {
             "key": "B",
-            "text": "A humanidade é parte integrante da natureza e não deve dominar os outros seres.",
+            "text": "Humanity is an integral part of nature and should not dominate other beings.",
             "weights": {
               "17": 2,
               "11": 2,
@@ -1959,7 +1937,7 @@
           },
           {
             "key": "C",
-            "text": "A natureza é uma manifestação sagrada do universo.",
+            "text": "Nature is a sacred manifestation of the universe.",
             "weights": {
               "17": 2,
               "3": 1,
@@ -1969,7 +1947,7 @@
           },
           {
             "key": "D",
-            "text": "A natureza deve ser preservada por responsabilidade ética.",
+            "text": "Nature must be preserved out of ethical responsibility.",
             "weights": {
               "18": 2,
               "4": 1,
@@ -1978,12 +1956,11 @@
           },
           {
             "key": "E",
-            "text": "Os seres humanos devem viver em equilíbrio com o ambiente.",
+            "text": "Human beings must live in balance with the environment.",
             "weights": {
               "17": 2,
               "18": 1,
-              "12": 1,
-              "5": 1
+              "12": 1
             }
           }
         ]
@@ -1991,14 +1968,13 @@
       {
         "id": 32,
         "quickQuizz": false,
-        "part": "Parte VII — Natureza, humanidade e sociedade",
-        "text": "Qual é a tua posição sobre os antepassados?",
+        "part": "Part VII — Nature, humanity and society",
+        "text": "What is your view of ancestors?",
         "options": [
           {
             "key": "A",
-            "text": "Devemos honrá-los e preservar a sua memória.",
+            "text": "We must honor them and preserve their memory.",
             "weights": {
-              "5": 2,
               "6": 2,
               "18": 2,
               "12": 1
@@ -2006,18 +1982,17 @@
           },
           {
             "key": "B",
-            "text": "Podem continuar espiritualmente presentes nas nossas vidas.",
+            "text": "They can continue to be spiritually present in our lives.",
             "weights": {
               "6": 3,
               "9": 2,
               "12": 2,
-              "13": 1,
-              "5": 1
+              "13": 1
             }
           },
           {
             "key": "C",
-            "text": "São importantes culturalmente, mas não possuem influência sobrenatural.",
+            "text": "They are culturally important, but do not have supernatural influence.",
             "weights": {
               "18": 2,
               "4": 1
@@ -2025,7 +2000,7 @@
           },
           {
             "key": "D",
-            "text": "Não considero a ancestralidade particularmente importante.",
+            "text": "I don't consider ancestry particularly important.",
             "weights": {
               "4": 1,
               "17": 1,
@@ -2034,7 +2009,7 @@
           },
           {
             "key": "E",
-            "text": "Não sei.",
+            "text": "I don't know.",
             "weights": {
               "18": 1
             }
@@ -2044,12 +2019,12 @@
       {
         "id": 33,
         "quickQuizz": true,
-        "part": "Parte VII — Natureza, humanidade e sociedade",
-        "text": "Qual deveria ser o principal objetivo da sociedade?",
+        "part": "Part VII — Nature, humanity and society",
+        "text": "What should be the main goal of society?",
         "options": [
           {
             "key": "A",
-            "text": "Viver segundo princípios divinos.",
+            "text": "Live according to divine principles.",
             "weights": {
               "1": 2,
               "2": 2,
@@ -2059,7 +2034,7 @@
           },
           {
             "key": "B",
-            "text": "Promover a compaixão e reduzir o sofrimento.",
+            "text": "Promote compassion and reduce suffering.",
             "weights": {
               "4": 3,
               "11": 2,
@@ -2068,16 +2043,15 @@
           },
           {
             "key": "C",
-            "text": "Alcançar harmonia e equilíbrio social.",
+            "text": "Achieve harmony and social balance.",
             "weights": {
               "17": 3,
-              "18": 2,
-              "5": 1
+              "18": 2
             }
           },
           {
             "key": "D",
-            "text": "Promover igualdade, justiça e unidade.",
+            "text": "Promote equality, justice and unity.",
             "weights": {
               "7": 2,
               "10": 2,
@@ -2087,17 +2061,16 @@
           },
           {
             "key": "E",
-            "text": "Preservar a tradição e a ordem social.",
+            "text": "Preserve tradition and social order.",
             "weights": {
               "18": 2,
               "8": 1,
-              "12": 1,
-              "5": 1
+              "12": 1
             }
           },
           {
             "key": "F",
-            "text": "Garantir liberdade e desenvolvimento individual.",
+            "text": "Guarantee freedom and individual development.",
             "weights": {
               "4": 1,
               "17": 1,
@@ -2109,12 +2082,12 @@
       {
         "id": 34,
         "quickQuizz": false,
-        "part": "Parte VII — Natureza, humanidade e sociedade",
-        "text": "Qual é a tua opinião sobre a igualdade entre todos os seres humanos?",
+        "part": "Part VII — Nature, humanity and society",
+        "text": "What is your view on equality among all human beings?",
         "options": [
           {
             "key": "A",
-            "text": "Todos são iguais perante Deus.",
+            "text": "Everyone is equal before God.",
             "weights": {
               "1": 2,
               "2": 2,
@@ -2124,7 +2097,7 @@
           },
           {
             "key": "B",
-            "text": "Todos os seres possuem igual dignidade espiritual.",
+            "text": "All beings have equal spiritual dignity.",
             "weights": {
               "7": 2,
               "10": 2,
@@ -2134,7 +2107,7 @@
           },
           {
             "key": "C",
-            "text": "Todos devem possuir os mesmos direitos e oportunidades.",
+            "text": "Everyone must have the same rights and opportunities.",
             "weights": {
               "18": 2,
               "4": 1
@@ -2142,15 +2115,14 @@
           },
           {
             "key": "D",
-            "text": "A igualdade é importante, mas as diferenças de funções e responsabilidades devem ser reconhecidas.",
+            "text": "Equality is important, but differences in roles and responsibilities must be recognized.",
             "weights": {
-              "18": 2,
-              "5": 1
+              "18": 2
             }
           },
           {
             "key": "E",
-            "text": "Não tenho uma posição definida.",
+            "text": "I don't have a defined position.",
             "weights": {
               "18": 1
             }
@@ -2160,12 +2132,12 @@
       {
         "id": 35,
         "quickQuizz": true,
-        "part": "Parte VII — Natureza, humanidade e sociedade",
-        "text": "Consideras que a religião deve influenciar a política?",
+        "part": "Part VII — Nature, humanity and society",
+        "text": "Do you think religion should influence politics?",
         "options": [
           {
             "key": "A",
-            "text": "Sim, os princípios religiosos devem orientar a sociedade.",
+            "text": "Yes, religious principles should guide society.",
             "weights": {
               "2": 2,
               "1": 1,
@@ -2175,7 +2147,7 @@
           },
           {
             "key": "B",
-            "text": "Sim, mas sem impor uma religião.",
+            "text": "Yes, but without imposing a religion.",
             "weights": {
               "10": 2,
               "7": 1,
@@ -2184,7 +2156,7 @@
           },
           {
             "key": "C",
-            "text": "Deve contribuir apenas através de valores éticos.",
+            "text": "You must contribute only through ethical values.",
             "weights": {
               "18": 1,
               "1": 1,
@@ -2193,7 +2165,7 @@
           },
           {
             "key": "D",
-            "text": "Religião e Estado devem permanecer separados.",
+            "text": "Religion and State must remain separate.",
             "weights": {
               "4": 2,
               "18": 2
@@ -2201,7 +2173,7 @@
           },
           {
             "key": "E",
-            "text": "Não tenho opinião.",
+            "text": "I have no opinion.",
             "weights": {
               "18": 1
             }
@@ -2211,12 +2183,12 @@
       {
         "id": 36,
         "quickQuizz": false,
-        "part": "Parte VIII — Textos sagrados e autoridade religiosa",
-        "text": "Como interpretas os textos sagrados?",
+        "part": "Part VIII — Sacred Texts and Religious Authority",
+        "text": "How do you interpret sacred texts?",
         "options": [
           {
             "key": "A",
-            "text": "São revelações divinas e devem ser seguidos.",
+            "text": "They are divine revelations and must be followed.",
             "weights": {
               "1": 3,
               "2": 3,
@@ -2227,7 +2199,7 @@
           },
           {
             "key": "B",
-            "text": "São ensinamentos espirituais que podem conter verdades universais.",
+            "text": "They are spiritual teachings that may contain universal truths.",
             "weights": {
               "10": 2,
               "7": 1,
@@ -2237,7 +2209,7 @@
           },
           {
             "key": "C",
-            "text": "São textos históricos e filosóficos que devem ser interpretados criticamente.",
+            "text": "They are historical and philosophical texts that must be interpreted critically.",
             "weights": {
               "18": 2,
               "4": 1,
@@ -2246,7 +2218,7 @@
           },
           {
             "key": "D",
-            "text": "São símbolos que representam realidades espirituais.",
+            "text": "They are symbols that represent spiritual realities.",
             "weights": {
               "17": 1,
               "4": 1,
@@ -2255,7 +2227,7 @@
           },
           {
             "key": "E",
-            "text": "Não considero os textos sagrados necessários.",
+            "text": "I do not consider sacred texts necessary.",
             "weights": {
               "4": 2,
               "17": 1,
@@ -2268,12 +2240,12 @@
       {
         "id": 37,
         "quickQuizz": false,
-        "part": "Parte VIII — Textos sagrados e autoridade religiosa",
-        "text": "Acreditas que existiram profetas ou mensageiros divinos?",
+        "part": "Part VIII — Sacred Texts and Religious Authority",
+        "text": "Do you believe there have been prophets or divine messengers?",
         "options": [
           {
             "key": "A",
-            "text": "Sim, Deus comunicou com a humanidade através de profetas.",
+            "text": "Yes, God communicated with humanity through prophets.",
             "weights": {
               "1": 3,
               "2": 3,
@@ -2284,7 +2256,7 @@
           },
           {
             "key": "B",
-            "text": "Sim, existiram vários mensageiros ao longo da história.",
+            "text": "Yes, there have been several messengers throughout history.",
             "weights": {
               "10": 3,
               "7": 1,
@@ -2294,7 +2266,7 @@
           },
           {
             "key": "C",
-            "text": "Sim, existiram mestres espirituais iluminados.",
+            "text": "Yes, there were enlightened spiritual masters.",
             "weights": {
               "4": 2,
               "3": 1,
@@ -2304,7 +2276,7 @@
           },
           {
             "key": "D",
-            "text": "Não necessariamente; foram sobretudo filósofos e líderes humanos.",
+            "text": "Not necessarily; they were primarily philosophers and human leaders.",
             "weights": {
               "18": 2,
               "4": 1,
@@ -2313,7 +2285,7 @@
           },
           {
             "key": "E",
-            "text": "Não sei.",
+            "text": "I don't know.",
             "weights": {
               "18": 1
             }
@@ -2323,12 +2295,12 @@
       {
         "id": 38,
         "quickQuizz": false,
-        "part": "Parte VIII — Textos sagrados e autoridade religiosa",
-        "text": "Como encaras a existência de uma autoridade religiosa central?",
+        "part": "Part VIII — Sacred Texts and Religious Authority",
+        "text": "How do you view the role of a central religious authority?",
         "options": [
           {
             "key": "A",
-            "text": "É importante que exista uma autoridade legítima.",
+            "text": "It is important that there is a legitimate authority.",
             "weights": {
               "2": 2,
               "1": 1,
@@ -2337,7 +2309,7 @@
           },
           {
             "key": "B",
-            "text": "É útil, mas não deve ser absoluta.",
+            "text": "It's useful, but it shouldn't be absolute.",
             "weights": {
               "10": 1,
               "7": 1,
@@ -2346,7 +2318,7 @@
           },
           {
             "key": "C",
-            "text": "Cada pessoa deve interpretar a espiritualidade individualmente.",
+            "text": "Each person must interpret spirituality individually.",
             "weights": {
               "4": 2,
               "17": 2,
@@ -2355,7 +2327,7 @@
           },
           {
             "key": "D",
-            "text": "A autoridade deve resultar da sabedoria e da experiência.",
+            "text": "Authority must result from wisdom and experience.",
             "weights": {
               "4": 1,
               "18": 2,
@@ -2364,7 +2336,7 @@
           },
           {
             "key": "E",
-            "text": "Não considero necessária uma autoridade religiosa.",
+            "text": "I do not consider religious authority necessary.",
             "weights": {
               "4": 1,
               "17": 2,
@@ -2376,12 +2348,12 @@
       {
         "id": 39,
         "quickQuizz": false,
-        "part": "Parte VIII — Textos sagrados e autoridade religiosa",
-        "text": "Acreditas que uma religião pode possuir toda a verdade espiritual?",
+        "part": "Part VIII — Sacred Texts and Religious Authority",
+        "text": "Do you believe any religion can contain all spiritual truth?",
         "options": [
           {
             "key": "A",
-            "text": "Sim, uma religião possui a verdade definitiva.",
+            "text": "Yes, a religion possesses the definitive truth.",
             "weights": {
               "1": 3,
               "2": 3,
@@ -2390,7 +2362,7 @@
           },
           {
             "key": "B",
-            "text": "Sim, mas outras religiões podem possuir partes dessa verdade.",
+            "text": "Yes, but other religions may possess parts of this truth.",
             "weights": {
               "10": 2,
               "1": 1,
@@ -2399,7 +2371,7 @@
           },
           {
             "key": "C",
-            "text": "Não, nenhuma religião possui toda a verdade.",
+            "text": "No, no religion has all the truth.",
             "weights": {
               "10": 2,
               "4": 1,
@@ -2408,7 +2380,7 @@
           },
           {
             "key": "D",
-            "text": "A verdade espiritual pode existir fora das religiões.",
+            "text": "Spiritual truth can exist outside of religions.",
             "weights": {
               "4": 1,
               "17": 2,
@@ -2417,7 +2389,7 @@
           },
           {
             "key": "E",
-            "text": "Não sei.",
+            "text": "I don't know.",
             "weights": {
               "18": 1
             }
@@ -2427,12 +2399,12 @@
       {
         "id": 40,
         "quickQuizz": false,
-        "part": "Parte VIII — Textos sagrados e autoridade religiosa",
-        "text": "O que valorizas mais num ensinamento religioso?",
+        "part": "Part VIII — Sacred Texts and Religious Authority",
+        "text": "What do you value most in a religious teaching?",
         "options": [
           {
             "key": "A",
-            "text": "A sua origem divina.",
+            "text": "Its divine origin.",
             "weights": {
               "1": 3,
               "2": 2,
@@ -2442,7 +2414,7 @@
           },
           {
             "key": "B",
-            "text": "A sua coerência filosófica.",
+            "text": "Its philosophical coherence.",
             "weights": {
               "18": 3,
               "4": 1,
@@ -2451,7 +2423,7 @@
           },
           {
             "key": "C",
-            "text": "A sua capacidade de transformar a vida.",
+            "text": "Its ability to transform lives.",
             "weights": {
               "1": 1,
               "4": 1,
@@ -2461,17 +2433,16 @@
           },
           {
             "key": "D",
-            "text": "A sua antiguidade e tradição.",
+            "text": "Its antiquity and tradition.",
             "weights": {
               "8": 1,
-              "5": 1,
               "18": 1,
               "3": 1
             }
           },
           {
             "key": "E",
-            "text": "A sua compatibilidade com a razão e a ciência.",
+            "text": "Its compatibility with reason and science.",
             "weights": {
               "9": 2,
               "10": 1,
@@ -2481,7 +2452,7 @@
           },
           {
             "key": "F",
-            "text": "A sua capacidade de promover a paz e a justiça.",
+            "text": "Its ability to promote peace and justice.",
             "weights": {
               "10": 2,
               "7": 1,
@@ -2494,12 +2465,12 @@
       {
         "id": 41,
         "quickQuizz": false,
-        "part": "Parte IX — Propósito da existência",
-        "text": "Qual consideras ser o principal propósito da vida?",
+        "part": "Part IX — Purpose of existence",
+        "text": "What do you consider the main purpose of life?",
         "options": [
           {
             "key": "A",
-            "text": "Conhecer, amar e servir Deus.",
+            "text": "Know, love and serve God.",
             "weights": {
               "1": 3,
               "2": 3,
@@ -2510,7 +2481,7 @@
           },
           {
             "key": "B",
-            "text": "Alcançar a iluminação.",
+            "text": "Achieve enlightenment.",
             "weights": {
               "4": 3,
               "10": 1
@@ -2518,7 +2489,7 @@
           },
           {
             "key": "C",
-            "text": "Libertar-se do ciclo de renascimentos.",
+            "text": "Free yourself from the cycle of rebirths.",
             "weights": {
               "3": 2,
               "4": 2,
@@ -2527,7 +2498,7 @@
           },
           {
             "key": "D",
-            "text": "Evoluir espiritualmente.",
+            "text": "Evolve spiritually.",
             "weights": {
               "9": 2,
               "10": 2,
@@ -2537,7 +2508,7 @@
           },
           {
             "key": "E",
-            "text": "Viver em harmonia com o universo.",
+            "text": "Live in harmony with the universe.",
             "weights": {
               "17": 3,
               "3": 1,
@@ -2546,7 +2517,7 @@
           },
           {
             "key": "F",
-            "text": "Construir uma vida com significado através das nossas ações.",
+            "text": "Build a meaningful life through our actions.",
             "weights": {
               "18": 3,
               "4": 1
@@ -2557,12 +2528,12 @@
       {
         "id": 42,
         "quickQuizz": false,
-        "part": "Parte IX — Propósito da existência",
-        "text": "Acreditas que o sofrimento tem um significado espiritual?",
+        "part": "Part IX — Purpose of existence",
+        "text": "Do you believe that suffering has a spiritual meaning?",
         "options": [
           {
             "key": "A",
-            "text": "Sim, pode fazer parte de um plano divino.",
+            "text": "Yes, it can be part of a divine plan.",
             "weights": {
               "1": 2,
               "2": 2,
@@ -2572,7 +2543,7 @@
           },
           {
             "key": "B",
-            "text": "Sim, está relacionado com o karma.",
+            "text": "Yes, it is related to karma.",
             "weights": {
               "3": 2,
               "4": 1,
@@ -2583,7 +2554,7 @@
           },
           {
             "key": "C",
-            "text": "O sofrimento é uma realidade que devemos compreender e superar.",
+            "text": "Suffering is a reality that we must understand and overcome.",
             "weights": {
               "4": 3,
               "18": 1
@@ -2591,7 +2562,7 @@
           },
           {
             "key": "D",
-            "text": "Pode contribuir para o crescimento pessoal.",
+            "text": "It can contribute to personal growth.",
             "weights": {
               "18": 2,
               "4": 1
@@ -2599,7 +2570,7 @@
           },
           {
             "key": "E",
-            "text": "Não possui necessariamente um significado espiritual.",
+            "text": "It does not necessarily have a spiritual meaning.",
             "weights": {
               "4": 1,
               "18": 2,
@@ -2611,12 +2582,12 @@
       {
         "id": 43,
         "quickQuizz": true,
-        "part": "Parte IX — Propósito da existência",
-        "text": "Qual destas ideias te parece mais importante?",
+        "part": "Part IX — Purpose of existence",
+        "text": "Which of these ideas seems most important to you?",
         "options": [
           {
             "key": "A",
-            "text": "Salvação.",
+            "text": "Salvation.",
             "weights": {
               "1": 3,
               "2": 2,
@@ -2625,7 +2596,7 @@
           },
           {
             "key": "B",
-            "text": "Libertação espiritual.",
+            "text": "Spiritual liberation.",
             "weights": {
               "3": 2,
               "4": 1,
@@ -2634,7 +2605,7 @@
           },
           {
             "key": "C",
-            "text": "Iluminação.",
+            "text": "Enlightenment.",
             "weights": {
               "4": 3,
               "10": 1
@@ -2642,7 +2613,7 @@
           },
           {
             "key": "D",
-            "text": "Harmonia universal.",
+            "text": "Universal harmony.",
             "weights": {
               "17": 3,
               "18": 1
@@ -2650,7 +2621,7 @@
           },
           {
             "key": "E",
-            "text": "Evolução da consciência.",
+            "text": "Evolution of consciousness.",
             "weights": {
               "9": 2,
               "10": 1,
@@ -2659,7 +2630,7 @@
           },
           {
             "key": "F",
-            "text": "Virtude e sabedoria.",
+            "text": "Virtue and wisdom.",
             "weights": {
               "18": 3,
               "17": 1
@@ -2667,7 +2638,7 @@
           },
           {
             "key": "G",
-            "text": "Amor e serviço aos outros.",
+            "text": "Love and service to others.",
             "weights": {
               "1": 2,
               "7": 2,
@@ -2680,12 +2651,12 @@
       {
         "id": 44,
         "quickQuizz": true,
-        "part": "Parte IX — Propósito da existência",
-        "text": "Acreditas que todas as pessoas podem alcançar a salvação ou libertação espiritual?",
+        "part": "Part IX — Purpose of existence",
+        "text": "Do you believe that all people can achieve salvation or spiritual liberation?",
         "options": [
           {
             "key": "A",
-            "text": "Sim, todas as pessoas têm essa possibilidade.",
+            "text": "Yes, everyone has this possibility.",
             "weights": {
               "10": 2,
               "7": 1,
@@ -2696,7 +2667,7 @@
           },
           {
             "key": "B",
-            "text": "Sim, através de diferentes caminhos.",
+            "text": "Yes, through different paths.",
             "weights": {
               "10": 3,
               "4": 1,
@@ -2705,7 +2676,7 @@
           },
           {
             "key": "C",
-            "text": "Depende das ações e do desenvolvimento espiritual de cada pessoa.",
+            "text": "It depends on the actions and spiritual development of each person.",
             "weights": {
               "3": 1,
               "4": 1,
@@ -2715,7 +2686,7 @@
           },
           {
             "key": "D",
-            "text": "Não necessariamente, existem condições específicas.",
+            "text": "Not necessarily, there are specific conditions.",
             "weights": {
               "1": 1,
               "2": 1,
@@ -2724,7 +2695,7 @@
           },
           {
             "key": "E",
-            "text": "Não acredito em salvação ou libertação espiritual.",
+            "text": "I do not believe in salvation or spiritual liberation.",
             "weights": {
               "4": 1,
               "18": 2,
@@ -2733,7 +2704,7 @@
           },
           {
             "key": "F",
-            "text": "Não sei.",
+            "text": "I don't know.",
             "weights": {
               "18": 1
             }
@@ -2743,12 +2714,12 @@
       {
         "id": 45,
         "quickQuizz": false,
-        "part": "Parte IX — Propósito da existência",
-        "text": "Como imaginas a humanidade no futuro espiritual?",
+        "part": "Part IX — Purpose of existence",
+        "text": "How do you imagine humanity in the spiritual future?",
         "options": [
           {
             "key": "A",
-            "text": "Mais próxima de Deus.",
+            "text": "Closer to God.",
             "weights": {
               "1": 2,
               "2": 2,
@@ -2758,7 +2729,7 @@
           },
           {
             "key": "B",
-            "text": "Mais iluminada e consciente.",
+            "text": "More enlightened and aware.",
             "weights": {
               "4": 2,
               "10": 1,
@@ -2767,7 +2738,7 @@
           },
           {
             "key": "C",
-            "text": "Mais harmoniosa e equilibrada.",
+            "text": "More harmonious and balanced.",
             "weights": {
               "17": 3,
               "18": 1
@@ -2775,7 +2746,7 @@
           },
           {
             "key": "D",
-            "text": "Mais unida, justa e pacífica.",
+            "text": "More united, fair and peaceful.",
             "weights": {
               "10": 3,
               "7": 1,
@@ -2784,7 +2755,7 @@
           },
           {
             "key": "E",
-            "text": "Espiritualmente diversificada, sem um destino comum.",
+            "text": "Spiritually diverse, without a common destiny.",
             "weights": {
               "4": 1,
               "17": 1,
@@ -2793,7 +2764,7 @@
           },
           {
             "key": "F",
-            "text": "Não sei.",
+            "text": "I don't know.",
             "weights": {
               "18": 1
             }
@@ -2803,12 +2774,12 @@
       {
         "id": 46,
         "quickQuizz": false,
-        "part": "Parte X — Identidade religiosa e visão pessoal",
-        "text": "Qual das seguintes tradições ou filosofias desperta maior curiosidade em ti?",
+        "part": "Part X — Religious identity and personal vision",
+        "text": "Which of these traditions or philosophies are you most curious about?",
         "options": [
           {
             "key": "A",
-            "text": "Tradições abraâmicas: Cristianismo, Islão e Judaísmo.",
+            "text": "Abrahamic traditions: Christianity, Islam and Judaism.",
             "weights": {
               "1": 2,
               "2": 2,
@@ -2817,7 +2788,7 @@
           },
           {
             "key": "B",
-            "text": "Tradições indianas: Hinduísmo, Budismo, Sikhismo e Jainismo.",
+            "text": "Indian traditions: Hinduism, Buddhism, Sikhism and Jainism.",
             "weights": {
               "3": 2,
               "4": 2,
@@ -2827,37 +2798,36 @@
           },
           {
             "key": "C",
-            "text": "Tradições chinesas: Taoismo, Confucionismo e religiões tradicionais chinesas.",
+            "text": "Chinese traditions: Taoism and Confucianism.",
             "weights": {
               "17": 2,
-              "18": 2,
-              "5": 1
+              "18": 2
             }
           },
           {
             "key": "D",
-            "text": "Tradições japonesas: Xintoísmo.",
+            "text": "Japanese traditions: Shintoism.",
             "weights": {
               "12": 3
             }
           },
           {
             "key": "E",
-            "text": "Tradições espirituais ancestrais e indígenas.",
+            "text": "Ancestral and indigenous spiritual traditions.",
             "weights": {
               "6": 3
             }
           },
           {
             "key": "F",
-            "text": "Espiritismo e tradições espiritualistas.",
+            "text": "Spiritism and spiritualist traditions.",
             "weights": {
               "9": 3
             }
           },
           {
             "key": "G",
-            "text": "Religiões universalistas: Fé Bahá'í e Cao Dai.",
+            "text": "Universalist religions: Bahá'í Faith and Cao Dai.",
             "weights": {
               "10": 2,
               "13": 2
@@ -2865,7 +2835,7 @@
           },
           {
             "key": "H",
-            "text": "Outras tradições.",
+            "text": "Other traditions.",
             "weights": {
               "14": 1,
               "15": 1,
@@ -2879,12 +2849,12 @@
       {
         "id": 47,
         "quickQuizz": true,
-        "part": "Parte X — Identidade religiosa e visão pessoal",
-        "text": "Se tivesses de escolher uma característica fundamental da tua espiritualidade, qual seria?",
+        "part": "Part X — Religious identity and personal vision",
+        "text": "If you had to choose one fundamental characteristic of your spirituality, what would it be?",
         "options": [
           {
             "key": "A",
-            "text": "Monoteísmo.",
+            "text": "Monotheism.",
             "weights": {
               "1": 2,
               "2": 3,
@@ -2896,7 +2866,7 @@
           },
           {
             "key": "B",
-            "text": "Politeísmo.",
+            "text": "Polytheism.",
             "weights": {
               "3": 3,
               "13": 1,
@@ -2905,7 +2875,7 @@
           },
           {
             "key": "C",
-            "text": "Panteísmo.",
+            "text": "Pantheism.",
             "weights": {
               "17": 3,
               "3": 1
@@ -2913,7 +2883,7 @@
           },
           {
             "key": "D",
-            "text": "Não teísmo.",
+            "text": "Non-theism.",
             "weights": {
               "4": 3,
               "18": 2,
@@ -2922,7 +2892,7 @@
           },
           {
             "key": "E",
-            "text": "Animismo.",
+            "text": "Animism.",
             "weights": {
               "6": 3,
               "12": 3
@@ -2930,7 +2900,7 @@
           },
           {
             "key": "F",
-            "text": "Espiritualismo.",
+            "text": "Spiritualism.",
             "weights": {
               "9": 3,
               "13": 1
@@ -2938,7 +2908,7 @@
           },
           {
             "key": "G",
-            "text": "Ainda não sei.",
+            "text": "I still don't know.",
             "weights": {
               "18": 1
             }
@@ -2948,12 +2918,12 @@
       {
         "id": 48,
         "quickQuizz": true,
-        "part": "Parte X — Identidade religiosa e visão pessoal",
-        "text": "Preferes uma religião que:",
+        "part": "Part X — Religious identity and personal vision",
+        "text": "Do you prefer a religion that has:",
         "options": [
           {
             "key": "A",
-            "text": "Possua doutrinas bem definidas e estruturadas.",
+            "text": "Has well-defined and structured doctrines.",
             "weights": {
               "1": 2,
               "2": 2,
@@ -2962,7 +2932,7 @@
           },
           {
             "key": "B",
-            "text": "Permita interpretações e experiências pessoais.",
+            "text": "Allows personal interpretations and experiences.",
             "weights": {
               "4": 2,
               "10": 1,
@@ -2971,7 +2941,7 @@
           },
           {
             "key": "C",
-            "text": "Valorize a filosofia e a contemplação.",
+            "text": "Values philosophy and contemplation.",
             "weights": {
               "18": 2,
               "4": 1,
@@ -2980,16 +2950,15 @@
           },
           {
             "key": "D",
-            "text": "Preserve tradições ancestrais e culturais.",
+            "text": "Preserves ancestral and cultural traditions.",
             "weights": {
               "6": 2,
-              "5": 2,
               "12": 1
             }
           },
           {
             "key": "E",
-            "text": "Promova a união de diferentes religiões.",
+            "text": "Promotes the unity of different religions.",
             "weights": {
               "10": 3,
               "13": 1
@@ -2997,7 +2966,7 @@
           },
           {
             "key": "F",
-            "text": "Não imponha crenças obrigatórias.",
+            "text": "Does not impose mandatory beliefs.",
             "weights": {
               "4": 2,
               "17": 2,
@@ -3009,12 +2978,12 @@
       {
         "id": 49,
         "quickQuizz": false,
-        "part": "Parte X — Identidade religiosa e visão pessoal",
-        "text": "Se descobrisses que uma religião contradiz algumas das tuas crenças pessoais, o que farias?",
+        "part": "Part X — Religious identity and personal vision",
+        "text": "If you discovered that a religion contradicted some of your beliefs, what would you do?",
         "options": [
           {
             "key": "A",
-            "text": "Procuraria compreender e adaptar as minhas crenças.",
+            "text": "I would seek to understand and adapt my beliefs.",
             "weights": {
               "10": 2,
               "7": 1,
@@ -3023,7 +2992,7 @@
           },
           {
             "key": "B",
-            "text": "Questionaria e interpretaria os ensinamentos.",
+            "text": "I would question and interpret the teachings.",
             "weights": {
               "4": 2,
               "18": 1,
@@ -3032,7 +3001,7 @@
           },
           {
             "key": "C",
-            "text": "Manteria as minhas convicções pessoais.",
+            "text": "I would maintain my personal convictions.",
             "weights": {
               "4": 1,
               "18": 2,
@@ -3041,7 +3010,7 @@
           },
           {
             "key": "D",
-            "text": "Procuraria outra tradição mais compatível.",
+            "text": "I would look for another more compatible tradition.",
             "weights": {
               "4": 1,
               "18": 1
@@ -3049,7 +3018,7 @@
           },
           {
             "key": "E",
-            "text": "Não sei.",
+            "text": "I don't know.",
             "weights": {
               "18": 1
             }
@@ -3059,12 +3028,12 @@
       {
         "id": 50,
         "quickQuizz": true,
-        "part": "Parte X — Identidade religiosa e visão pessoal",
-        "text": "Qual destas descrições representa melhor aquilo que procuras?",
+        "part": "Part X — Religious identity and personal vision",
+        "text": "Which of these descriptions best represents what you are looking for?",
         "options": [
           {
             "key": "A",
-            "text": "Uma relação profunda com um Deus único.",
+            "text": "A deep relationship with a unique God.",
             "weights": {
               "1": 3,
               "2": 3,
@@ -3076,17 +3045,16 @@
           },
           {
             "key": "B",
-            "text": "Uma ligação com várias divindades e manifestações do divino.",
+            "text": "A connection with various deities and manifestations of the divine.",
             "weights": {
               "3": 3,
-              "5": 2,
               "6": 1,
               "13": 1
             }
           },
           {
             "key": "C",
-            "text": "Um caminho de iluminação, sabedoria e libertação.",
+            "text": "A path of enlightenment, wisdom and liberation.",
             "weights": {
               "4": 3,
               "3": 1,
@@ -3096,7 +3064,7 @@
           },
           {
             "key": "D",
-            "text": "Uma filosofia de harmonia, equilíbrio e simplicidade.",
+            "text": "A philosophy of harmony, balance and simplicity.",
             "weights": {
               "17": 3,
               "18": 2
@@ -3104,16 +3072,15 @@
           },
           {
             "key": "E",
-            "text": "Uma espiritualidade ligada à natureza e aos antepassados.",
+            "text": "A spirituality linked to nature and ancestors.",
             "weights": {
               "6": 3,
-              "12": 3,
-              "5": 2
+              "12": 3
             }
           },
           {
             "key": "F",
-            "text": "Uma compreensão da alma, dos espíritos e da vida depois da morte.",
+            "text": "An understanding of the soul, spirits and life after death.",
             "weights": {
               "9": 3,
               "13": 2
@@ -3121,7 +3088,7 @@
           },
           {
             "key": "G",
-            "text": "Uma religião universal que una a humanidade.",
+            "text": "A universal religion that unites humanity.",
             "weights": {
               "10": 3,
               "13": 1
@@ -3129,7 +3096,7 @@
           },
           {
             "key": "H",
-            "text": "Uma filosofia ética e racional para viver melhor.",
+            "text": "An ethical and rational philosophy to live better.",
             "weights": {
               "18": 3,
               "4": 1
@@ -3137,12 +3104,476 @@
           },
           {
             "key": "I",
-            "text": "Ainda estou a explorar e não tenho uma preferência.",
+            "text": "I'm still exploring and don't have a preference.",
             "weights": {
               "18": 1
             }
           }
         ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "mode": "knowledge",
+    "title": "Religious Texts and Cultures Quiz",
+    "description": "19 questions about sacred texts, origins and central ideas of traditions stored in soulSyntax.",
+    "questions": [
+      {
+        "id": 1,
+        "part": "Sacred texts",
+        "text": "What is the central text of Christianity?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Qur'an"
+          },
+          {
+            "key": "B",
+            "text": "Bible"
+          },
+          {
+            "key": "C",
+            "text": "Vedas"
+          },
+          {
+            "key": "D",
+            "text": "Avesta"
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": 2,
+        "part": "Sacred texts",
+        "text": "What is the holy book of Islam?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Tanakh"
+          },
+          {
+            "key": "B",
+            "text": "Vedas"
+          },
+          {
+            "key": "C",
+            "text": "Qur'an"
+          },
+          {
+            "key": "D",
+            "text": "Guru Granth Sahib"
+          }
+        ],
+        "correct": "C"
+      },
+      {
+        "id": 3,
+        "part": "Sacred texts",
+        "text": "Which of these texts belongs to the Hindu tradition?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Bhagavad Gita"
+          },
+          {
+            "key": "B",
+            "text": "Analects"
+          },
+          {
+            "key": "C",
+            "text": "Ofudesaki"
+          },
+          {
+            "key": "D",
+            "text": "Kitáb-i-Aqdas"
+          }
+        ],
+        "correct": "A"
+      },
+      {
+        "id": 4,
+        "part": "Sacred texts",
+        "text": "What is the major collection of Buddhist scriptures called?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Tanakh"
+          },
+          {
+            "key": "B",
+            "text": "Avesta"
+          },
+          {
+            "key": "C",
+            "text": "Agamas"
+          },
+          {
+            "key": "D",
+            "text": "Tripitaka"
+          }
+        ],
+        "correct": "D"
+      },
+      {
+        "id": 5,
+        "part": "Origins and transmission",
+        "text": "In indigenous religions, how is sacred knowledge mainly transmitted?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Through a single book"
+          },
+          {
+            "key": "B",
+            "text": "By oral tradition, myths and rituals"
+          },
+          {
+            "key": "C",
+            "text": "By papal decrees"
+          },
+          {
+            "key": "D",
+            "text": "By scientific manuals"
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": 6,
+        "part": "Sacred texts",
+        "text": "What is the holy book of the Sikhs?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Bhagavad Gita"
+          },
+          {
+            "key": "B",
+            "text": "Tao Te Ching"
+          },
+          {
+            "key": "C",
+            "text": "Guru Granth Sahib"
+          },
+          {
+            "key": "D",
+            "text": "Kojiki"
+          }
+        ],
+        "correct": "C"
+      },
+      {
+        "id": 7,
+        "part": "Sacred texts",
+        "text": "The Torah is part of which set of Jewish texts?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Tanakh"
+          },
+          {
+            "key": "B",
+            "text": "Avesta"
+          },
+          {
+            "key": "C",
+            "text": "Tripitaka"
+          },
+          {
+            "key": "D",
+            "text": "Analects"
+          }
+        ],
+        "correct": "A"
+      },
+      {
+        "id": 8,
+        "part": "Sacred texts",
+        "text": "Which work by Allan Kardec is central to Spiritism?",
+        "options": [
+          {
+            "key": "A",
+            "text": "The Book of the Dead"
+          },
+          {
+            "key": "B",
+            "text": "Ofudesaki"
+          },
+          {
+            "key": "C",
+            "text": "Kojiki"
+          },
+          {
+            "key": "D",
+            "text": "The Spirits' Book"
+          }
+        ],
+        "correct": "D"
+      },
+      {
+        "id": 9,
+        "part": "Sacred texts",
+        "text": "What is one of the main texts of the Bahá’í Faith?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Guru Granth Sahib"
+          },
+          {
+            "key": "B",
+            "text": "Kitáb-i-Aqdas"
+          },
+          {
+            "key": "C",
+            "text": "Dao De Jing"
+          },
+          {
+            "key": "D",
+            "text": "Avesta"
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": 10,
+        "part": "Sacred texts",
+        "text": "The Agamas are sacred texts from which tradition?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Shinto"
+          },
+          {
+            "key": "B",
+            "text": "Confucianism"
+          },
+          {
+            "key": "C",
+            "text": "Jainism"
+          },
+          {
+            "key": "D",
+            "text": "Rastafari"
+          }
+        ],
+        "correct": "C"
+      },
+      {
+        "id": 11,
+        "part": "Sacred texts",
+        "text": "Which ancient chronicles are important in Shinto?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Kojiki and Nihon Shoki"
+          },
+          {
+            "key": "B",
+            "text": "Tanakh and Talmud"
+          },
+          {
+            "key": "C",
+            "text": "Vedas and Upanishads"
+          },
+          {
+            "key": "D",
+            "text": "Avesta and Gathas"
+          }
+        ],
+        "correct": "A"
+      },
+      {
+        "id": 12,
+        "part": "Origins and context",
+        "text": "Where did Cao Dai originate?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Japan"
+          },
+          {
+            "key": "B",
+            "text": "Korea"
+          },
+          {
+            "key": "C",
+            "text": "India"
+          },
+          {
+            "key": "D",
+            "text": "Vietnam"
+          }
+        ],
+        "correct": "D"
+      },
+      {
+        "id": 13,
+        "part": "Sacred texts",
+        "text": "What is the main text of Tenrikyo?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Qur'an"
+          },
+          {
+            "key": "B",
+            "text": "Ofudesaki"
+          },
+          {
+            "key": "C",
+            "text": "Analects"
+          },
+          {
+            "key": "D",
+            "text": "The Spirits' Book"
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": 14,
+        "part": "Sacred texts",
+        "text": "The Avesta is the sacred text of which tradition?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Jainism"
+          },
+          {
+            "key": "B",
+            "text": "Buddhism"
+          },
+          {
+            "key": "C",
+            "text": "Zoroastrianism"
+          },
+          {
+            "key": "D",
+            "text": "Taoism"
+          }
+        ],
+        "correct": "C"
+      },
+      {
+        "id": 15,
+        "part": "Origins and context",
+        "text": "What text is especially valued in Rastafari?",
+        "options": [
+          {
+            "key": "A",
+            "text": "The Bible, with a strong emphasis on the Old Testament"
+          },
+          {
+            "key": "B",
+            "text": "The Qur'an"
+          },
+          {
+            "key": "C",
+            "text": "The Avesta"
+          },
+          {
+            "key": "D",
+            "text": "The Analects"
+          }
+        ],
+        "correct": "A"
+      },
+      {
+        "id": 16,
+        "part": "Sacred texts",
+        "text": "Which work is central to Taoism?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Guru Granth Sahib"
+          },
+          {
+            "key": "B",
+            "text": "Tripitaka"
+          },
+          {
+            "key": "C",
+            "text": "The Spirits' Book"
+          },
+          {
+            "key": "D",
+            "text": "Dao De Jing"
+          }
+        ],
+        "correct": "D"
+      },
+      {
+        "id": 17,
+        "part": "Sacred texts",
+        "text": "The Analects are associated with which tradition?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Shinto"
+          },
+          {
+            "key": "B",
+            "text": "Confucianism"
+          },
+          {
+            "key": "C",
+            "text": "Cao Dai"
+          },
+          {
+            "key": "D",
+            "text": "Yiguandao"
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": 18,
+        "part": "Origins and context",
+        "text": "Where did Cheondoism originate?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Vietnam"
+          },
+          {
+            "key": "B",
+            "text": "Japan"
+          },
+          {
+            "key": "C",
+            "text": "Korea"
+          },
+          {
+            "key": "D",
+            "text": "China"
+          }
+        ],
+        "correct": "C"
+      },
+      {
+        "id": 19,
+        "part": "Origins and context",
+        "text": "Yiguandao mainly combines elements from which traditions?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Judaism, Christianity and Islam"
+          },
+          {
+            "key": "B",
+            "text": "Shinto and Zoroastrianism"
+          },
+          {
+            "key": "C",
+            "text": "Jainism and Sikhism"
+          },
+          {
+            "key": "D",
+            "text": "Confucianism, Buddhism and Taoism"
+          }
+        ],
+        "correct": "D"
       }
     ]
   }

@@ -2,8 +2,7 @@
 
 Permite trocar o username e a password do utilizador autenticado (com
 confirmação da nova password). Tem ainda uma secção de aparência com os
-botões de tema claro/escuro, que por agora são apenas um marcador: a
-troca de tema ainda não está implementada.
+botões de tema claro/escuro.
 """
 
 from textual import on
@@ -57,23 +56,34 @@ class SettingsScreen(Screen):
             yield Button("Change password", id="settings-save-pwd", variant="primary")
             yield Label("", id="settings-pwd-msg")
 
-            # --- Aparência: botões de tema (ainda sem funcionalidade) ---
+            # --- Aparência: alternar entre tema escuro e claro ---
             yield Label("APPEARANCE", classes="settings-section")
-            yield Label("Theme (dark is the default)", classes="settings-label")
+            yield Label("Theme", classes="settings-label")
             with Horizontal(id="theme-buttons"):
-                yield Button("Dark", id="theme-dark", variant="primary")
+                yield Button("Dark", id="theme-dark")
                 yield Button("Light", id="theme-light")
-            yield Label(
-                "Theme switching is coming soon.",
-                id="theme-msg",
-            )
+            yield Label("", id="theme-msg")
 
             yield Button("Back to home", id="settings-back")
         yield Footer()
 
     def on_mount(self) -> None:
-        """Dá foco ao campo do username para se poder editar logo."""
+        """Dá foco ao campo do username e sincroniza o tema ativo."""
         self.query_one("#settings-name", Input).focus()
+        self._sync_theme_buttons()
+
+    def _sync_theme_buttons(self) -> None:
+        """Destaca o botão correspondente ao tema atual."""
+        dark = self.app.theme == "textual-dark"
+        self.query_one("#theme-dark", Button).variant = "primary" if dark else "default"
+        self.query_one("#theme-light", Button).variant = "default" if dark else "primary"
+
+    def _set_theme(self, theme: str) -> None:
+        """Aplica o tema em toda a app e atualiza o botão ativo."""
+        self.app.theme = theme
+        self._sync_theme_buttons()
+        label = "Dark" if theme == "textual-dark" else "Light"
+        self.query_one("#theme-msg", Label).update(f"{label} theme enabled.")
 
     @on(Button.Pressed, "#settings-save-name")
     def _save_username(self, event: Button.Pressed) -> None:
@@ -115,9 +125,9 @@ class SettingsScreen(Screen):
     @on(Button.Pressed, "#theme-dark")
     @on(Button.Pressed, "#theme-light")
     def _theme_clicked(self, event: Button.Pressed) -> None:
-        """Botões de tema: por agora apenas avisam que ainda não funcionam."""
-        self.query_one("#theme-msg", Label).update(
-            "Theme switching is coming soon."
+        """Aplica o tema claro ou escuro conforme o botão premido."""
+        self._set_theme(
+            "textual-dark" if event.button.id == "theme-dark" else "textual-light"
         )
 
     @on(Button.Pressed, "#settings-back")

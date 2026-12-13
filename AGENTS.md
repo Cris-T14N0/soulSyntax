@@ -1,8 +1,9 @@
 # AGENTS.md
 
-soulSyntax is a Textual TUI religious-affinity quiz. Plain Python, no packaging,
-with JSON files as the only storage. `README.md` covers features, data schemas,
-scoring, and shortcuts; this file records the non-obvious operational details.
+soulSyntax is a Textual TUI religious-affinity and knowledge quiz. Plain Python,
+no packaging, with JSON files as the only storage. `README.md` covers features,
+data schemas, scoring, and shortcuts; this file records the non-obvious
+operational details.
 
 ## Run
 
@@ -32,14 +33,19 @@ scoring, and shortcuts; this file records the non-obvious operational details.
 
 ## Data invariants
 
-- `religions.json` defines ids 1-20. `quizzes.json` weights use **stringified**
-  religion ids (`"1"`..`"20"`). `Quizz.score` indexes `best_for_question[religion_id]`,
+- `religions.json` defines ids 1-20 except 5 (Traditional Chinese religions
+  was removed; do not reuse id 5). `quizzes.json` weights use **stringified**
+  religion ids. `Quizz.score` indexes `best_for_question[religion_id]`,
   so a weight referencing an id absent from `religions.json` raises `KeyError`.
-- `QuizScreen` hardcodes `Quizz.get(1)` for the full quiz and uses
-  `Quizz.quick(1)` for the Quick Quizz; keep the quiz id at 1. Only questions
-  with `"quickQuizz": true` are included in the quick variant.
-- Current data shape: 1 quiz, 50 questions (20 flagged `quickQuizz`), 10
-  `part`s, option keys A-I, 20 religions.
+- `QuizScreen` defaults to the full affinity quiz (`Quizz.get(1)`) and uses
+  `Quizz.quick(1)` for the Quick Quiz; keep the affinity quiz id at 1. Only
+  questions with `"quickQuizz": true` are included in the quick variant.
+- The knowledge quiz is id 2. It has `"mode": "knowledge"`, and each question
+  needs `"correct"` set to one of its option keys. Its results use the same
+  `ResultScreen` but do not update `most_prone_religion`.
+- Current data shape: 2 quizzes. Quiz 1 (affinity): 50 questions (20 flagged
+  `quickQuizz`), 10 `part`s, option keys A-I, 19 religions. Quiz 2
+  (knowledge): 19 questions across 3 parts, 4 options each.
 - `users.json` is gitignored, created on first registration, and stores plaintext
   passwords on purpose (school project). Never commit it.
 - All writes rewrite the entire file; there is no locking or atomic write. Assume a
@@ -49,9 +55,9 @@ scoring, and shortcuts; this file records the non-obvious operational details.
 
 ## Conventions
 
-- Portuguese for code comments, docstrings, quiz content, and result output; English
-  for auth/home labels and model error messages ("Username already exists").
-  Match the surrounding language rather than translating everything.
+- All user-visible text, including quiz content, results, tradition labels, book
+  provider names, and errors, must be in English. Internal comments and docstrings
+  may remain in Portuguese.
 - Styling lives only in `styles.tcss` and targets stable widget ids/classes
   (`#auth-box`, `#quiz-*`, `#result-*`, `.option`). Add styles there, not inline.
 - Screens are `Screen` subclasses using per-screen `BINDINGS` and

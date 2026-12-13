@@ -10,6 +10,7 @@ from collections.abc import Callable
 from typing import TypeVar
 
 from rich.markup import escape
+from rich.text import Text
 from textual import on
 from textual.app import ComposeResult
 from textual.binding import Binding
@@ -28,13 +29,20 @@ T = TypeVar("T")
 _CHAPTER_CACHE_MAX = 64
 
 
-def _format_passages(passages: list[Passage]) -> tuple[str, int]:
-    """Format and escape passages off the main UI thread."""
+def _format_passages(passages: list[Passage]) -> tuple[Text, int]:
+    """Build the chapter's Rich text off the main UI thread.
+
+    Returning a pre-built ``Text`` avoids re-parsing a large markup string on
+    the UI thread, which made long chapters (e.g. Al-Baqarah) feel frozen.
+    """
     if not passages:
-        return "No content available for this chapter.", 0
-    formatted = "\n\n".join(
-        f"[b][{escape(ps.ref)}][/b] {escape(ps.text)}" for ps in passages
-    )
+        return Text("No content available for this chapter."), 0
+    formatted = Text()
+    for index, passage in enumerate(passages):
+        if index:
+            formatted.append("\n\n")
+        formatted.append(f"[{passage.ref}] ", style="bold")
+        formatted.append(passage.text)
     return formatted, len(passages)
 
 
@@ -62,11 +70,12 @@ class BooksScreen(Screen):
         self._current_chapter_idx: int | None = None
         self._loaded_chapter_key: tuple[str, str, str] | None = None
         self._books_by_id: dict[str, Book] = {}
+        self._chapter_id_to_name: dict[str, str] = {}
 
         # In-memory caches keyed by the API URL (the "book" flag in the JSON).
         self._books_cache: dict[str, list[Book]] = {}
         self._chapters_cache: dict[tuple[str, str], list[str]] = {}
-        self._passage_cache: OrderedDict[tuple[str, str, str], tuple[str, int]] = (
+        self._passage_cache: OrderedDict[tuple[str, str, str], tuple[Text, int]] = (
             OrderedDict()
         )
 
@@ -87,14 +96,14 @@ class BooksScreen(Screen):
         option_list = self.query_one("#recommended-list", OptionList)
 
         self._recommended_religion_id = religion.id
-        suggestion.update(f"Quiz suggestion: {religion.name_pt}")
+        suggestion.update(f"Quiz suggestion: {religion.name}")
 
         if not books:
             box.display = False
             option_list.clear_options()
             return
 
-        title.update(f"Suggestions for {religion.name_pt}")
+        title.update(f"Suggestions for {religion.name}")
         option_list.clear_options()
         option_list.add_options([Option(book.title, id=book.id) for book in books])
         box.display = True
@@ -119,7 +128,7 @@ class BooksScreen(Screen):
 
         self._recommended_religion_id = recommended.id
         self.query_one("#books-suggestion", Label).update(
-            f"Quiz suggestion: {recommended.name_pt}"
+            f"Quiz suggestion: {recommended.name}"
         )
 
         _, api_url, provider = self._resolve_provider(recommended.id)
@@ -159,7 +168,7 @@ class BooksScreen(Screen):
     def compose(self) -> ComposeResult:
         """Build the layout with a navigation sidebar and a reading panel."""
         religions = Religion.all()
-        options = [(item["name_pt"], item["id"]) for item in religions]
+        options = [(item["name"], item["id"]) for item in religions]
         valid_ids = {item["id"] for item in religions}
 
         recommended = self._recommended_religion()
@@ -181,7 +190,7 @@ class BooksScreen(Screen):
             select_kwargs["value"] = initial_id
 
         suggestion_text = (
-            f"Quiz suggestion: {recommended.name_pt}" if recommended else ""
+            f"Quiz suggestion: {recommended.name}" if recommended else ""
         )
 
         yield Header(show_clock=True)
@@ -278,7 +287,8 @@ class BooksScreen(Screen):
     @on(OptionList.OptionSelected, "#chapters-list")
     def _on_chapter_selected(self, event: OptionList.OptionSelected) -> None:
         """Load the text for the selected chapter."""
-        chapter = event.option.id
+        chapter_id = event.option.id
+        chapter = self._chapter_id_to_name.get(chapter_id or "", chapter_id)
         if (
             not chapter
             or self._current_religion_id is None
@@ -300,12 +310,13 @@ class BooksScreen(Screen):
     def _invalidate_groups(self, *groups: str) -> None:
         """Increment counters and cancel active workers for the given groups."""
         for group in groups:
+            # O contador rejeita respostas antigas se o cancelamento chegar tarde.
             self._req_ids[group] += 1
             self.workers.cancel_group(self, group)
 
     def _show_missing_provider(self, religion: Religion | None, api_url: str) -> None:
         """Show a clear message when the API is missing or unsupported in the JSON."""
-        title = religion.name_pt if religion else "Unknown religion"
+        title = religion.name if religion else "Unknown religion"
         self._reader_title.update(title)
         if not api_url:
             self._reader_status.update(
@@ -343,6 +354,7 @@ class BooksScreen(Screen):
                 error = err
             if current_worker.is_cancelled:
                 return
+            # Os widgets só são atualizados na thread principal da aplicação.
             self.app.call_from_thread(
                 self._finish_fetch,
                 group,
@@ -365,11 +377,13 @@ class BooksScreen(Screen):
         error: Exception | None,
     ) -> None:
         """Apply the result on the main thread if the request is still current."""
+        # Ignora resultados de pedidos anteriores à seleção atualmente visível.
         if req_id != self._req_ids[group] or not self.is_mounted:
             return
         if error is not None:
+            # Mantemos a mensagem em inglês em vez de expor texto arbitrário da API.
             self._reader_status.update(
-                f"[red]Error loading {error_label}: {escape(str(error))}[/red]"
+                f"[red]Could not load {error_label}. Please try again.[/red]"
             )
             return
         on_success(result)  # type: ignore[arg-type]
@@ -396,9 +410,9 @@ class BooksScreen(Screen):
 
         source_name = getattr(provider, "name", "")
         title = (
-            f"{religion.name_pt} ? {source_name}"
+            f"{religion.name} — {source_name}"
             if source_name
-            else religion.name_pt
+            else religion.name
         )
 
         cached = self._books_cache.get(api_url)
@@ -450,6 +464,7 @@ class BooksScreen(Screen):
         self._current_chapters = []
         self._current_chapter_idx = None
         self._loaded_chapter_key = None
+        self._chapter_id_to_name = {}
         self._invalidate_groups("read")
         self._chapters_list.clear_options()
 
@@ -490,7 +505,15 @@ class BooksScreen(Screen):
         normalized = [str(ch) for ch in chapters]
         self._chapters_cache[(api_url, book_id)] = normalized
         self._current_chapters = normalized
-        self._chapters_list.add_options([Option(ch, id=ch) for ch in normalized])
+
+        # Option IDs must be unique/safe; chapter names can contain duplicates or spaces.
+        options: list[Option] = []
+        self._chapter_id_to_name = {}
+        for idx, chapter in enumerate(normalized):
+            option_id = f"ch-{idx}"
+            self._chapter_id_to_name[option_id] = chapter
+            options.append(Option(chapter, id=option_id))
+        self._chapters_list.add_options(options)
 
         if not normalized:
             self._reader_status.update("No chapters available.")
@@ -529,7 +552,7 @@ class BooksScreen(Screen):
             self._apply_chapter_text(cache_key, cached)
             return
 
-        def fetch_and_format() -> tuple[str, int]:
+        def fetch_and_format() -> tuple[Text, int]:
             return _format_passages(provider.get_chapter(book.id, chapter))
 
         self._fetch_async(
@@ -542,7 +565,7 @@ class BooksScreen(Screen):
         )
 
     def _apply_chapter_text(
-        self, cache_key: tuple[str, str, str], payload: tuple[str, int]
+        self, cache_key: tuple[str, str, str], payload: tuple[Text, int]
     ) -> None:
         """Render the formatted text and store it in the LRU cache."""
         self._loaded_chapter_key = cache_key
