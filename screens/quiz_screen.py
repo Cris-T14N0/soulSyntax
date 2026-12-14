@@ -84,11 +84,10 @@ class QuizScreen(Screen):
             # O quiz de conhecimento não altera o perfil do utilizador.
             self.app.push_screen(ResultScreen(result))
             return
-        winner = result["winner"]
         # O Quick Quizz é exploratório: não altera o perfil do utilizador.
-        if winner and not self.quick:
-            # Grava o id da religião mais compatível no users.json.
-            self.app.current_user.set_most_prone_religion(winner["religion_id"])
+        if not self.quick:
+            # Grava o top 3 (e a tradição vencedora) no users.json.
+            self.app.current_user.set_affinity_result(result["top3"])
         self.app.push_screen(ResultScreen(result, quick=self.quick))
 
     def action_cancel(self) -> None:

@@ -109,6 +109,54 @@ AuthScreen {
     margin-bottom: 1;
 }
 
+/* Gráfico do top 3 de tradições mais compatíveis. */
+#home-chart {
+    width: 100%;
+    height: auto;
+    margin-top: 1;
+    margin-bottom: 1;
+    padding: 1 2;
+    background: $panel;
+    border: round $accent;
+}
+
+/* Componentes internos do gráfico (definidos em models/chart.py). */
+TopTraditionsChart > .chart--title {
+    color: $text;
+    text-style: bold;
+}
+
+TopTraditionsChart > .chart--label {
+    color: $text;
+}
+
+TopTraditionsChart > .chart--value {
+    color: $text-secondary;
+}
+
+TopTraditionsChart > .chart--track {
+    color: $panel-lighten-1;
+}
+
+TopTraditionsChart > .chart--bar-1 {
+    color: $accent;
+}
+
+TopTraditionsChart > .chart--bar-2 {
+    color: $primary;
+}
+
+TopTraditionsChart > .chart--bar-3 {
+    color: $success;
+}
+
+/* Nota para contas antigas que ainda não têm o top 3 guardado. */
+#home-chart-missing {
+    height: auto;
+    margin-top: 1;
+    color: $text-muted;
+}
+
 /* Sugestões de livros para a tradição mais compatível na HomeScreen. */
 #home-books-box {
     width: 100%;

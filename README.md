@@ -22,7 +22,9 @@ inglês.
 - Comparação com 19 tradições religiosas e filosóficas.
 - Resultados com percentagens, as três tradições mais compatíveis, a vencedora,
   análises teológicas, filosóficas e espirituais, e respostas em conflito.
+- Gráfico horizontal do top 3 no ecrã inicial, com três barras na escala 0-100%.
 - A tradição mais compatível é guardada no utilizador (`most_prone_religion`).
+- O top 3 do último quiz completo é guardado em `top_traditions`.
 - Atalhos de teclado: `F1`/`F2` na autenticação, `F1` no ecrã inicial e nos
   resultados, e `Escape` para cancelar um questionário.
 - Código Python comentado, com comentários e docstrings maioritariamente em
@@ -42,6 +44,7 @@ soulSyntax/
 │   ├── user.py             # Modelo de utilizador e persistência em users.json
 │   ├── religion.py         # Modelo de tradição e acesso a religions.json
 │   ├── quizz.py            # Leitura e cálculo dos resultados dos questionários
+│   ├── chart.py            # Gráfico horizontal do top 3 na HomeScreen
 │   └── sacred_texts.py     # Provedores de livros e APIs de textos sagrados
 └── screens/
     ├── auth_screen.py      # Início de sessão e registo
@@ -96,9 +99,10 @@ executable > Run workflow** e descarregar o artefacto `soulSyntax-windows`.
    **Knowledge Quiz** ou terminar a sessão.
 6. As respostas são registadas e, no fim, `Quizz.score()` calcula o ranking de
    afinidade ou a pontuação de conhecimento. Só o questionário completo de
-   afinidade guarda a tradição vencedora no perfil. O **Quick Quiz** usa apenas
-   perguntas marcadas com `quickQuizz`; o **Knowledge Quiz** compara cada
-   resposta com a chave `correct`. Estes dois não guardam um vencedor.
+   afinidade guarda a tradição vencedora e o top 3 no perfil. O **Quick Quiz**
+   usa apenas perguntas marcadas com `quickQuizz`; o **Knowledge Quiz** compara
+   cada resposta com a chave `correct`. Estes dois não guardam um vencedor nem
+   alteram o gráfico da Home.
 7. Ao regressar a `HomeScreen`, o perfil apresenta a tradição mais compatível.
 
 ## Guia dos ecrãs
@@ -116,10 +120,11 @@ autenticação bem-sucedida, abre-se o ecrã inicial. `F1` executa **Log in** e
 O ecrã inicial dá as boas-vindas ao utilizador autenticado e mostra o perfil.
 Antes de concluir o questionário completo de afinidade, indica que ainda não
 há resultado e apresenta **Take the quiz**. Depois, mostra a tradição mais
-compatível e apresenta **Retake quiz**. A barra lateral também contém **Quick
-Quiz**, **Knowledge Quiz**, **Books**, **Settings** e **Log out**. Quando
-existem livros disponíveis, a área principal apresenta sugestões relacionadas
-com a tradição guardada. `F1` termina a sessão.
+compatível, um gráfico horizontal com o top 3 em barras de 0 a 100% e
+apresenta **Retake quiz**. A barra lateral também contém **Quick Quiz**,
+**Knowledge Quiz**, **Books**, **Settings** e **Log out**. Quando existem
+livros disponíveis, a área principal apresenta sugestões relacionadas com a
+tradição guardada. `F1` termina a sessão.
 
 ### Questionários de afinidade
 
@@ -127,7 +132,7 @@ com a tradição guardada. `F1` termina a sessão.
 As perguntas são apresentadas uma de cada vez; ao selecionar uma opção, a sua
 chave é guardada e o ecrã avança. No fim, a aplicação compara as opções
 escolhidas com os pesos atribuídos às 19 tradições. Só este questionário
-completo guarda a tradição vencedora no perfil.
+completo guarda a tradição vencedora e o top 3 no perfil.
 
 O **Quick Quiz** usa o mesmo cálculo de afinidade, mas filtra as perguntas e
 mantém apenas as 20 que têm `"quickQuizz": true`. O resultado é exploratório e
@@ -186,7 +191,12 @@ independentemente da pasta de onde é iniciada. `users.json` é lido e escrito;
     "id": 1,
     "username": "Cris",
     "password": "password",
-    "most_prone_religion": 19
+    "most_prone_religion": 19,
+    "top_traditions": [
+      { "religion_id": 19, "percentage": 67 },
+      { "religion_id": 16, "percentage": 56 },
+      { "religion_id": 15, "percentage": 40 }
+    ]
   }
 ]
 ```
@@ -194,6 +204,10 @@ independentemente da pasta de onde é iniciada. `users.json` é lido e escrito;
 - `id`: número inteiro único e sequencial.
 - `most_prone_religion`: ID da tradição vencedora ou `null` se o questionário
   ainda não tiver sido concluído.
+- `top_traditions`: top 3 do último quiz completo de afinidade, guardado como
+  pares `religion_id`/`percentage`. Os nomes são obtidos novamente de
+  `religions.json`. Contas antigas sem este campo continuam a funcionar, mas só
+  mostram o gráfico depois de repetirem o quiz completo.
 - Ficheiros em falta ou JSON inválido são tratados como ficheiros vazios.
 
 ### `religions.json`
@@ -269,11 +283,13 @@ de pesos. Uma pergunta pode ainda ter `"quickQuizz": true` para ser incluída no
 
 - **User** (`models/user.py`): representa o utilizador autenticado e trata da
   persistência em `users.json` (`all`, `register`, `login`,
-  `set_most_prone_religion`).
+  `set_affinity_result`).
 - **Religion** (`models/religion.py`): carrega `religions.json` (`all`, `get`).
 - **Quizz** (`models/quizz.py`): carrega `quizzes.json` (`all`, `get`, `quick`)
   e calcula os dois tipos de resultado (`score`, `_score_knowledge`,
   `_contradictions`).
+- **TopTraditionsChart** (`models/chart.py`): desenha o top 3 em barras
+  horizontais com `rich.text.Text` e estilos definidos em `styles.tcss`.
 
 Os ecrãs (`screens/`) são as vistas; a `App` coordena os componentes.
 

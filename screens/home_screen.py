@@ -14,6 +14,7 @@ from textual.screen import Screen
 from textual.widgets import Button, Footer, Header, Label, Static
 from textual.worker import get_current_worker
 
+from models.chart import ChartEntry, TopTraditionsChart
 from models.religion import Religion
 from models.sacred_texts import Book, provider_from_api_url
 
@@ -47,10 +48,11 @@ class HomeScreen(Screen):
         )
         self._religion = religion
         religion_name = religion.name if religion else "You haven't taken the quiz yet."
+        chart_entries = self._chart_entries(user)
 
         yield Header(show_clock=True)
         with Horizontal(id="body-container"):
-            # Área principal com a saudação e sugestões de livros.
+            # Área principal com a saudação, o gráfico e sugestões de livros.
             with Vertical(id="main-space"):
                 yield Static(
                     f"Welcome, {user.username}!\n\n"
@@ -62,6 +64,13 @@ class HomeScreen(Screen):
                     ),
                     id="main-text",
                 )
+                if chart_entries:
+                    yield TopTraditionsChart(chart_entries, id="home-chart")
+                elif religion:
+                    yield Static(
+                        "Retake the full quiz to see your Top 3 compatibility chart.",
+                        id="home-chart-missing",
+                    )
                 if religion:
                     with Vertical(id="home-books-box"):
                         yield Label(
@@ -97,6 +106,26 @@ class HomeScreen(Screen):
                 yield Button("Settings", id="settings")
                 yield Button("Log out", id="logout", variant="error")
         yield Footer()
+
+    @staticmethod
+    def _chart_entries(user) -> list[ChartEntry]:
+        """Converte o top 3 guardado no utilizador em linhas do gráfico."""
+        entries: list[ChartEntry] = []
+        for item in getattr(user, "top_traditions", []) or []:
+            if not isinstance(item, dict):
+                continue
+            religion = Religion.get(item.get("religion_id"))
+            if religion is None:
+                continue
+            entries.append(
+                ChartEntry(
+                    name=religion.name,
+                    percentage=item.get("percentage", 0),
+                )
+            )
+            if len(entries) == 3:
+                break
+        return entries
 
     def on_mount(self) -> None:
         """Carrega sugestões de livros se o utilizador tiver uma tradição associada."""

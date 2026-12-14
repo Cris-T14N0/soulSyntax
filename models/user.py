@@ -18,6 +18,7 @@ class User:
 
     `most_prone_religion` guarda o id da religião/tradição com maior
     afinidade depois de o utilizador fazer o quiz (None se ainda não fez).
+    `top_traditions` guarda o top 3 (id e percentagem) desse mesmo quiz.
     """
 
     def __init__(
@@ -26,11 +27,15 @@ class User:
         username: str,
         password: str,
         most_prone_religion: int | None = None,
+        top_traditions: list[dict] | None = None,
     ):
         self.id = id
         self.username = username
         self.password = password
         self.most_prone_religion = most_prone_religion
+        # Top 3 guardado no último quiz completo de afinidade. Cada item
+        # tem apenas o id da tradição e a percentagem obtida.
+        self.top_traditions = top_traditions or []
 
     @staticmethod
     def all() -> list[dict]:
@@ -75,9 +80,10 @@ class User:
             "username": username,
             "password": password,
             "most_prone_religion": None,
+            "top_traditions": [],
         })
         cls._save(users)
-        return cls(new_id, username, password, None)
+        return cls(new_id, username, password, None, [])
 
     @staticmethod
     def _save(users: list[dict]) -> None:
@@ -99,16 +105,34 @@ class User:
                     user["username"],
                     user["password"],
                     user.get("most_prone_religion"),
+                    user.get("top_traditions") or [],
                 )
         raise ValueError("Invalid username or password")
 
-    def set_most_prone_religion(self, religion_id: int) -> None:
-        """Guarda a tradição mais compatível deste utilizador no JSON."""
-        self.most_prone_religion = religion_id
+    def set_affinity_result(self, top3: list[dict]) -> None:
+        """Guarda o top 3 do último quiz completo de afinidade no JSON.
+
+        Apenas os ids e as percentagens são persistidos; os nomes são
+        novamente obtidos de ``religions.json`` quando o gráfico é montado.
+        """
+        top_traditions = [
+            {
+                "religion_id": item["religion_id"],
+                "percentage": item.get("percentage", 0),
+            }
+            for item in top3[:3]
+            if item.get("religion_id") is not None
+        ]
+        self.top_traditions = top_traditions
+        self.most_prone_religion = (
+            top_traditions[0]["religion_id"] if top_traditions else None
+        )
+
         users = self.all()
         for user in users:
             if user.get("id") == self.id:
-                user["most_prone_religion"] = religion_id
+                user["most_prone_religion"] = self.most_prone_religion
+                user["top_traditions"] = top_traditions
                 break
         self._save(users)
 
