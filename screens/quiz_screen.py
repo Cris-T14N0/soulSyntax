@@ -14,6 +14,7 @@ from textual.screen import Screen
 from textual.widgets import Button, Footer, Header, Label, Static
 
 from models.quizz import Quizz
+from models.quiz_result import KnowledgeResult
 from screens.result_screen import ResultScreen
 
 
@@ -32,7 +33,12 @@ class QuizScreen(Screen):
         self.quiz = Quizz.quick(quiz_id) if quick else Quizz.get(quiz_id)
         self.index = 0
         # answers: {id_pergunta: chave_da_opcao}
-        self.answers = {}
+        self.answers: dict[int, str] = {}
+
+    @property
+    def has_quiz(self) -> bool:
+        """Indica se existe um quiz carregado com pelo menos uma pergunta."""
+        return self.quiz is not None and bool(self.quiz.questions)
 
     @property
     def question(self) -> dict:
@@ -41,10 +47,24 @@ class QuizScreen(Screen):
 
     def compose(self) -> ComposeResult:
         """Constrói o ecrã com a pergunta atual e as suas opções."""
+        yield Header(show_clock=True)
+
+        # Sem dados válidos mostramos uma mensagem em vez de rebentar.
+        if not self.has_quiz:
+            with VerticalScroll(id="quiz-box"):
+                yield Label("Quiz unavailable", id="quiz-title")
+                yield Static(
+                    "This quiz has no questions available. "
+                    "Check quizzes.json and try again.",
+                    id="quiz-question",
+                )
+                yield Button("Back to home", id="home", variant="primary")
+            yield Footer()
+            return
+
         question = self.question
         total = len(self.quiz.questions)
 
-        yield Header(show_clock=True)
         with VerticalScroll(id="quiz-box"):
             yield Label(self.quiz.title, id="quiz-title")
             yield Label(f"Question {self.index + 1} of {total}", id="quiz-progress")
@@ -62,6 +82,8 @@ class QuizScreen(Screen):
     @on(Button.Pressed)
     def _answer(self, event: Button.Pressed) -> None:
         """Guarda a resposta e avança para a próxima pergunta."""
+        if not self.has_quiz:
+            return
         button_id = event.button.id or ""
         if not button_id.startswith("opt-"):
             return
@@ -80,15 +102,20 @@ class QuizScreen(Screen):
     def _finish(self) -> None:
         """Calcula o resultado e, no quiz de afinidade, guarda a tradição."""
         result = self.quiz.score(self.answers)
-        if result.get("mode") == "knowledge":
+        if isinstance(result, KnowledgeResult):
             # O quiz de conhecimento não altera o perfil do utilizador.
             self.app.push_screen(ResultScreen(result))
             return
         # O Quick Quizz é exploratório: não altera o perfil do utilizador.
         if not self.quick:
             # Grava o top 3 (e a tradição vencedora) no users.json.
-            self.app.current_user.set_affinity_result(result["top3"])
+            self.app.current_user.set_affinity_result(result.top3)
         self.app.push_screen(ResultScreen(result, quick=self.quick))
+
+    @on(Button.Pressed, "#home")
+    def _home(self, event: Button.Pressed) -> None:
+        """Volta ao ecrã principal quando o quiz não está disponível."""
+        self.action_cancel()
 
     def action_cancel(self) -> None:
         """Cancela o quiz e volta ao ecrã principal."""

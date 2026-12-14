@@ -9,9 +9,11 @@ scoring, and shortcuts, while this file records non-obvious operational details.
 
 - Entry point: `py main.py` from the repo root. On this Windows machine `python`
   and `python3` are Microsoft Store stubs that fail; use `py`.
-- The only runtime dependency is `textual` (nothing else imports third-party
-  code). There is no `requirements.txt` or `pyproject.toml`; install it with
-  `py -3 -m pip install textual` on Windows.
+- The runtime dependency is `textual`, which pulls in `rich` (imported directly
+  by the chart and result/book screens). `requests` is optional in
+  `models/sacred_texts.py`; without it the module falls back to `urllib`. There
+  is no `requirements.txt` or `pyproject.toml`; install Textual with
+  `py -3 -m pip install textual` on Windows, and optionally `requests`.
 - There are no automated tests, linter, formatter, or typechecker. The Windows
   workflow builds an executable but does not run UI tests. Verify changes by
   launching the app and exercising the affected screen.
@@ -32,7 +34,10 @@ scoring, and shortcuts, while this file records non-obvious operational details.
   in a PyInstaller bundle, read-only resources resolve from `_MEIPASS` and
   `users.json` is stored under `%LOCALAPPDATA%\soulSyntax`.
   `User` reads/writes `users.json`; `Religion` reads `religions.json`;
-  `Quizz` reads `quizzes.json` and owns scoring.
+  `Quizz` reads `quizzes.json` and owns scoring. Scoring returns the frozen
+  dataclasses in `models/quiz_result.py` (`AffinityResult`,
+  `KnowledgeResult`); screens must consume those typed objects instead of
+  dicts or `"mode"` strings.
 
 ## Data invariants
 
@@ -42,7 +47,17 @@ scoring, and shortcuts, while this file records non-obvious operational details.
   so a weight referencing an id absent from `religions.json` raises `KeyError`.
 - `QuizScreen` defaults to the full affinity quiz (`Quizz.get(1)`) and uses
   `Quizz.quick(1)` for the Quick Quiz; keep the affinity quiz id at 1. Only
-  questions with `"quickQuizz": true` are included in the quick variant.
+  questions with `"quickQuizz": true` are included in the quick variant. The
+  screen renders an "unavailable" state when the quiz is missing or has no
+  questions, so data errors do not crash it.
+- `Quizz.score` returns `AffinityResult` (tuple ranking/top3/contradictions)
+  or `KnowledgeResult` (tuple question reviews). `QuizScreen` persists
+  `result.top3` via `User.set_affinity_result`, which accepts
+  `TraditionScore` objects and stores only `religion_id` + `percentage`.
+- Gutendex-backed traditions (ids 9, 12, 15) encode their search term in
+  `religions.json` as `https://gutendex.com/books?search=...`.
+  `provider_from_api_url` reads it into `GutenbergProvider.search_query`; there
+  is no static curated-book table and no unrelated fallback text.
 - The knowledge quiz is id 2. It has `"mode": "knowledge"`, and each question
   needs `"correct"` set to one of its option keys. Its results use the same
   `ResultScreen` but do not update `most_prone_religion`.
@@ -53,8 +68,9 @@ scoring, and shortcuts, while this file records non-obvious operational details.
   passwords on purpose (school project). Never commit it.
 - All writes rewrite the entire file; there is no locking or atomic write. Assume a
   single running instance.
-- Malformed/missing JSON is treated as empty, so a bad edit surfaces as "no data"
-  rather than a crash.
+- Missing files and syntactically invalid JSON (`JSONDecodeError`) are treated as
+  empty. Valid JSON with the wrong schema is **not** validated: `User`, `Religion`
+  and `Quizz` still index expected keys, so schema mistakes can raise `KeyError`.
 
 ## Conventions
 

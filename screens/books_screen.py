@@ -539,7 +539,7 @@ class BooksScreen(Screen):
             self._show_missing_provider(religion, api_url)
             return
 
-        title = f"{book.title} ? {chapter}"
+        title = f"{book.title} — {chapter}"
         cache_key = (api_url, book.id, chapter)
         self._loaded_chapter_key = None
 

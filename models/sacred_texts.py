@@ -1005,22 +1005,11 @@ class GutenbergProvider(Provider):
     docs = "https://gutendex.com/"
     base = "https://gutendex.com/books"
 
-    # Sugestões por tradição (usadas quando a pesquisa do Gutendex falha/é lenta).
-    CURATED: dict[str, list[Book]] = {
-        "spiritism": [
-            Book("216", "Tao Teh King (reference text)"),
-        ],
-        "shinto": [
-            Book("216", "Tao Teh King (reference text)"),
-        ],
-        "zoroastrianism": [
-            Book("216", "Tao Teh King (reference text)"),
-        ],
-    }
-
-    def __init__(self, page_chars: int = 3000, curated_key: str | None = None):
+    def __init__(self, page_chars: int = 3000, search_query: str = "sacred"):
         self.page_chars = page_chars
-        self.curated_key = curated_key
+        # Cada tradição pode indicar o seu próprio termo de pesquisa no URL
+        # de religions.json (ex.: https://gutendex.com/books?search=shinto).
+        self.search_query = search_query
 
     def search(self, query: str, languages: str | None = None) -> list[Book]:
         params = {"search": query}
@@ -1030,19 +1019,12 @@ class GutenbergProvider(Provider):
         return [Book(str(b["id"]), b["title"]) for b in data["results"]]
 
     def list_books(self) -> list[Book]:
-        if self.curated_key and self.curated_key in self.CURATED:
-            return list(self.CURATED[self.curated_key])
         try:
-            books = self.search("sacred", languages="en")
-            if books:
-                return books
+            return self.search(self.search_query, languages="en")
         except Exception:
-            pass
-        # Fallback estável para não deixar o ecrã em erro quando o Gutendex falha.
-        return [
-            Book("216", "The Tao Teh King (Lao-Tze)"),
-            Book("3330", "The Analects of Confucius"),
-        ]
+            # Não substituir por textos de outra tradição: o ecrã mostra
+            # "sem livros" e o utilizador não recebe conteúdo enganador.
+            return []
 
     @lru_cache(maxsize=16)
     def _text(self, book_id: str) -> str:
@@ -1097,37 +1079,6 @@ PROVIDERS: dict[str, Provider] = {
     "gutenberg": GutenbergProvider(),
 }
 
-# Liga os ids de religions.json à chave mais próxima em PROVIDERS.
-RELIGION_PROVIDER_MAP: dict[int, str] = {
-    1: "christianity",
-    2: "islam",
-    3: "hinduism",
-    4: "buddhism",
-    6: "indigenous",
-    7: "sikhism",
-    8: "judaism",
-    9: "gutenberg",
-    10: "bahai",
-    11: "jainism",
-    12: "gutenberg",
-    13: "cao-dai",
-    14: "tenrikyo",
-    15: "gutenberg",
-    16: "rastafari",
-    17: "taoism",
-    18: "confucianism",
-    19: "cheondoism",
-    20: "yiguandao",
-}
-
-
-def provider_for_religion(religion_id: int | None) -> str | None:
-    """Devolve a chave de ``PROVIDERS`` associada ao id da religião."""
-    if religion_id is None:
-        return None
-    return RELIGION_PROVIDER_MAP.get(religion_id)
-
-
 @lru_cache(maxsize=None)
 def provider_from_api_url(api_url: str) -> Provider | None:
     """Devolve o provedor correspondente à URL da flag ``book`` em religions.json."""
@@ -1162,6 +1113,7 @@ def provider_from_api_url(api_url: str) -> Provider | None:
     )
     query = urllib.parse.parse_qs(parsed.query)
     collection = (query.get("collection") or [None])[0]
+    search = (query.get("search") or [None])[0]
     scheme = parsed.scheme or "https"
 
     for domain, cls in host_map:
@@ -1195,6 +1147,12 @@ def provider_from_api_url(api_url: str) -> Provider | None:
             elif cls is WikipediaProvider:
                 provider = WikipediaProvider(collection=collection)
                 provider.base = f"{scheme}://{host}/w/api.php"
+            elif cls is GutenbergProvider:
+                # O termo de pesquisa vem de religions.json
+                # (ex.: ?search=zoroastrianism) para cada tradição receber
+                # resultados próprios em vez de uma pesquisa genérica.
+                provider = GutenbergProvider(search_query=search or "sacred")
+                provider.base = f"{scheme}://{host}{parsed.path.rstrip('/')}"
             else:
                 provider = cls()
                 provider.base = url

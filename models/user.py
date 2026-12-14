@@ -8,6 +8,7 @@ que funciona como a nossa base de dados.
 import json
 
 from models.paths import user_data_path
+from models.quiz_result import TraditionScore
 
 # Em execução normal, o ficheiro fica na raiz do projeto; no EXE, fica em AppData.
 USERS_FILE = user_data_path("users.json")
@@ -109,7 +110,7 @@ class User:
                 )
         raise ValueError("Invalid username or password")
 
-    def set_affinity_result(self, top3: list[dict]) -> None:
+    def set_affinity_result(self, top3: list[TraditionScore]) -> None:
         """Guarda o top 3 do último quiz completo de afinidade no JSON.
 
         Apenas os ids e as percentagens são persistidos; os nomes são
@@ -117,11 +118,10 @@ class User:
         """
         top_traditions = [
             {
-                "religion_id": item["religion_id"],
-                "percentage": item.get("percentage", 0),
+                "religion_id": item.religion_id,
+                "percentage": item.percentage,
             }
             for item in top3[:3]
-            if item.get("religion_id") is not None
         ]
         self.top_traditions = top_traditions
         self.most_prone_religion = (

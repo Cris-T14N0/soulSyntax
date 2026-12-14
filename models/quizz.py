@@ -9,6 +9,14 @@ comparam as respostas com a chave indicada em ``correct``.
 import json
 
 from models.paths import resource_path
+from models.quiz_result import (
+    AffinityResult,
+    Contradiction,
+    KnowledgeResult,
+    QuestionReview,
+    QuizResult,
+    TraditionScore,
+)
 from models.religion import Religion
 
 # Caminho para o quizzes.json, na raiz do projeto (tal como o users.json).
@@ -58,13 +66,13 @@ class Quizz:
         quiz.title = "Quick Quiz"
         return quiz
 
-    def score(self, answers: dict) -> dict:
+    def score(self, answers: dict[int, str]) -> QuizResult:
         """Calcula o resultado do quiz a partir das respostas.
 
-        Em quizzes de afinidade devolve o ranking das tradições; em quizzes
-        de conhecimento devolve o número de respostas certas e o detalhe de
-        cada pergunta. ``answers`` mapeia o id da pergunta para a chave da
-        opção escolhida, por exemplo {1: "A", 2: "C", ...}.
+        Em quizzes de afinidade devolve um ``AffinityResult``; em quizzes
+        de conhecimento devolve um ``KnowledgeResult``. ``answers`` mapeia o
+        id da pergunta para a chave da opção escolhida, por exemplo
+        {1: "A", 2: "C", ...}.
         """
         if self.mode == "knowledge":
             return self._score_knowledge(answers)
@@ -93,41 +101,41 @@ class Quizz:
                 maximum[religion_id] += weight
 
         # Constrói o ranking com percentagem de afinidade.
-        ranking = []
+        ranking: list[TraditionScore] = []
         for religion in religions:
             religion_id = religion["id"]
             max_score = maximum[religion_id]
             score = raw[religion_id]
             percentage = round(100 * score / max_score) if max_score else 0
-            ranking.append({
-                "religion_id": religion_id,
-                "name": religion["name"],
-                "name_pt": religion["name_pt"],
-                "score": score,
-                "percentage": percentage,
-                "theology": religion.get("theology", ""),
-                "philosophy": religion.get("philosophy", ""),
-                "spirituality": religion.get("spirituality", ""),
-            })
+            ranking.append(
+                TraditionScore(
+                    religion_id=religion_id,
+                    name=religion["name"],
+                    score=score,
+                    percentage=percentage,
+                    theology=religion.get("theology", ""),
+                    philosophy=religion.get("philosophy", ""),
+                    spirituality=religion.get("spirituality", ""),
+                )
+            )
 
         # Ordena da maior para a menor afinidade.
-        ranking.sort(key=lambda item: (-item["percentage"], item["name"]))
+        ranking.sort(key=lambda item: (-item.percentage, item.name))
         winner = ranking[0] if ranking else None
 
-        return {
-            "mode": "affinity",
-            "quiz_id": self.id,
-            "title": self.title,
-            "total_questions": len(self.questions),
-            "ranking": ranking,
-            "top3": ranking[:3],
-            "winner": winner,
-            "contradictions": self._contradictions(answers, winner),
-        }
+        return AffinityResult(
+            quiz_id=self.id,
+            title=self.title,
+            total_questions=len(self.questions),
+            ranking=tuple(ranking),
+            top3=tuple(ranking[:3]),
+            winner=winner,
+            contradictions=tuple(self._contradictions(answers, winner)),
+        )
 
-    def _score_knowledge(self, answers: dict) -> dict:
+    def _score_knowledge(self, answers: dict[int, str]) -> KnowledgeResult:
         """Avalia um quiz de conhecimento comparando com a chave correta."""
-        details = []
+        details: list[QuestionReview] = []
         correct_count = 0
         for question in self.questions:
             chosen = answers.get(question["id"])
@@ -140,30 +148,33 @@ class Quizz:
             is_correct = chosen == correct
             if is_correct:
                 correct_count += 1
-            details.append({
-                "question_id": question["id"],
-                "part": question.get("part", ""),
-                "text": question.get("text", ""),
-                "chosen": chosen,
-                "chosen_text": option_texts.get(chosen, "No answer"),
-                "correct": correct,
-                "correct_text": option_texts.get(correct, ""),
-                "is_correct": is_correct,
-            })
+            details.append(
+                QuestionReview(
+                    question_id=question["id"],
+                    part=question.get("part", ""),
+                    text=question.get("text", ""),
+                    chosen=chosen,
+                    chosen_text=option_texts.get(chosen, "No answer"),
+                    correct=correct,
+                    correct_text=option_texts.get(correct, ""),
+                    is_correct=is_correct,
+                )
+            )
 
         total = len(self.questions)
         # Um quiz vazio devolve 0% em vez de provocar uma divisão por zero.
-        return {
-            "mode": "knowledge",
-            "quiz_id": self.id,
-            "title": self.title,
-            "correct": correct_count,
-            "total": total,
-            "percentage": round(100 * correct_count / total) if total else 0,
-            "details": details,
-        }
+        return KnowledgeResult(
+            quiz_id=self.id,
+            title=self.title,
+            correct=correct_count,
+            total=total,
+            percentage=round(100 * correct_count / total) if total else 0,
+            details=tuple(details),
+        )
 
-    def _contradictions(self, answers: dict, winner: dict | None) -> list[dict]:
+    def _contradictions(
+        self, answers: dict, winner: TraditionScore | None
+    ) -> list[Contradiction]:
         """Perguntas onde a tradição vencedora teve pouca afinidade.
 
         Isto ajuda a mostrar os pontos em que as respostas do utilizador
@@ -172,8 +183,8 @@ class Quizz:
         if not winner:
             return []
 
-        winner_id = winner["religion_id"]
-        conflicts = []
+        winner_id = winner.religion_id
+        conflicts: list[Contradiction] = []
 
         for question in self.questions:
             chosen = answers.get(question["id"])
@@ -192,9 +203,11 @@ class Quizz:
             # Considera conflito quando a opção escolhida dá menos de
             # metade do peso máximo possível à tradição vencedora.
             if best_weight > 0 and chosen_weight < best_weight / 2:
-                conflicts.append({
-                    "question_id": question["id"],
-                    "text": question["text"],
-                })
+                conflicts.append(
+                    Contradiction(
+                        question_id=question["id"],
+                        text=question["text"],
+                    )
+                )
 
         return conflicts
