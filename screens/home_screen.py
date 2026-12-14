@@ -53,7 +53,11 @@ class HomeScreen(Screen):
         yield Header(show_clock=True)
         with Horizontal(id="body-container"):
             # Área principal com a saudação, o gráfico e sugestões de livros.
-            with Vertical(id="main-space"):
+            # Para utilizadores sem resultado, a mensagem fica centrada.
+            with Vertical(
+                id="main-space",
+                classes="new-user" if not religion else "",
+            ):
                 yield Static(
                     f"Welcome, {user.username}!\n\n"
                     + (

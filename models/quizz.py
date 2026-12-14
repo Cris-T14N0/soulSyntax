@@ -116,6 +116,9 @@ class Quizz:
 
         return {
             "mode": "affinity",
+            "quiz_id": self.id,
+            "title": self.title,
+            "total_questions": len(self.questions),
             "ranking": ranking,
             "top3": ranking[:3],
             "winner": winner,

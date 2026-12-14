@@ -147,13 +147,16 @@ escolhida e a resposta correta. Este questionário não altera o perfil de afini
 
 ### Resultados
 
-Os resultados de afinidade mostram a tradição vencedora, as três primeiras, o
-ranking completo, breves descrições teológicas, filosóficas e espirituais, e até
-oito perguntas em que a resposta escolhida atribuiu pouco peso à vencedora.
-A percentagem é uma interpretação dos pesos definidos, não uma medida da
-identidade religiosa. Os resultados de conhecimento têm um formato próprio,
-com a pontuação e a correção de cada pergunta. **Back to home** ou `F1` regressa
-ao ecrã inicial.
+Os resultados usam três secções horizontais com scroll independente
+(**Summary**, **Full ranking** / **Question review** e **Conflicting answers** /
+**Performance by part**) e uma **Conclusion** por baixo. Nos resultados de
+afinidade, o resumo mostra a tradição vencedora, o top 3 e as análises
+teológica, filosófica e espiritual; as outras secções mostram o ranking
+completo e até oito respostas em conflito. A percentagem é uma interpretação
+dos pesos definidos, não uma medida da identidade religiosa. Nos resultados de
+conhecimento, o resumo mostra a pontuação, a revisão de cada pergunta e o
+desempenho por parte. Em terminais estreitos, as secções passam a ficar
+empilhadas na vertical. **Back to home** ou `F1` regressa ao ecrã inicial.
 
 ### Livros
 
@@ -324,20 +327,22 @@ acerto). Este questionário não altera `most_prone_religion`.
 
 ## Formato dos resultados
 
-`ResultScreen` apresenta:
+`ResultScreen` usa três secções horizontais (empilhadas em terminais com menos
+de 110 colunas) e uma conclusão por baixo:
 
-- Uma indicação de **Quick Quiz** quando o resultado vem da variante de 20 perguntas.
-- As três tradições mais compatíveis, com as respetivas percentagens.
-- Análises teológica, filosófica e espiritual da vencedora.
-- O ranking completo com percentagens.
-- Até oito respostas em conflito.
-- Uma conclusão que identifica a tradição mais compatível.
+- **Summary**: indicação de **Quick Quiz** quando aplicável, tradição
+  vencedora, top 3 e análises teológica, filosófica e espiritual.
+- **Full ranking**: o ranking completo com percentagens.
+- **Conflicting answers**: até oito respostas em conflito.
+- **Conclusion**: identifica a tradição mais compatível.
 
-No **Knowledge Quiz**, `ResultScreen` apresenta:
+No **Knowledge Quiz**, a mesma estrutura apresenta:
 
-- A pontuação (`correct/total`) e a percentagem.
-- Uma breve conclusão baseada na pontuação.
-- A correção de cada pergunta, com a resposta escolhida e a resposta correta.
+- **Summary**: título, pontuação (`correct/total`) e percentagem.
+- **Question review**: a correção de cada pergunta, com a resposta escolhida e
+  a resposta correta.
+- **Performance by part**: acertos e percentagem por parte do quiz.
+- **Conclusion**: uma breve conclusão baseada na pontuação.
 
 ## Atalhos de teclado
 

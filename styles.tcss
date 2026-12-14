@@ -109,6 +109,17 @@ AuthScreen {
     margin-bottom: 1;
 }
 
+/* Utilizador novo: centra a mensagem inicial na área principal. */
+#main-space.new-user {
+    align: center middle;
+}
+
+#main-space.new-user #main-text {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 0;
+}
+
 /* Gráfico do top 3 de tradições mais compatíveis. */
 #home-chart {
     width: 100%;
@@ -226,24 +237,95 @@ TopTraditionsChart > .chart--bar-3 {
 
 /* ---------- ecrã de resultados (ResultScreen) ---------- */
 
-/* Contém a área do ranking (com scroll) e o botão fixo por baixo. */
+/* Contém as três secções, a conclusão e o botão fixo por baixo. */
 #result-container {
     width: 100%;
     height: 1fr;
-    padding: 1 4;
+    padding: 1 2;
 }
 
-/* Área com scroll para o ranking e as análises. */
-#result-box {
+/* Três secções na horizontal, com scroll independente. */
+#result-sections {
+    layout: horizontal;
     width: 100%;
     height: 1fr;
-    background: $surface;
 }
 
-/* Texto do resultado. */
-#result-text {
+.result-section {
+    width: 1fr;
+    height: 100%;
+    margin-right: 1;
+    padding: 1 2;
+    background: $panel;
+    border: round $accent;
+}
+
+/* A secção do resumo precisa de mais espaço para as análises. */
+#result-section-1 {
+    width: 2fr;
+}
+
+/* A última secção não precisa de margem à direita. */
+#result-section-3 {
+    margin-right: 0;
+}
+
+/* Títulos das secções ("Summary", "Full ranking", ...). */
+.result-section-title {
+    color: $accent;
+    text-style: bold;
+    margin-bottom: 1;
+}
+
+/* Blocos de conteúdo dentro de cada secção. */
+.result-block {
     height: auto;
     margin-bottom: 1;
+}
+
+/* Conclusão de largura total por baixo das secções. */
+#result-conclusion {
+    width: 100%;
+    height: auto;
+    margin-top: 1;
+    padding: 1 2;
+    background: $panel;
+    border: round $accent;
+}
+
+.result-conclusion-title {
+    color: $accent;
+    text-style: bold;
+    margin-bottom: 1;
+}
+
+#result-conclusion-text {
+    height: auto;
+}
+
+/* Em terminais estreitos, as secções passam a ficar empilhadas. */
+#result-sections.narrow {
+    layout: vertical;
+}
+
+#result-sections.narrow .result-section {
+    width: 100%;
+    height: 1fr;
+    margin-right: 0;
+    margin-bottom: 1;
+    padding: 0 1;
+}
+
+#result-sections.narrow .result-section-title {
+    margin-bottom: 0;
+}
+
+#result-sections.narrow #result-section-1 {
+    width: 100%;
+}
+
+#result-sections.narrow #result-section-3 {
+    margin-bottom: 0;
 }
 
 /* ---------- ecrã de livros (BooksScreen) ---------- */
