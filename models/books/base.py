@@ -41,7 +41,6 @@ class Provider(ABC):
     """
 
     name = ""
-    docs = ""
     api_hosts: tuple[str, ...] = ()
     _registry: list[type["Provider"]] = []
 

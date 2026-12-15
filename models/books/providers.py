@@ -62,7 +62,6 @@ class WikisourceProvider(MediaWikiProvider):
 
     api_hosts = ("wikisource.org",)
     name = "Wikisource (MediaWiki API)"
-    docs = "https://www.mediawiki.org/wiki/API:Main_page"
 
     _COLLECTIONS = {
         "indigenous": {
@@ -229,7 +228,6 @@ class WikipediaProvider(MediaWikiProvider):
 
     api_hosts = ("wikipedia.org",)
     name = "Wikipedia (overview)"
-    docs = "https://www.mediawiki.org/wiki/API:Main_page"
 
     _COLLECTIONS = {
         "cao-dai": {
@@ -407,7 +405,6 @@ class CTextProvider(GutenbergTextProvider):
 
     api_hosts = ("ctext.org",)
     name = "Chinese texts (Gutenberg)"
-    docs = "https://www.gutenberg.org/"
 
     _BOOKS = {
         "analects": {
@@ -582,7 +579,6 @@ class GutenbergProvider(GutenbergTextProvider):
 
     api_hosts = ("gutendex.com",)
     name = "Project Gutenberg (Gutendex)"
-    docs = "https://gutendex.com/"
 
     def __init__(
         self,
@@ -685,7 +681,6 @@ class BibleProvider(HttpProvider):
 
     api_hosts = ("bible-api.com",)
     name = "Bible (bible-api.com)"
-    docs = "https://bible-api.com/"
 
     def __init__(self, base: str, translation: str = "web"):
         super().__init__(base)
@@ -721,7 +716,6 @@ class QuranProvider(HttpProvider):
 
     api_hosts = ("alquran.cloud",)
     name = "Qur'an (AlQuran Cloud)"
-    docs = "https://alquran.cloud/api"
 
     def __init__(self, base: str, edition: str = "en.sahih"):
         super().__init__(base)
@@ -747,7 +741,6 @@ class GitaProvider(HttpProvider):
 
     api_hosts = ("vedicscriptures.github.io",)
     name = "Bhagavad Gita (vedicscriptures)"
-    docs = "https://vedicscriptures.github.io/"
 
     def list_books(self) -> list[Book]:
         return [Book("gita", "Bhagavad Gita")]
@@ -787,7 +780,6 @@ class SefariaProvider(HttpProvider):
 
     api_hosts = ("sefaria.org",)
     name = "Sefaria (Tanakh, Talmud, ...)"
-    docs = "https://developers.sefaria.org/reference/getting-started"
 
     TANAKH = [
         "Genesis", "Exodus", "Leviticus", "Numbers", "Deuteronomy",
@@ -846,7 +838,6 @@ class BaniDBProvider(HttpProvider):
 
     api_hosts = ("banidb.com",)
     name = "Guru Granth Sahib (BaniDB)"
-    docs = "https://github.com/KhalisFoundation/BaniDB-API"
 
     def list_books(self) -> list[Book]:
         return [Book("G", "Sri Guru Granth Sahib Ji")]
@@ -871,7 +862,6 @@ class SuttaCentralProvider(HttpProvider):
 
     api_hosts = ("suttacentral.net",)
     name = "SuttaCentral (Pali Canon)"
-    docs = "https://discourse.suttacentral.net/t/api-docs-get-suttaplex-information/25942"
 
     def __init__(self, base: str, author: str = "sujato", lang: str = "en"):
         super().__init__(base)
@@ -928,7 +918,6 @@ class BahaiProvider(HttpProvider):
 
     api_hosts = ("bahaiprayers.net",)
     name = "Bahá'í (bahaiprayers.net)"
-    docs = "https://bahaiprayers.net/Developer"
 
     def __init__(self, base: str, language_id: int = 1):
         super().__init__(base)
