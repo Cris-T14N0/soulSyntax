@@ -14,6 +14,11 @@ scoring, and shortcuts, while this file records non-obvious operational details.
   `models/books/http.py`; without it the module falls back to `urllib`. There
   is no `requirements.txt` or `pyproject.toml`; install Textual with
   `py -3 -m pip install textual` on Windows, and optionally `requests`.
+- All HTTP goes through `models/books/http.py`, which always sends a descriptive
+  `User-Agent`; the Wikimedia API (Wikisource/Wikipedia providers) returns 403 to
+  generic `Python-urllib`/`python-requests` agents, so removing it breaks those
+  traditions. The PyInstaller build installs only `textual` and `pyinstaller`, so
+  `dist/soulSyntax.exe` always uses the `urllib` path.
 - There are no automated tests, linter, formatter, or typechecker. The Windows
   workflow builds an executable but does not run UI tests. Verify changes by
   launching the app and exercising the affected screen.
