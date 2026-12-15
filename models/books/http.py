@@ -21,10 +21,12 @@ except ImportError:  # pragma: no cover - fallback para biblioteca padrão
     requests = None  # type: ignore[assignment]
 
 TIMEOUT = 20
+
+# Wikimedia e Gutendex (Gutenberg) rejeitam pedidos com UA genérico (urllib ou requests).
 USER_AGENT = "sacred-texts-client/0.1"
 
-_thread_local = threading.local()
 
+_thread_local = threading.local()
 
 def _session():
     """Devolve a sessão ``requests`` da thread atual (ou None)."""
