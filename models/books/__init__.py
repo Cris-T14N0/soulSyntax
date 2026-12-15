@@ -10,8 +10,6 @@ from __future__ import annotations
 
 from functools import lru_cache
 
-from models.books import gutenberg as _gutenberg  # noqa: F401
-from models.books import mediawiki as _mediawiki  # noqa: F401
 from models.books import providers as _providers  # noqa: F401
 from models.books.base import Book, Passage, Provider, ProviderError
 

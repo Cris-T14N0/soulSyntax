@@ -38,14 +38,16 @@ scoring, and shortcuts, while this file records non-obvious operational details.
   dataclasses in `models/quiz_result.py` (`AffinityResult`,
   `KnowledgeResult`); screens must consume those typed objects instead of
   dicts or `"mode"` strings.
-- Sacred-text providers live in `models/books/`; `models/sacred_texts.py` is a
-  thin facade that re-exports the public models/factory and implements the CLI.
+- Sacred-text providers live in `models/books/`; all concrete providers are in
+  `models/books/providers.py` (direct JSON APIs, MediaWiki and Project
+  Gutenberg families). `models/sacred_texts.py` is a thin facade that
+  re-exports the public models/factory and implements the CLI.
   Each concrete provider declares `api_hosts` and registers itself via
   `Provider.__init_subclass__`; `Provider.from_url` (wrapped by
   `provider_from_api_url`) maps `religion.book` to the matching provider.
   There is no `PROVIDERS` slug mapping. Add a provider by declaring
-  `api_hosts` + `build()` and importing the module statically in
-  `models/books/__init__.py` so PyInstaller bundles it.
+  `api_hosts` + `build()` in `providers.py`; `models/books/__init__.py`
+  imports that module statically so PyInstaller bundles it.
 - `Religion.provider` (composition) returns the provider for the `book` flag;
   screens use it instead of parsing URLs. `Book`/`Passage` are frozen
   dataclasses, and provider failures raise `ProviderError`.

@@ -50,9 +50,7 @@ soulSyntax/
 │       ├── base.py         # Book, Passage, Provider (ABC) e fábrica
 │       ├── http.py         # Cliente HTTP e fallback urllib
 │       ├── html.py         # Limpeza de HTML e parser MediaWiki
-│       ├── mediawiki.py    # Wikisource e Wikipédia
-│       ├── gutenberg.py    # Project Gutenberg e textos chineses
-│       └── providers.py    # Bíblia, Alcorão, Gita, Sefaria, BaniDB, SuttaCentral, Bahá'í
+│       └── providers.py    # Todos os providers: APIs JSON, MediaWiki e Gutenberg
 └── screens/
     ├── auth_screen.py      # Início de sessão e registo
     ├── home_screen.py      # Painel, perfil, questionários e saída
