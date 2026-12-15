@@ -21,7 +21,7 @@ from textual.widgets.option_list import Option
 from textual.worker import get_current_worker
 
 from models.religion import Religion
-from models.sacred_texts import Book, Passage, Provider, provider_from_api_url
+from models.sacred_texts import Book, Passage, Provider
 
 T = TypeVar("T")
 
@@ -111,14 +111,14 @@ class BooksScreen(Screen):
     def _resolve_provider(
         self, religion_id: int
     ) -> tuple[Religion | None, str, Provider | None]:
-        """Read ``religions.json`` to get the API from the religion's ``book`` flag."""
+        """Read ``religions.json`` to get the provider for the religion's ``book`` flag."""
         religion = Religion.get(religion_id)
         if not religion:
             return None, "", None
         api_url = (religion.book or "").strip()
         if not api_url:
             return religion, "", None
-        return religion, api_url, provider_from_api_url(api_url)
+        return religion, api_url, religion.provider
 
     def _fetch_recommended_books(self) -> None:
         """Load books for the user's most compatible religion in the background."""

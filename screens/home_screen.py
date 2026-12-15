@@ -16,7 +16,7 @@ from textual.worker import get_current_worker
 
 from models.chart import ChartEntry, TopTraditionsChart
 from models.religion import Religion
-from models.sacred_texts import Book, provider_from_api_url
+from models.sacred_texts import Book
 
 # Número máximo de livros sugeridos mostrados diretamente no ecrã inicial.
 _MAX_SUGGESTIONS = 6
@@ -138,8 +138,7 @@ class HomeScreen(Screen):
 
     def _load_book_suggestions(self, religion: Religion) -> None:
         """Vai buscar os livros da API da tradição associada sem bloquear a UI."""
-        api_url = (religion.book or "").strip()
-        provider = provider_from_api_url(api_url) if api_url else None
+        provider = religion.provider
         status = self.query_one("#home-books-status", Label)
 
         if provider is None:

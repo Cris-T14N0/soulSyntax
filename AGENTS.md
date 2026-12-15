@@ -11,7 +11,7 @@ scoring, and shortcuts, while this file records non-obvious operational details.
   and `python3` are Microsoft Store stubs that fail; use `py`.
 - The runtime dependency is `textual`, which pulls in `rich` (imported directly
   by the chart and result/book screens). `requests` is optional in
-  `models/sacred_texts.py`; without it the module falls back to `urllib`. There
+  `models/books/http.py`; without it the module falls back to `urllib`. There
   is no `requirements.txt` or `pyproject.toml`; install Textual with
   `py -3 -m pip install textual` on Windows, and optionally `requests`.
 - There are no automated tests, linter, formatter, or typechecker. The Windows
@@ -38,6 +38,17 @@ scoring, and shortcuts, while this file records non-obvious operational details.
   dataclasses in `models/quiz_result.py` (`AffinityResult`,
   `KnowledgeResult`); screens must consume those typed objects instead of
   dicts or `"mode"` strings.
+- Sacred-text providers live in `models/books/`; `models/sacred_texts.py` is a
+  thin facade that re-exports the public models/factory and implements the CLI.
+  Each concrete provider declares `api_hosts` and registers itself via
+  `Provider.__init_subclass__`; `Provider.from_url` (wrapped by
+  `provider_from_api_url`) maps `religion.book` to the matching provider.
+  There is no `PROVIDERS` slug mapping. Add a provider by declaring
+  `api_hosts` + `build()` and importing the module statically in
+  `models/books/__init__.py` so PyInstaller bundles it.
+- `Religion.provider` (composition) returns the provider for the `book` flag;
+  screens use it instead of parsing URLs. `Book`/`Passage` are frozen
+  dataclasses, and provider failures raise `ProviderError`.
 
 ## Data invariants
 
@@ -57,7 +68,12 @@ scoring, and shortcuts, while this file records non-obvious operational details.
 - Gutendex-backed traditions (ids 9, 12, 15) encode their search term in
   `religions.json` as `https://gutendex.com/books?search=...`.
   `provider_from_api_url` reads it into `GutenbergProvider.search_query`; there
-  is no static curated-book table and no unrelated fallback text.
+  is no static curated-book table and no unrelated fallback text. Gutendex
+  errors propagate to the screen instead of returning an empty list.
+- Wikisource and Wikipedia URLs must include `?collection=<key>` matching a key
+  in the provider's `_COLLECTIONS` (id 6 uses `?collection=indigenous`); an
+  unknown or missing collection is treated as an unsupported source, never as
+  another tradition's books.
 - The knowledge quiz is id 2. It has `"mode": "knowledge"`, and each question
   needs `"correct"` set to one of its option keys. Its results use the same
   `ResultScreen` but do not update `most_prone_religion`.

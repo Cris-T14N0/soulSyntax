@@ -42,7 +42,7 @@
     "theology": "Cosmos animated by spirits, forces and sacred presences in nature.",
     "philosophy": "Community, oral tradition, reciprocity and respect for living beings.",
     "spirituality": "Shamanism, community rituals and connection to ancestors.",
-    "book": "https://en.wikisource.org/w/api.php"
+    "book": "https://en.wikisource.org/w/api.php?collection=indigenous"
   },
   {
     "id": 7,
@@ -69,7 +69,7 @@
     "theology": "A single God, spirits and the communicability between the living and the dead.",
     "philosophy": "Evolution of spirit, charity, reason and moral responsibility.",
     "spirituality": "Mediumship, study, prayer and practice of charity.",
-    "book": "https://gutendex.com/books"
+    "book": "https://gutendex.com/books?search=spiritism"
   },
   {
     "id": 10,
@@ -96,7 +96,7 @@
     "theology": "Kami: spirits and sacred presences in nature and ancestors.",
     "philosophy": "Purity, harmony, reverence and celebration of present life.",
     "spirituality": "Purification rituals, festivals and veneration of ancestors.",
-    "book": "https://gutendex.com/books"
+    "book": "https://gutendex.com/books?search=shinto"
   },
   {
     "id": 13,
@@ -123,7 +123,7 @@
     "theology": "Ahura Mazda, a wise God, in cosmic duality with evil.",
     "philosophy": "Good thoughts, good words and good deeds; free will and justice.",
     "spirituality": "Prayer, fire ritual, purity and ethical life.",
-    "book": "https://gutendex.com/books"
+    "book": "https://gutendex.com/books?search=zoroastrianism"
   },
   {
     "id": 16,
