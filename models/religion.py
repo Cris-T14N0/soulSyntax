@@ -1,4 +1,4 @@
-"""Modelo de religião/tradição.
+"""Modelo de tradição carregado de religions.json.
 
 Cada tradição tem um id, nome, nome em português e pequenas descrições
 teológica, filosófica e espiritual. Os dados vivem em religions.json.

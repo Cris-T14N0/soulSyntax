@@ -49,7 +49,7 @@ class QuizScreen(Screen):
         """Constrói o ecrã com a pergunta atual e as suas opções."""
         yield Header(show_clock=True)
 
-        # Sem dados válidos mostramos uma mensagem em vez de rebentar.
+        # Sem dados válidos mostramos uma mensagem em vez de falhar.
         if not self.has_quiz:
             with VerticalScroll(id="quiz-box"):
                 yield Label("Quiz unavailable", id="quiz-title")
@@ -106,7 +106,7 @@ class QuizScreen(Screen):
             # O quiz de conhecimento não altera o perfil do utilizador.
             self.app.push_screen(ResultScreen(result))
             return
-        # O Quick Quizz é exploratório: não altera o perfil do utilizador.
+        # O Quick Quiz é exploratório: não altera o perfil do utilizador.
         if not self.quick:
             # Grava o top 3 (e a tradição vencedora) no users.json.
             self.app.current_user.set_affinity_result(result.top3)

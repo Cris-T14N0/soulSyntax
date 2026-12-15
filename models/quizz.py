@@ -54,7 +54,7 @@ class Quizz:
 
     @classmethod
     def quick(cls, quiz_id: int = 1) -> "Quizz | None":
-        """Devolve a variante rápida, só com perguntas marcadas quickQuizz."""
+        """Devolve a variante rápida, só com perguntas marcadas com quickQuizz."""
         quiz = cls.get(quiz_id)
         if quiz is None:
             return None

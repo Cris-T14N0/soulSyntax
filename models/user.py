@@ -17,7 +17,7 @@ USERS_FILE = user_data_path("users.json")
 class User:
     """Representa um utilizador com id, username, password e tradição.
 
-    `most_prone_religion` guarda o id da religião/tradição com maior
+    `most_prone_religion` guarda o id da tradição com maior
     afinidade depois de o utilizador fazer o quiz (None se ainda não fez).
     `top_traditions` guarda o top 3 (id e percentagem) desse mesmo quiz.
     """
@@ -43,8 +43,8 @@ class User:
         """Devolve a lista de todos os utilizadores guardados no JSON.
 
         Se o ficheiro ainda não existir (por exemplo num clone novo do
-        projeto, já que o users.json está no .gitignore) ou estiver
-        inválido, devolve uma lista vazia em vez de rebentar.
+        projeto, já que o users.json está no .gitignore) ou contiver JSON
+        inválido, devolve uma lista vazia em vez de falhar.
         """
         if not USERS_FILE.exists():
             return []

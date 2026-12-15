@@ -2,7 +2,7 @@
 
 Mostra uma saudação com o username, a tradição mais compatível (se o
 quiz já foi feito), sugestões de livros para essa tradição, os botões
-para iniciar o quiz completo, o Quick Quizz ou o quiz de conhecimento,
+para iniciar o quiz completo, o Quick Quiz ou o quiz de conhecimento,
 os livros, as definições e o logout.
 """
 
@@ -137,7 +137,7 @@ class HomeScreen(Screen):
             self._load_book_suggestions(self._religion)
 
     def _load_book_suggestions(self, religion: Religion) -> None:
-        """Vai buscar os livros da API da religião associada sem bloquear a UI."""
+        """Vai buscar os livros da API da tradição associada sem bloquear a UI."""
         api_url = (religion.book or "").strip()
         provider = provider_from_api_url(api_url) if api_url else None
         status = self.query_one("#home-books-status", Label)
@@ -212,7 +212,7 @@ class HomeScreen(Screen):
 
     @on(Button.Pressed, ".suggested-book")
     def _open_suggested_book(self, event: Button.Pressed) -> None:
-        """Abre o BooksScreen diretamente na religião e livro sugeridos."""
+        """Abre o BooksScreen diretamente na tradição e livro sugeridos."""
         if not self._religion:
             return
         from screens.books_screen import BooksScreen
@@ -247,11 +247,11 @@ class HomeScreen(Screen):
 
     @on(Button.Pressed, "#quick-quiz")
     def _quick_quiz(self, event: Button.Pressed) -> None:
-        """Clicar no botão do Quick Quizz."""
+        """Clicar no botão do Quick Quiz."""
         self.action_quick_quiz()
 
     def action_quick_quiz(self) -> None:
-        """Abre a variante rápida, só com as perguntas flagged."""
+        """Abre a variante rápida, só com as perguntas marcadas com quickQuizz."""
         # Import local para evitar import circular entre os ecrãs.
         from screens.quiz_screen import QuizScreen
 

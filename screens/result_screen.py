@@ -40,7 +40,7 @@ class ResultScreen(Screen):
         super().__init__()
         # Resultado tipado calculado por Quizz.score().
         self.result = result
-        # Indica se veio do Quick Quizz (não persistido no perfil).
+        # Indica se veio do Quick Quiz (não persistido no perfil).
         self.quick = quick
 
     def compose(self) -> ComposeResult:
@@ -381,7 +381,7 @@ class ResultScreen(Screen):
         self.action_home()
 
     def action_home(self) -> None:
-        """Volta ao ecrã principal já com a religião guardada."""
+        """Volta ao ecrã principal."""
         from screens.home_screen import HomeScreen
 
         self.app.switch_screen(HomeScreen())
