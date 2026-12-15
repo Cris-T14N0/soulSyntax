@@ -45,7 +45,6 @@ soulSyntax/
 │   ├── religion.py         # Modelo de tradição e acesso a religions.json
 │   ├── quizz.py            # Leitura e cálculo dos resultados dos questionários
 │   ├── chart.py            # Gráfico horizontal do top 3 na HomeScreen
-│   ├── sacred_texts.py     # Fachada e CLI dos provedores de textos sagrados
 │   └── books/              # Provedores de livros e APIs de textos sagrados
 │       ├── base.py         # Book, Passage, Provider (ABC) e fábrica
 │       ├── http.py         # Cliente HTTP e fallback urllib

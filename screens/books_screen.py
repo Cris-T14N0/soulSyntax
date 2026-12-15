@@ -20,8 +20,8 @@ from textual.widgets import Button, Footer, Header, Label, OptionList, Select, S
 from textual.widgets.option_list import Option
 from textual.worker import get_current_worker
 
+from models.books import Book, Passage, Provider
 from models.religion import Religion
-from models.sacred_texts import Book, Passage, Provider
 
 T = TypeVar("T")
 

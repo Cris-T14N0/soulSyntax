@@ -40,8 +40,9 @@ scoring, and shortcuts, while this file records non-obvious operational details.
   dicts or `"mode"` strings.
 - Sacred-text providers live in `models/books/`; all concrete providers are in
   `models/books/providers.py` (direct JSON APIs, MediaWiki and Project
-  Gutenberg families). `models/sacred_texts.py` is a thin facade that
-  re-exports the public models/factory and implements the CLI.
+  Gutenberg families). `models/books/__init__.py` is the public facade: it
+  re-exports the models/factory and statically imports `providers` so the
+  registry is populated.
   Each concrete provider declares `api_hosts` and registers itself via
   `Provider.__init_subclass__`; `Provider.from_url` (wrapped by
   `provider_from_api_url`) maps `religion.book` to the matching provider.

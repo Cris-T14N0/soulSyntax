@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 from typing import TYPE_CHECKING
 
+from models.books import provider_from_api_url
 from models.paths import resource_path
 
 if TYPE_CHECKING:
@@ -33,8 +34,6 @@ class Religion:
     @property
     def provider(self) -> Provider | None:
         """Devolve o provedor de textos sagrados configurado na flag ``book``."""
-        from models.sacred_texts import provider_from_api_url
-
         api_url = (self.book or "").strip()
         return provider_from_api_url(api_url) if api_url else None
 

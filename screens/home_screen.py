@@ -14,9 +14,9 @@ from textual.screen import Screen
 from textual.widgets import Button, Footer, Header, Label, Static
 from textual.worker import get_current_worker
 
+from models.books import Book
 from models.chart import ChartEntry, TopTraditionsChart
 from models.religion import Religion
-from models.sacred_texts import Book
 
 # Número máximo de livros sugeridos mostrados diretamente no ecrã inicial.
 _MAX_SUGGESTIONS = 6
