@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>soulSyntax — download</title>
+  <meta name="description" content="soulSyntax — questionário de afinidade religiosa no terminal. Download para Windows e Ubuntu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0a;
+      --fg: #e8e4dc;
+      --muted: #8a8680;
+      --line: #2a2927;
+      --line-strong: #5a5854;
+      --accent: #c9a87c;
+      --max: 1120px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    /* grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    header {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 24px;
+    }
+    .wordmark {
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: lowercase;
+    }
+    .wordmark span { color: var(--muted); }
+    .tag {
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+
+    main { padding: 72px 0 56px; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: var(--accent);
+      flex: 0 0 auto;
+    }
+    h1 {
+      font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: clamp(3rem, 7.5vw, 6.25rem);
+      line-height: 0.96;
+      letter-spacing: -0.035em;
+      margin: 0 0 40px;
+      max-width: 980px;
+      text-wrap: balance;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .lede {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.85;
+      margin: 0;
+    }
+    .lede strong { color: var(--fg); font-weight: 400; }
+
+    .downloads {
+      margin-top: 72px;
+      border-top: 1px solid var(--line);
+    }
+    .dl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 18px 0;
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .dl-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 220px 200px;
+      gap: 32px;
+      align-items: end;
+      padding: 34px 0;
+      border-top: 1px solid var(--line);
+      transition: background-color 0.25s ease;
+    }
+    .dl-row:hover { background: rgba(255,255,255,0.012); }
+    .platform {
+      display: flex;
+      align-items: baseline;
+      gap: 20px;
+    }
+    .num {
+      color: var(--accent);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      font-variant-numeric: tabular-nums;
+      min-width: 2.2em;
+    }
+    .platform h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .meta-label {
+      display: block;
+      font-size: 0.67rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #6e6b66;
+      margin-bottom: 8px;
+    }
+    .meta-value {
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.7;
+    }
+    .meta-value code {
+      font-family: inherit;
+      font-size: 0.78rem;
+      color: #a9a59d;
+      background: #161614;
+      padding: 2px 6px;
+      border: 1px solid #252422;
+    }
+    .action { justify-self: end; width: 100%; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+      padding: 16px 20px;
+      border: 1px solid var(--line-strong);
+      color: var(--fg);
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: transparent;
+      transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+      white-space: nowrap;
+    }
+    .btn:hover {
+      background: var(--fg);
+      color: var(--bg);
+      border-color: var(--fg);
+    }
+    .btn .arrow {
+      font-size: 1rem;
+      line-height: 1;
+      transition: transform 0.25s ease;
+    }
+    .btn:hover .arrow { transform: translate(2px, -2px); }
+    .file-note {
+      margin-top: 10px;
+      font-size: 0.68rem;
+      color: #6e6b66;
+      letter-spacing: 0.02em;
+      text-align: right;
+    }
+
+    .notes {
+      margin-top: 8px;
+      padding: 28px 0 0;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px 48px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      line-height: 1.8;
+    }
+    .notes p { margin: 0; }
+    .notes .k {
+      color: #a9a59d;
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.67rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .notes code {
+      font-family: inherit;
+      color: #b8b3ab;
+      font-size: 0.74rem;
+    }
+
+    footer {
+      padding: 40px 0 32px;
+      margin-top: 56px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      color: #6e6b66;
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+    }
+    footer a {
+      border-bottom: 1px solid #3a3937;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    footer a:hover { color: var(--fg); border-color: var(--fg); }
+
+    @media (max-width: 900px) {
+      .dl-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px 32px;
+      }
+      .platform { grid-column: 1 / -1; }
+      .action { justify-self: stretch; }
+      .file-note { text-align: left; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 20px; }
+      main { padding: 48px 0 40px; }
+      header { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .dl-head { display: none; }
+      .dl-row {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 28px 0;
+      }
+      .notes { grid-template-columns: 1fr; }
+      footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="wordmark">soul<span>Syntax</span></div>
+      <div class="tag">questionário de afinidade religiosa / terminal</div>
+    </header>
+
+    <main>
+      <p class="eyebrow">Transferência</p>
+      <h1>Conhece-te.<br><em>Sem ruído.</em></h1>
+      <p class="lede">
+        <strong>soulSyntax</strong> é uma aplicação de terminal para questionários de
+        afinidade religiosa e de conhecimento. Um único binário, sem instalação,
+        dados guardados localmente.
+      </p>
+
+      <div class="downloads" aria-label="Opções de transferência">
+        <div class="dl-head">
+          <span>Plataforma</span>
+          <span>Formato</span>
+          <span style="text-align:right">Ficheiro</span>
+        </div>
+
+        <div class="dl-row">
+          <div class="platform">
+            <span class="num">01</span>
+            <h2>Windows</h2>
+          </div>
+          <div class="meta">
+            <span class="meta-label">Sistema</span>
+            <div class="meta-value">Windows 10/11 · x64<br><span style="color:#6e6b66">Consola · .exe</span></div>
+          </div>
+          <div class="action">
+            <a class="btn" id="dl-windows" href="#" data-url="">
+              <span>Transferir</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <div class="file-note">soulSyntax.exe</div>
+          </div>
+        </div>
+
+        <div class="dl-row">
+          <div class="platform">
+            <span class="num">02</span>
+            <h2>Ubuntu / Linux</h2>
+          </div>
+          <div class="meta">
+            <span class="meta-label">Sistema</span>
+            <div class="meta-value">Ubuntu / Linux · x86-64<br><span style="color:#6e6b66">Binário ELF · terminal</span></div>
+          </div>
+          <div class="action">
+            <a class="btn" id="dl-linux" href="#" data-url="">
+              <span>Transferir</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <div class="file-note">soulSyntax</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notes">
+        <p><span class="k">Windows</span>Abre o ficheiro. Se o SmartScreen mostrar um aviso (binário não assinado), escolhe <code>Mais informações</code> → <code>Executar mesmo assim</code>.</p>
+        <p><span class="k">Ubuntu / Linux</span>Depois de transferir, dá permissão de execução e corre no terminal:<br><code>chmod +x soulSyntax &amp;&amp; ./soulSyntax</code></p>
+      </div>
+    </main>
+
+    <footer>
+      <div>soulSyntax</div>
+      <div>Construído com <a href="https://textual.textualize.io/" rel="noopener">Textual</a></div>
+    </footer>
+  </div>
+
+  <script>
+    // Define aqui os URLs dos ficheiros alojados no teu servidor.
+    const DOWNLOADS = {
+      windows: "https://officially-lodge-draws-drama.trycloudflare.com/download/soul-syntax", // ex.: "https://teu-servidor.com/soulSyntax.exe"
+      linux: "https://officially-lodge-draws-drama.trycloudflare.com/download/soul-syntax-deb"    // ex.: "https://teu-servidor.com/soulSyntax"
+    };
+
+    function bind(id, url) {
+      const el = document.getElementById(id);
+      if (url) { el.href = url; return; }
+      el.removeAttribute("href");
+      el.style.opacity = "0.45";
+      el.style.cursor = "not-allowed";
+      el.title = "Link de download não configurado.";
+      el.addEventListener("click", function (e) { e.preventDefault(); });
+    }
+
+    bind("dl-windows", DOWNLOADS.windows);
+    bind("dl-linux", DOWNLOADS.linux);
+  </script>
+</body>
+</html>
