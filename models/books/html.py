@@ -10,13 +10,13 @@ import re
 from html import unescape
 from html.parser import HTMLParser
 
-
+# Limpa tags e entidades de uma string HTML.
 def strip_html(text: str) -> str:
     """Remove etiquetas HTML simples e descodifica entidades da string."""
     clean = re.sub(r"<[^>]+>", "", text or "")
     return unescape(clean).replace("\xa0", " ").strip()
 
-
+# Extrai apenas o texto útil do HTML renderizado pelo MediaWiki.
 class MediaWikiHTMLParser(HTMLParser):
     """Extrai parágrafos legíveis do HTML renderizado pelo MediaWiki."""
 
@@ -79,11 +79,13 @@ class MediaWikiHTMLParser(HTMLParser):
         "wbr",
     }
 
+    # Prepara o acumulador de texto e a pilha de zonas ignoradas.
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self._parts: list[str] = []
         self._skip_stack: list[bool] = []
 
+    # Marca tags a ignorar e abre blocos de parágrafo.
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attributes = dict(attrs)
         classes = set((attributes.get("class") or "").split())
@@ -98,12 +100,14 @@ class MediaWikiHTMLParser(HTMLParser):
         if tag in self._BLOCK_TAGS:
             self._parts.append("\n\n")
 
+    # Trata tags auto-fechadas, como <br/>.
     def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if any(self._skip_stack):
             return
         if tag == "br":
             self._parts.append("\n")
 
+    # Fecha o bloco atual e repõe a zona ignorada.
     def handle_endtag(self, tag: str) -> None:
         if not self._skip_stack:
             return
@@ -113,10 +117,12 @@ class MediaWikiHTMLParser(HTMLParser):
         if tag in self._BLOCK_TAGS:
             self._parts.append("\n\n")
 
+    # Guarda texto apenas fora das zonas ignoradas.
     def handle_data(self, data: str) -> None:
         if not any(self._skip_stack):
             self._parts.append(data)
 
+    # Normaliza o texto recolhido e devolve os parágrafos.
     def paragraphs(self) -> list[str]:
         """Normaliza o texto extraído e devolve os seus parágrafos."""
         raw = "".join(self._parts).replace("\xa0", " ")

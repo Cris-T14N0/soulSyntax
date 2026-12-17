@@ -13,7 +13,7 @@ from functools import lru_cache
 from models.books import providers as _providers  # noqa: F401
 from models.books.base import Book, Passage, Provider, ProviderError
 
-
+# Cache URL -> Provider, para não repetir o parsing.
 @lru_cache(maxsize=64)
 def provider_from_api_url(api_url: str) -> Provider | None:
     """Devolve o provedor correspondente à URL da flag ``book`` em religions.json."""

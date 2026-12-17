@@ -19,10 +19,7 @@ from models.books.html import MediaWikiHTMLParser, strip_html
 from models.books.http import HttpProvider
 
 
-# --------------------------------------------------------------------------
 # MediaWiki - Wikisource e Wikipédia
-# --------------------------------------------------------------------------
-
 class MediaWikiProvider(HttpProvider):
     """Base comum às APIs MediaWiki (Wikisource e Wikipédia)."""
 
@@ -54,9 +51,7 @@ class MediaWikiProvider(HttpProvider):
         ]
 
 
-# --------------------------------------------------------------------------
 # Religiões étnicas e indígenas - Wikisource (MediaWiki API, sem chave)
-# --------------------------------------------------------------------------
 class WikisourceProvider(MediaWikiProvider):
     """Provedor para textos de tradições com pouco conteúdo via Wikisource."""
 
@@ -220,9 +215,7 @@ class WikisourceProvider(MediaWikiProvider):
         return self._passages(chapter, paragraphs)
 
 
-# --------------------------------------------------------------------------
 # Tradições sem textos públicos acessíveis - Wikipédia (MediaWiki API)
-# --------------------------------------------------------------------------
 class WikipediaProvider(MediaWikiProvider):
     """Provedor de panoramas enciclopédicos para tradições sem texto público."""
 
@@ -345,10 +338,7 @@ class WikipediaProvider(MediaWikiProvider):
         return self._passages(title, paragraphs)
 
 
-# --------------------------------------------------------------------------
 # Project Gutenberg - CText e Gutendex
-# --------------------------------------------------------------------------
-
 class GutenbergTextProvider(HttpProvider):
     """Base para provedores que extraem texto simples do Project Gutenberg."""
 
@@ -395,11 +385,9 @@ class GutenbergTextProvider(HttpProvider):
         return passages
 
 
-# --------------------------------------------------------------------------
 # Confucionismo / Taoismo - textos via Project Gutenberg (fallback sem auth)
 # A API do Chinese Text Project (ctext.org) passou a exigir autenticação,
 # pelo que usamos edições em texto simples do Project Gutenberg.
-# --------------------------------------------------------------------------
 class CTextProvider(GutenbergTextProvider):
     """Provedor para textos confucionistas/taoistas (Gutenberg)."""
 
@@ -571,9 +559,7 @@ class CTextProvider(GutenbergTextProvider):
         return passages
 
 
-# --------------------------------------------------------------------------
 # Genérico - Project Gutenberg via Gutendex
-# --------------------------------------------------------------------------
 class GutenbergProvider(GutenbergTextProvider):
     """Provedor genérico através do Project Gutenberg (Gutendex)."""
 
@@ -670,9 +656,7 @@ class GutenbergProvider(GutenbergTextProvider):
         return [Passage(f"p.{chapter}", chunk.strip())]
 
 
-# --------------------------------------------------------------------------
 # APIs JSON diretas
-# --------------------------------------------------------------------------
 
 # Cristianismo / Rastafari - https://bible-api.com (sem chave)
 # Traduções: "web", "kjv", "almeida" (português), ...

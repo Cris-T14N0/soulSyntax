@@ -25,9 +25,10 @@ TIMEOUT = 20
 # Wikimedia e Gutendex (Gutenberg) rejeitam pedidos com UA genérico (urllib ou requests).
 USER_AGENT = "sacred-texts-client/0.1"
 
-
+# Armazena uma sessão HTTP independente por thread.
 _thread_local = threading.local()
 
+# Cria ou reutiliza a sessão requests da thread atual.
 def _session():
     """Devolve a sessão ``requests`` da thread atual (ou None)."""
     if requests is None:
@@ -39,7 +40,7 @@ def _session():
         _thread_local.session = session
     return session
 
-
+# Base dos providers que obtêm dados por HTTP.
 class HttpProvider(Provider):
     """Base dos provedores que comunicam por HTTP."""
 
@@ -48,11 +49,13 @@ class HttpProvider(Provider):
     def __init__(self, base: str):
         self.base = (base or "").rstrip("/")
 
+    # Resolve caminhos relativos contra a base ou mantém URLs absolutos.
     def _url(self, path_or_url: str) -> str:
         if path_or_url.startswith(("http://", "https://")):
             return path_or_url
         return f"{self.base}/{path_or_url.lstrip('/')}"
 
+    # GET JSON com erros normalizados em ProviderError.
     def _get_json(self, path_or_url: str, **params: Any) -> Any:
         """Efetua um GET e devolve o JSON descodificado."""
         clean_params = {key: value for key, value in params.items() if value is not None}
@@ -62,6 +65,7 @@ class HttpProvider(Provider):
         except Exception as err:
             raise ProviderError("Could not reach the text source.") from err
 
+    # Usa requests se existir; senão recorre a urllib.
     def _fetch_json(self, url: str, params: dict[str, Any]) -> Any:
         session = _session()
         if session is not None:
@@ -79,6 +83,7 @@ class HttpProvider(Provider):
             charset = resp.headers.get_content_charset() or "utf-8"
             return json.loads(resp.read().decode(charset))
 
+    # GET de texto com encoding detetado e erros normalizados.
     def _get_text(self, path_or_url: str) -> str:
         """Efetua um GET e devolve o corpo em texto simples."""
         url = self._url(path_or_url)
